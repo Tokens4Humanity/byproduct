@@ -26,9 +26,11 @@ for (const [url, [title, desc]] of Object.entries({
       ? '/watch/overview.png'
       : url === '/materials/periodic'
         ? '/images/periodic-preview.png'
-        : url.startsWith('/materials')
-          ? '/images/bottle.webp'
-          : '/share.png'
+        : url === '/materials/symbol'
+          ? '/images/symbol-preview.png'
+          : url.startsWith('/materials')
+            ? '/images/bottle.webp'
+            : '/share.png'
   const route = 'dist' + (url === '/' ? '/index' : url) + '.html'
   const page = html
     .replace(/<title>.*?<\/title>/, '<title>' + esc(title) + '</title>')
@@ -37,7 +39,7 @@ for (const [url, [title, desc]] of Object.entries({
       (url === '/404'
         ? '<meta name="robots" content="noindex"/>'
         : '<link rel="canonical" href="' + SITE + url + '"/>') +
-        (url === '/materials/periodic'
+        (picture.endsWith('-preview.png')
           ? '<meta name="twitter:card" content="summary_large_image"/>'
           : '') +
         '<meta name="description" content="' +
@@ -57,7 +59,9 @@ for (const [url, [title, desc]] of Object.entries({
               ? 'An accumulating trash pile and a 3D globe of estimated municipal waste generation.'
               : url === '/materials/periodic'
                 ? 'The Periodic Table of Recycling. Mechanical recycling of HDPE has 78% lower modeled emissions than new resin. Dissolution has 89% more.'
-                : title,
+                : url === '/materials/symbol'
+                  ? 'Two recycling symbols for 100 lb of plastic drink bottles. In theory all of it goes around. In practice about 32 lb is collected, 28 lb is sold for recycling and what is made from it is not counted.'
+                  : title,
         ) +
         '"/>',
     )
