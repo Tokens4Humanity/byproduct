@@ -88,3 +88,48 @@ test('Stage new illustration, photo and vision paths without replacing the old c
     '',
   )
 })
+
+test('New catalog pages are reachable at clean URLs before the index links them', async (t) => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'byproduct-'))
+  t.after(() => rm(root, { force: true, recursive: true }))
+  const old = path.join(root, 'prev'),
+    next = path.join(root, 'next')
+  for (const d of [old, next]) {
+    await mkdir(path.join(d, 'assets'), { recursive: true })
+    await mkdir(path.join(d, 'check'), { recursive: true })
+    await writeFile(path.join(d, 'assets/index.js'), 'same')
+    await writeFile(path.join(d, 'index.html'), d)
+    await writeFile(path.join(d, 'check/yogurt.html'), d)
+  }
+  for (const name of ['items', 'check/tea', 'check/pump', '404', 'notes']) {
+    await writeFile(path.join(next, name + '.html'), name)
+  }
+  const { stage, pages, publish } = await plan(
+    next,
+    old,
+    path.join(root, 'tmp'),
+  )
+  assert(stage)
+  assert.deepEqual(pages, ['check/pump.html', 'check/tea.html', 'items.html'])
+  for (const f of ['index.html', 'check/yogurt.html']) {
+    assert.equal(await readFile(path.join(stage, f), 'utf8'), old)
+    assert.equal(await readFile(path.join(publish, f), 'utf8'), next)
+  }
+  for (const f of ['notes.html', '404.html'])
+    assert(!existsSync(path.join(stage, f)))
+  await verifyAssets(
+    stage,
+    pages,
+    async (input) => new Response(new URL(String(input)).pathname.slice(1)),
+    '',
+  )
+  await assert.rejects(
+    verifyAssets(
+      stage,
+      pages,
+      async () => new Response('missing', { status: 404 }),
+      '',
+    ),
+    /check\/pump/,
+  )
+})

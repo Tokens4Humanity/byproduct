@@ -13,7 +13,7 @@ import {
 import path from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
-import { SITE } from '../public/src/routes'
+import { routes, SITE } from '../public/src/routes'
 
 // Keep a single generation of fingerprinted chunks for tabs opened before
 // publication. Do not copy previous documents into the final release.
@@ -24,11 +24,22 @@ export async function plan(next: string, previous: string, scratch: string) {
   const added = (await readdir(assets)).filter(
     (name) => !existsSync(path.join(former, name)),
   )
-  // A new HTML page can load images or scan vectors from a different edge.
-  // Only pre-position new paths. Keep current documents and all existing
-  // public URLs intact until the final switch.
+  // A new index can reach an edge before its linked pages. Stage only new
+  // canonical destinations. Never replace a live page or promote arbitrary
+  // build artifacts such as a 404 document into the public route list.
+  const pages: string[] = []
   const media: string[] = []
   if (hasPrevious) {
+    for (const route of Object.keys(routes)) {
+      if (route === '/') continue
+      const file = route.slice(1) + '.html'
+      if (
+        existsSync(path.join(next, file)) &&
+        !existsSync(path.join(previous, file))
+      )
+        pages.push(file)
+    }
+    pages.sort()
     for (const entry of await readdir(next, {
       recursive: true,
       withFileTypes: true,
@@ -55,22 +66,22 @@ export async function plan(next: string, previous: string, scratch: string) {
       recursive: true,
       force: false,
     })
-  if (!hasPrevious || (!added.length && !media.length))
-    return { publish, added, media }
-  // The first upload must still reference the old client. Otherwise an edge
-  // with the new HTML may point at a chunk missing on another edge.
+  if (!hasPrevious || (!added.length && !media.length && !pages.length))
+    return { publish, added, media, pages }
+  // The previous home page and navigation keep the old client until all
+  // new destinations and their dependencies are reachable.
   const stage = path.join(scratch, 'stage')
   await cp(previous, stage, { recursive: true })
   await cp(assets, path.join(stage, 'assets'), {
     recursive: true,
     force: false,
   })
-  for (const name of media) {
+  for (const name of [...media, ...pages]) {
     const target = path.join(stage, name)
     await mkdir(path.dirname(target), { recursive: true })
     await copyFile(path.join(next, name), target)
   }
-  return { stage, publish, added, media }
+  return { stage, publish, added, media, pages }
 }
 
 export async function verifyAssets(
@@ -80,7 +91,8 @@ export async function verifyAssets(
   prefix = 'assets/',
 ) {
   for (const name of files) {
-    const res = await get(SITE + '/' + prefix + name, {
+    const url = prefix ? prefix + name : name.replace(/\.html$/, '')
+    const res = await get(SITE + '/' + url, {
       cache: 'no-store',
       signal: AbortSignal.timeout(20000),
     })
@@ -113,7 +125,7 @@ async function deploy() {
   await mkdir('.cache', { recursive: true })
   const scratch = await mkdtemp('.cache/deploy-')
   try {
-    const { stage, publish, added, media } = await plan(
+    const { stage, publish, added, media, pages } = await plan(
       'dist',
       previous,
       scratch,
@@ -123,7 +135,7 @@ async function deploy() {
       // Compare the actual live page with the last published entry point.
       const current = dry || (await matchesRelease(previous))
       if (current) {
-        console.log('Preparing new assets while the current pages remain live.')
+        console.log('Preparing new files while the current pages remain live.')
         push(stage)
         if (!dry) {
           // A single immediate 200 can precede a temporary 404 during rollout.
@@ -132,6 +144,7 @@ async function deploy() {
             try {
               await verifyAssets(stage, added)
               await verifyAssets(stage, media, fetch, '')
+              await verifyAssets(stage, pages, fetch, '')
               break
             } catch (err) {
               if (retry === 5) throw err

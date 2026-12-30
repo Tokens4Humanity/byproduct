@@ -57,7 +57,7 @@ For cross-browser testing, install the matching Playwright binaries and set `BRO
 
 [wrangler.jsonc](wrangler.jsonc) configures a Cloudflare Worker with static assets on [byproduct.io](https://byproduct.io/). The Worker handles `/api/product/<GTIN>`. With deployment access to the project, `npm run deploy` runs tests and the build before publishing. Use a separate Worker name and domain for forks. Never commit credentials.
 
-The [release script](scripts/deploy.ts) saves the last successful build under `.cache/published`. When its entry point matches the live site, it stages new hashed assets, image paths and vision files with the previous pages, waits for propagation and verifies the new files byte for byte before switching pages. Previously opened tabs can request chunks from the last build. First deployments and machines without a matching snapshot use a single upload. `npm run cf:check` exercises the upload plan without publishing.
+The [release script](scripts/deploy.ts) saves the last successful build under `.cache/published`. When its entry point matches the live site, it stages new destinations, hashed assets, image paths and vision files alongside the previous pages. It waits for propagation and verifies the new files byte for byte before switching the navigation. Previously opened tabs can request chunks from the last build. First deployments and machines without a matching snapshot use a single upload. `npm run cf:check` exercises the upload plan without publishing.
 
 ## Investigate a different question
 
