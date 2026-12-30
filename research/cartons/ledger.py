@@ -231,15 +231,36 @@ ASK = {
 }
 
 
-def with_pilot_yield(n=N // 5):
+def rerun(codes, n, fiber=None, belgium=None, dirt=None):
+    """The long-life answer with some inputs swapped. The inputs are put back afterwards."""
+    be, keep = DATA["countries"]["BE"], dict(SHARED)
+    keep_be = be["extra_dirt"]
+    SHARED["yield"] = fiber or SHARED["yield"]
+    SHARED["dirt"] = dirt or SHARED["dirt"]
+    be["extra_dirt"] = belgium or keep_be
+    try:
+        return {c: summary([total(s) for _, s in simulate(c, "long", n=n)]) for c in codes}
+    finally:
+        SHARED.update(keep)
+        be["extra_dirt"] = keep_be
+
+
+def with_pilot_yield(n=N):
     """The answer if fiber yield followed the 2013 mill test, which we opened after fixing the ledger."""
     trials = sorted(DATA["held_out"]["pilot_yield"]["trials"])
-    keep = SHARED["yield"]
-    SHARED["yield"] = [trials[0], median(trials), trials[-1]]
-    try:
-        return {c: summary([total(s) for _, s in simulate(c, "long", n=n)]) for c in DATA["countries"]}
-    finally:
-        SHARED["yield"] = keep
+    return rerun(DATA["countries"], n, fiber=[trials[0], median(trials), trials[-1]])
+
+
+def before_correction(n=N):
+    """The answer with the two inputs we had misread."""
+    old = DATA["before_correction"]
+    return rerun(DATA["countries"], n, fiber=old["yield"], belgium=old["BE_extra_dirt"])
+
+
+def with_bale_checks(n=N):
+    """France if its bales hold the stray items Citeo measured and the dirt Vienna measured."""
+    b = DATA["held_out"]["bales"]
+    return rerun(["FR"], n, dirt=1 - (1 - b["stray"]) * (1 - b["dirt"]))
 
 
 def extract(results):
@@ -251,6 +272,7 @@ def extract(results):
         out[code] = {k: r[k] for k in ("name", "period", "reported", "counts", "refs")} | {
             "ask": ASK[next(iter(r["long"]["narrowing"]))],
             "lever": [lever, gain[lever]],
+            "note": DATA["countries"][code].get("note", ""),
             "milltest": round(results["with_pilot_yield"][code][1] - r["long"]["back"][1], 1),
         }
         for kind in KINDS:
@@ -301,6 +323,8 @@ def build(n=N):
         "countries": {c: country(c, n) for c in DATA["countries"]},
         "levers": levers(),
         "with_pilot_yield": with_pilot_yield(),
+        "with_bale_checks": with_bale_checks(),
+        "before_correction": before_correction(),
         "no_figure": DATA["no_figure"],
     }
 

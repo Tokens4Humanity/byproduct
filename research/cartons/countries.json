@@ -26,8 +26,14 @@
       "refs": ["cartonNL"]
     },
     "yield": {
-      "range": [0.59, 0.8, 0.97],
-      "why": "Fiber out of a mill with a line for cartons. CE Delft: 43.8 of 74.0. Wageningen: 13.01 of 16.2. High end: 97.1%, an estimate in a 2026 laboratory study if fiber left in the rejects is recovered as well.",
+      "range": [0.726, 0.8, 0.97],
+      "components": {
+        "wageningen_2020": {"fiber_out": 13.01, "fiber_in": 16.2, "stage": "mill"},
+        "lab_untreated": {"value": 0.726, "stage": "mill"},
+        "lab_with_flotation": {"value": 0.971, "stage": "mill"},
+        "ce_delft_2021": {"fiber_out": 43.8, "fiber_in": 74.0, "sorting": 0.735, "pulping": 0.81, "stage": "sorting and mill"}
+      },
+      "why": "Fiber out per fiber into a mill with a line for cartons. Low: 72.6% for untreated board in a 2026 laboratory study. Middle: Wageningen, 13.01 of 16.2. CE Delft quotes 81% for the same step. High: 97.1%, an estimate in the laboratory study if fiber left in the rejects is recovered as well. Until the correction the low end was 59% (CE Delft, 43.8 of 74.0). That figure also contains a 73.5% sorting yield, which happens before delivery.",
       "refs": ["nlClimate", "cartonNL", "cartonLab"]
     },
     "yield_ordinary": {
@@ -46,7 +52,18 @@
       "refs": []
     }
   },
+  "before_correction": {
+    "note": "The two inputs as they stood until an independent review found them misread.",
+    "yield": [0.59, 0.8, 0.97],
+    "BE_extra_dirt": [0.69, 1.0]
+  },
   "held_out": {
+    "bales": {
+      "stray": 0.131,
+      "dirt": 0.23,
+      "why": "Citeo 2025, p. 12: 86.9% of a French bale is drink cartons. Vienna 2025, p. 4: 23.0% of a collected carton is moisture and dirt. Together 33%.",
+      "refs": ["cartonFRbale", "cartonAT"]
+    },
     "pilot_yield": {
       "trials": [0.857, 0.995, 0.773, 0.845, 0.870],
       "why": "Fiber out per fiber in, five batches at one German mill, 2013. Table 125, p. 140. A sixth value there, about 85%, has no mill balance behind it and is left out. Opened after the ledger was fixed, so it is a check and not an input. The authors warn that water measurements make each value uncertain.",
@@ -55,7 +72,8 @@
   },
   "countries": {
     "DE": {
-      "name": "Germany", "period": "2024",
+      "name": "Germany",
+      "note": "Cartons sold without a license are not counted here. They could lower the figure.", "period": "2024",
       "reported": 69.5, "counts": "weight handed to a recycler, dirt included",
       "sold": 158.8, "delivered": 110.316,
       "dirt": "dirt_measured", "yield": "yield",
@@ -77,18 +95,20 @@
       "sold": 14.982, "fiber_sold": 11.237, "fiber_recycled": 9.588, "polyal_sold": 3.746, "polyal_recycled": 2.336,
       "members": [0.84, 1.0],
       "members_why": "Members sell about 84% of household packaging. Cartons from others may sit in the recycled weight.",
-      "extra_dirt": [0.69, 1.0],
-      "extra_dirt_why": "Dirt is already deducted. We do not know how much. If a standard 10% was used and the truth is 38%, 0.62 / 0.90 = 0.69 is left.",
+      "components": {"delivered_old_method": 16.793, "recycled_new_method": 11.924, "worst_dirt": 0.38},
+      "extra_dirt": [0.873, 1.0],
+      "extra_dirt_why": "Dirt is already deducted. The same page gives 16,793 t at the sorting plant exit with no corrections and 11,924 t after product residue, moisture and recycler losses. That is 29.0% off. If the truth is 38%, the worst Dutch figure, 0.62 / 0.71 = 0.873 is left. Until the correction the low end was 0.69, because we had missed the first number.",
       "yield": "yield",
       "refs": ["cartonBE", "cartonBE2"]
     },
     "FR": {
-      "name": "France", "period": "2023 and 2024",
+      "name": "France",
+      "note": "Two bale checks found more dirt than we assume, so the true figure may be lower.", "period": "2023 and 2024",
       "reported": 57.0, "counts": "delivered weight less 5% moisture and 5% unwanted items",
       "sold": 66.0, "delivered": 42.0,
       "dirt": "dirt", "yield": "yield", "residue": 0.47,
       "residue_why": "Industry figure: 47% recycled, 40% burned for energy, 13% buried.",
-      "refs": ["cartonFR"]
+      "refs": ["cartonFR", "cartonFRbale", "cartonAT"]
     },
     "IT": {
       "name": "Italy", "period": "2024",
@@ -117,7 +137,8 @@
       "refs": ["cartonCA", "cartonCAhow", "cartonRate"]
     },
     "US": {
-      "name": "United States", "period": "2024",
+      "name": "United States", "period": "Published 2024, modeled from 2017 to 2022 studies",
+      "data_years": [2017, 2022],
       "reported": 8.46, "counts": "household cartons recovered through sales or deposits",
       "dirt_range": [0.0, 0.38],
       "dirt_why": "The household tonnage may carry dirt on both sides of the division, which cancels. So the low end is zero.",

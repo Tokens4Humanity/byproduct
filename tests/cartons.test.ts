@@ -28,10 +28,15 @@ test('Every gram of a carton is shown somewhere', () => {
   }
 })
 test('The carton ledger opens on the chosen country and admits a gap', () => {
-  assert.match(page('DE'), /30–44 lb.*Germany reports 70%/)
+  assert.match(page('DE'), /32–44 lb.*Germany reports 70%/)
   assert.doesNotMatch(page('DE'), /no usable figure/)
-  assert.match(page('PL'), /no usable figure for Poland.*Here is Germany instead/)
+  assert.match(
+    page('PL'),
+    /no usable figure for Poland.*Here is Germany instead/,
+  )
   assert.match(page('ES'), /no usable figure for Spain.*2012/)
   assert.match(page('us'), /100 lb.*United States reports 8%/)
+  assert.match(page('us'), /modeled from 2017 to 2022 studies/)
+  assert.match(page('DE'), /Germany reports one rate for both types/)
   assert.doesNotMatch(page('FR', true), /Aluminum/)
 })

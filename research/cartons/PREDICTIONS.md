@@ -1,6 +1,6 @@
 # Predictions, written before opening the held-out sources
 
-Written 30 December 2026, 15:10 UTC. The [model](ledger.py) and [inputs](countries.json) are in the same commit.
+Written 30 December 2026, 15:08 UTC. The [model](ledger.py) and [inputs](countries.json) are in the same commit.
 
 | Held out | Quantity | Our middle | Our 5–95% range |
 | --- | --- | ---: | ---: |
@@ -20,7 +20,7 @@ The Citeo report was picked by its title from a list of search results.
 
 A hit lies inside the range and within 10 points of the middle. Inside but further away is a weak hit. The rest are misses. The 21% row is a weak test because the range is wide.
 
-## Second round, 15:12 UTC
+## Second round, 15:09 UTC
 
 The French report was opened. The Berlin paper was not. Its host blocks our network, and we did not work around that. We replace it with [Gritsch et al. 2025](https://repositum.tuwien.at/bitstream/20.500.12708/216711/1/Gritsch-2025-Waste%20Management-vor.pdf), a study that washed and weighed cartons from Vienna's waste. We have read its title and the first half of each abstract line. Those lines held no result.
 
@@ -43,3 +43,5 @@ This is a weaker test. Our middle of 80% goes back to one mill measurement from 
 A hit needs at least nine in ten trials inside the range. If the report gives only pulp per tonne of delivered cartons, we convert it with the fiber and dirt shares it reports, or call it no test.
 
 The outcomes are in the [README](README.md#tests-against-sources-we-had-not-opened). The Berlin rows were never tested. The third round is a miss.
+
+The ranges above are as first written. Two inputs were corrected later, and the README shows the effect. The times are those of the commits.
