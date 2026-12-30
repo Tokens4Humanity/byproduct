@@ -1,0 +1,314 @@
+{
+ "frozen_on": "2026-12-30",
+ "last_month_seen": "2026-10",
+ "last_month_seen_inside_eu": "2026-09",
+ "unit": "tonnes, Eurostat Comext DS-045409, exports, reporter EU27_2020",
+ "scoring": "Weighted interval score with a median, a 50% and a 90% range. Lower is better. A rival is a single number, scored by its absolute error.",
+ "targets": {
+  "non_oecd_2026_11": {
+   "product": "3915",
+   "group": "NON_OECD",
+   "first_month": "2026-11",
+   "months": 1,
+   "q05": 10000,
+   "q25": 24000,
+   "median": 32000,
+   "q75": 42000,
+   "q95": 58000,
+   "why": "Legal for 20 of 30 days. October was 54,000 t. A last rush could offset the lost days.",
+   "rivals": {
+    "last_12_months": 58179,
+    "all_moves_to_oecd": 0,
+    "last_5_months_without_banned": 0
+   }
+  },
+  "non_oecd_2026_12": {
+   "product": "3915",
+   "group": "NON_OECD",
+   "first_month": "2026-12",
+   "months": 1,
+   "q05": 500,
+   "q25": 2000,
+   "median": 5000,
+   "q75": 11000,
+   "q95": 30000,
+   "why": "First full month of the ban. China in January to March 2018 still showed 9% of its old volume with Hong Kong.",
+   "rivals": {
+    "last_12_months": 44229,
+    "all_moves_to_oecd": 0,
+    "last_5_months_without_banned": 0
+   }
+  },
+  "extra_eu_2026_12": {
+   "product": "3915",
+   "group": "EXT",
+   "first_month": "2026-12",
+   "months": 1,
+   "q05": 15000,
+   "q25": 22000,
+   "median": 28000,
+   "q75": 35000,
+   "q95": 55000,
+   "why": "OECD countries took 24,000 t in October and were rising. The banned countries fall away.",
+   "rivals": {
+    "last_12_months": 117440,
+    "all_moves_to_oecd": 117440,
+    "last_5_months_without_banned": 17548
+   }
+  },
+  "turkiye_2027_q1": {
+   "product": "3915",
+   "group": [
+    "TR"
+   ],
+   "first_month": "2027-01",
+   "months": 3,
+   "q05": 17000,
+   "q25": 33000,
+   "median": 48000,
+   "q75": 66000,
+   "q95": 105000,
+   "why": "12,800 t in October and doubling since September. January is a weak month in most years.",
+   "rivals": {
+    "last_12_months": 100145,
+    "all_moves_to_oecd": 199405,
+    "last_5_months_without_banned": 15872
+   }
+  },
+  "extra_eu_2027": {
+   "product": "3915",
+   "group": "EXT",
+   "first_month": "2027-01",
+   "months": 12,
+   "q05": 200000,
+   "q25": 325000,
+   "median": 425000,
+   "q75": 530000,
+   "q95": 720000,
+   "why": "Sum of the OECD and non-OECD lines.",
+   "rivals": {
+    "last_12_months": 1081417,
+    "all_moves_to_oecd": 1081417,
+    "last_5_months_without_banned": 210572
+   }
+  },
+  "oecd_2027": {
+   "product": "3915",
+   "group": "OECD",
+   "first_month": "2027-01",
+   "months": 12,
+   "q05": 180000,
+   "q25": 295000,
+   "median": 395000,
+   "q75": 490000,
+   "q95": 660000,
+   "why": "86,000 t in the five months to October. Consents build up; audits start on 21 May 2027.",
+   "rivals": {
+    "last_12_months": 542445,
+    "all_moves_to_oecd": 1081417,
+    "last_5_months_without_banned": 210572
+   }
+  },
+  "non_oecd_2027": {
+   "product": "3915",
+   "group": "NON_OECD",
+   "first_month": "2027-01",
+   "months": 12,
+   "q05": 3000,
+   "q25": 10000,
+   "median": 25000,
+   "q75": 55000,
+   "q95": 140000,
+   "why": "Direct sales to mainland China were 4% of the 2016 level in the first year of its ban. Old consents may run to 21 May 2027.",
+   "rivals": {
+    "last_12_months": 538971,
+    "all_moves_to_oecd": 0,
+    "last_5_months_without_banned": 0
+   }
+  },
+  "turkiye_2027": {
+   "product": "3915",
+   "group": [
+    "TR"
+   ],
+   "first_month": "2027-01",
+   "months": 12,
+   "q05": 70000,
+   "q25": 160000,
+   "median": 240000,
+   "q75": 330000,
+   "q95": 480000,
+   "why": "Recovery from 1,000 to 12,800 t a month in five months. In 2021 it took five months to recover fully. Audits may cut it again from June.",
+   "rivals": {
+    "last_12_months": 352856,
+    "all_moves_to_oecd": 703451,
+    "last_5_months_without_banned": 63486
+   }
+  },
+  "united_kingdom_2027": {
+   "product": "3915",
+   "group": [
+    "GB",
+    "XI"
+   ],
+   "first_month": "2027-01",
+   "months": 12,
+   "q05": 38000,
+   "q25": 58000,
+   "median": 72000,
+   "q75": 88000,
+   "q95": 115000,
+   "why": "Settled near 5,500 t a month since June, against 9,000 t before.",
+   "rivals": {
+    "last_12_months": 93674,
+    "all_moves_to_oecd": 186748,
+    "last_5_months_without_banned": 66269
+   }
+  },
+  "switzerland_2027": {
+   "product": "3915",
+   "group": [
+    "CH"
+   ],
+   "first_month": "2027-01",
+   "months": 12,
+   "q05": 28000,
+   "q25": 42000,
+   "median": 52000,
+   "q75": 63000,
+   "q95": 82000,
+   "why": "Falling to about 4,000 t a month in September and October.",
+   "rivals": {
+    "last_12_months": 73021,
+    "all_moves_to_oecd": 145574,
+    "last_5_months_without_banned": 60513
+   }
+  },
+  "malaysia_2027": {
+   "product": "3915",
+   "group": [
+    "MY"
+   ],
+   "first_month": "2027-01",
+   "months": 12,
+   "q05": 0,
+   "q25": 500,
+   "median": 3000,
+   "q75": 9000,
+   "q95": 32000,
+   "why": "Banned. A small tail as in China after 2018.",
+   "rivals": {
+    "last_12_months": 195288,
+    "all_moves_to_oecd": 0,
+    "last_5_months_without_banned": 0
+   }
+  },
+  "indonesia_2027": {
+   "product": "3915",
+   "group": [
+    "ID"
+   ],
+   "first_month": "2027-01",
+   "months": 12,
+   "q05": 0,
+   "q25": 500,
+   "median": 4000,
+   "q75": 12000,
+   "q95": 45000,
+   "why": "Banned. The largest buyer in September and October, so the largest tail.",
+   "rivals": {
+    "last_12_months": 144900,
+    "all_moves_to_oecd": 0,
+    "last_5_months_without_banned": 0
+   }
+  },
+  "viet_nam_2027": {
+   "product": "3915",
+   "group": [
+    "VN"
+   ],
+   "first_month": "2027-01",
+   "months": 12,
+   "q05": 0,
+   "q25": 300,
+   "median": 2000,
+   "q75": 6000,
+   "q95": 22000,
+   "why": "Banned. A small tail.",
+   "rivals": {
+    "last_12_months": 97916,
+    "all_moves_to_oecd": 0,
+    "last_5_months_without_banned": 0
+   }
+  },
+  "inside_eu_2027": {
+   "product": "3915",
+   "group": "INT",
+   "first_month": "2027-01",
+   "months": 12,
+   "q05": 2280000,
+   "q25": 2480000,
+   "median": 2600000,
+   "q75": 2740000,
+   "q95": 2980000,
+   "why": "No response in June to September 2026. After January 2021 it rose by a fifth.",
+   "rivals": {
+    "last_12_months": 2480277,
+    "all_moves_to_oecd": 2480277,
+    "last_5_months_without_banned": 2575952
+   }
+  },
+  "placebo_paper_2027_01_04": {
+   "product": "4707",
+   "group": "EXT",
+   "first_month": "2027-01",
+   "months": 4,
+   "q05": 1560000,
+   "q25": 1950000,
+   "median": 2200000,
+   "q75": 2480000,
+   "q95": 3300000,
+   "why": "January to April 2026 with the spread of ordinary years.",
+   "rivals": {
+    "last_12_months": 2157887
+   }
+  },
+  "placebo_iron_2027_01_04": {
+   "product": "7204",
+   "group": "EXT",
+   "first_month": "2027-01",
+   "months": 4,
+   "q05": 4600000,
+   "q25": 5350000,
+   "median": 5950000,
+   "q75": 6700000,
+   "q95": 8400000,
+   "why": "January to April 2026 with the spread of ordinary years.",
+   "rivals": {
+    "last_12_months": 5804545
+   }
+  }
+ },
+ "yes_no": {
+  "turkiye_under_half_2025": {
+   "p": 0.53,
+   "claim": "EU exports to Türkiye in calendar 2027 are under half of calendar 2025."
+  },
+  "non_oecd_under_5pct": {
+   "p": 0.62,
+   "claim": "EU exports to non-OECD countries in calendar 2027 are under 5% of calendar 2025."
+  },
+  "audit_drop": {
+   "p": 0.55,
+   "claim": "Total extra-EU exports in June to August 2027 are at least 20% below March to May 2027. Exports then need an independent audit of the receiving plant."
+  },
+  "turkiye_any_month_back": {
+   "p": 0.25,
+   "claim": "In at least one month of 2027 Türkiye receives more than its 2025 monthly average."
+  },
+  "inside_eu_up_5pct": {
+   "p": 0.35,
+   "claim": "Trade between EU members in calendar 2027 is more than 5% above calendar 2025."
+  }
+ }
+}

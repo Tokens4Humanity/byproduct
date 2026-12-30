@@ -1,0 +1,1149 @@
+{
+ "last_month_extra_eu": "2026-10",
+ "last_month_inside_eu": "2026-09",
+ "eurostat_updated": "2026-12-16T11:00:00+0100",
+ "totals_tonnes": {
+  "EXT": {
+   "2015": 2526324,
+   "2016": 2608930,
+   "2017": 2156088,
+   "2018": 1593003,
+   "2019": 1521694,
+   "2020": 1591055,
+   "2021": 1137031,
+   "2022": 1116360,
+   "2023": 1324121,
+   "2024": 1491774,
+   "2025": 1473910
+  },
+  "OECD": {
+   "2015": 214760,
+   "2016": 257341,
+   "2017": 335523,
+   "2018": 438922,
+   "2019": 516408,
+   "2020": 705488,
+   "2021": 646908,
+   "2022": 590460,
+   "2023": 572959,
+   "2024": 645315,
+   "2025": 724993
+  },
+  "NON_OECD": {
+   "2015": 2311565,
+   "2016": 2351589,
+   "2017": 1820565,
+   "2018": 1154081,
+   "2019": 1005286,
+   "2020": 885567,
+   "2021": 490123,
+   "2022": 525900,
+   "2023": 751162,
+   "2024": 846459,
+   "2025": 748917
+  },
+  "INT": {
+   "2015": 1913209,
+   "2016": 2083268,
+   "2017": 2143024,
+   "2018": 2200482,
+   "2019": 2301787,
+   "2020": 2198747,
+   "2021": 2612393,
+   "2022": 2671355,
+   "2023": 2362104,
+   "2024": 2494673,
+   "2025": 2545063
+  }
+ },
+ "events": {
+  "china_2018": {
+   "law": "China stops importing most plastic waste",
+   "windows": {
+    "1-3": {
+     "before": 558178,
+     "after": 52304,
+     "lost": 505874,
+     "change_pct": -90.6,
+     "gain_other_extra_eu": 218548,
+     "gain_inside_eu": 33165,
+     "left_recorded_trade": 254161,
+     "share_inside_eu_pct": 7,
+     "share_other_extra_eu_pct": 43
+    },
+    "1-5": {
+     "before": 732214,
+     "after": 92156,
+     "lost": 640058,
+     "change_pct": -87.4,
+     "gain_other_extra_eu": 372959,
+     "gain_inside_eu": 51924,
+     "left_recorded_trade": 215175,
+     "share_inside_eu_pct": 8,
+     "share_other_extra_eu_pct": 58
+    },
+    "4-6": {
+     "before": 291903,
+     "after": 60163,
+     "lost": 231740,
+     "change_pct": -79.4,
+     "gain_other_extra_eu": 211768,
+     "gain_inside_eu": 25917,
+     "left_recorded_trade": -5944,
+     "share_inside_eu_pct": 11,
+     "share_other_extra_eu_pct": 91
+    },
+    "7-12": {
+     "before": 1013962,
+     "after": 109940,
+     "lost": 904022,
+     "change_pct": -89.2,
+     "gain_other_extra_eu": 226711,
+     "gain_inside_eu": 45030,
+     "left_recorded_trade": 632281,
+     "share_inside_eu_pct": 5,
+     "share_other_extra_eu_pct": 25
+    },
+    "13-24": {
+     "before": 1864043,
+     "after": 224805,
+     "lost": 1639238,
+     "change_pct": -87.9,
+     "gain_other_extra_eu": 583320,
+     "gain_inside_eu": 205416,
+     "left_recorded_trade": 850502,
+     "share_inside_eu_pct": 13,
+     "share_other_extra_eu_pct": 36
+    }
+   },
+   "speed": {
+    "peak_tonnes_per_month": 75907,
+    "peak_month": 4,
+    "half": 3,
+    "four_fifths": 3
+   },
+   "takers_1_12": {
+    "MY": 209926,
+    "TR": 149191,
+    "ID": 110625,
+    "VN": 48749,
+    "IN": 43511,
+    "TW": 40899,
+    "TH": 20704,
+    "KR": 20051
+   }
+  },
+  "basel_2021": {
+   "law": "EU bans hard-to-recycle plastic waste to non-OECD countries",
+   "windows": {
+    "1-3": {
+     "before": 214306,
+     "after": 110248,
+     "lost": 104058,
+     "change_pct": -48.6,
+     "gain_other_extra_eu": 52791,
+     "gain_inside_eu": 50530,
+     "left_recorded_trade": 737,
+     "share_inside_eu_pct": 49,
+     "share_other_extra_eu_pct": 51
+    },
+    "1-5": {
+     "before": 314317,
+     "after": 178242,
+     "lost": 136075,
+     "change_pct": -43.3,
+     "gain_other_extra_eu": 82365,
+     "gain_inside_eu": 158976,
+     "left_recorded_trade": -105266,
+     "share_inside_eu_pct": 117,
+     "share_other_extra_eu_pct": 61
+    },
+    "4-6": {
+     "before": 161490,
+     "after": 116038,
+     "lost": 45452,
+     "change_pct": -28.1,
+     "gain_other_extra_eu": -5479,
+     "gain_inside_eu": 140099,
+     "left_recorded_trade": -89168,
+     "share_inside_eu_pct": 308,
+     "share_other_extra_eu_pct": -12
+    },
+    "7-12": {
+     "before": 476933,
+     "after": 263837,
+     "lost": 213096,
+     "change_pct": -44.7,
+     "gain_other_extra_eu": -41703,
+     "gain_inside_eu": 230561,
+     "left_recorded_trade": 24238,
+     "share_inside_eu_pct": 108,
+     "share_other_extra_eu_pct": -20
+    },
+    "13-24": {
+     "before": 852729,
+     "after": 525900,
+     "lost": 326829,
+     "change_pct": -38.3,
+     "gain_other_extra_eu": -50839,
+     "gain_inside_eu": 480152,
+     "left_recorded_trade": -102483,
+     "share_inside_eu_pct": 147,
+     "share_other_extra_eu_pct": -16
+    }
+   },
+   "speed": {
+    "peak_tonnes_per_month": 27992,
+    "peak_month": 4,
+    "half": 3,
+    "four_fifths": 4
+   },
+   "takers_1_12": {
+    "VN": 40038,
+    "KR": 22583,
+    "TR": 8695,
+    "IN": 7048,
+    "US": 5171,
+    "QV": 3582,
+    "UA": 3135,
+    "JP": 2942
+   }
+  },
+  "turkiye_2021": {
+   "law": "Türkiye bans ethylene polymer scrap for a few days",
+   "windows": {
+    "1-3": {
+     "before": 113613,
+     "after": 34476,
+     "lost": 79137,
+     "change_pct": -69.7,
+     "gain_other_extra_eu": -114326,
+     "gain_inside_eu": 106716,
+     "left_recorded_trade": 86748,
+     "share_inside_eu_pct": 135,
+     "share_other_extra_eu_pct": -144
+    },
+    "1-5": {
+     "before": 207847,
+     "after": 107445,
+     "lost": 100402,
+     "change_pct": -48.3,
+     "gain_other_extra_eu": -192584,
+     "gain_inside_eu": 173900,
+     "left_recorded_trade": 119085,
+     "share_inside_eu_pct": 173,
+     "share_other_extra_eu_pct": -192
+    },
+    "4-6": {
+     "before": 146915,
+     "after": 120977,
+     "lost": 25938,
+     "change_pct": -17.7,
+     "gain_other_extra_eu": -132425,
+     "gain_inside_eu": 116302,
+     "left_recorded_trade": 42060,
+     "share_inside_eu_pct": 448,
+     "share_other_extra_eu_pct": -511
+    },
+    "7-12": {
+     "before": 235570,
+     "after": 203998,
+     "lost": 31572,
+     "change_pct": -13.4,
+     "gain_other_extra_eu": 4516,
+     "gain_inside_eu": 142307,
+     "left_recorded_trade": -115251,
+     "share_inside_eu_pct": 451,
+     "share_other_extra_eu_pct": 14
+    },
+    "13-24": {
+     "before": 496097,
+     "after": 301594,
+     "lost": 194503,
+     "change_pct": -39.2,
+     "gain_other_extra_eu": -98583,
+     "gain_inside_eu": 112170,
+     "left_recorded_trade": 180916,
+     "share_inside_eu_pct": 58,
+     "share_other_extra_eu_pct": -51
+    }
+   },
+   "speed": {
+    "peak_tonnes_per_month": 28354,
+    "peak_month": 21,
+    "half": 21,
+    "four_fifths": 21
+   },
+   "takers_1_12": {
+    "GB": 23928,
+    "ID": 10107,
+    "YE": 8051,
+    "SA": 4629,
+    "QV": 3618,
+    "XK": 3451,
+    "CH": 2220,
+    "JP": 821
+   }
+  },
+  "consent_2026_as_planned": {
+   "law": "Prior consent, OECD countries only (the plan)",
+   "windows": {
+    "1-3": {
+     "before": 182817,
+     "after": 47402,
+     "lost": 135415,
+     "change_pct": -74.1,
+     "gain_other_extra_eu": -101984,
+     "gain_inside_eu": -9063,
+     "left_recorded_trade": 246462,
+     "share_inside_eu_pct": -7,
+     "share_other_extra_eu_pct": -75
+    },
+    "1-5": {
+     "before": 310445,
+     "after": 87739,
+     "lost": 222706,
+     "change_pct": -71.7,
+     "gain_other_extra_eu": -125419,
+     "share_other_extra_eu_pct": -56
+    }
+   },
+   "speed": null,
+   "takers_1_12": {
+    "SN": 9051,
+    "XS": 8315,
+    "UA": 1440,
+    "IN": 1144,
+    "CN": 1063,
+    "BA": 578,
+    "LB": 360,
+    "KE": 239
+   }
+  },
+  "consent_2026": {
+   "law": "Prior consent for every country outside the EU (the law)",
+   "windows": {
+    "1-3": {
+     "before": 344251,
+     "after": 106852,
+     "lost": 237399,
+     "change_pct": -69.0,
+     "gain_other_extra_eu": 0,
+     "gain_inside_eu": -9063,
+     "left_recorded_trade": 246462,
+     "share_inside_eu_pct": -4,
+     "share_other_extra_eu_pct": 0
+    },
+    "1-5": {
+     "before": 594762,
+     "after": 246637,
+     "lost": 348125,
+     "change_pct": -58.5,
+     "gain_other_extra_eu": 0,
+     "share_other_extra_eu_pct": 0
+    }
+   },
+   "speed": null,
+   "takers_1_12": {
+    "SN": 9051,
+    "XS": 8315,
+    "UA": 1440,
+    "IN": 1144,
+    "CN": 1063,
+    "BA": 578,
+    "LB": 360,
+    "KE": 239
+   }
+  }
+ },
+ "placebo_dates": {
+  "EXT_1-3": {
+   "n": 87,
+   "low5": -26.6,
+   "median": 3.8,
+   "high95": 32.5,
+   "lowest": -35.6
+  },
+  "EXT_1-5": {
+   "n": 81,
+   "low5": -26.1,
+   "median": 3.5,
+   "high95": 30.9,
+   "lowest": -32.1
+  },
+  "EXT_7-12": {
+   "n": 60,
+   "low5": -26.7,
+   "median": 7.6,
+   "high95": 29.3,
+   "lowest": -31.1
+  },
+  "OECD_1-3": {
+   "n": 87,
+   "low5": -17.7,
+   "median": 16.5,
+   "high95": 47.0,
+   "lowest": -33.4
+  },
+  "OECD_1-5": {
+   "n": 81,
+   "low5": -15.1,
+   "median": 16.7,
+   "high95": 40.6,
+   "lowest": -28.7
+  },
+  "OECD_7-12": {
+   "n": 60,
+   "low5": 3.7,
+   "median": 17.5,
+   "high95": 40.3,
+   "lowest": -4.4
+  },
+  "NON_OECD_1-3": {
+   "n": 87,
+   "low5": -38.3,
+   "median": -1.2,
+   "high95": 56.5,
+   "lowest": -47.1
+  },
+  "NON_OECD_1-5": {
+   "n": 81,
+   "low5": -33.3,
+   "median": -0.1,
+   "high95": 49.5,
+   "lowest": -39.9
+  },
+  "NON_OECD_7-12": {
+   "n": 60,
+   "low5": -33.0,
+   "median": 1.0,
+   "high95": 51.6,
+   "lowest": -38.4
+  },
+  "INT_1-3": {
+   "n": 87,
+   "low5": -16.0,
+   "median": 1.5,
+   "high95": 12.6,
+   "lowest": -18.7
+  },
+  "INT_1-5": {
+   "n": 81,
+   "low5": -12.5,
+   "median": 1.8,
+   "high95": 11.6,
+   "lowest": -17.6
+  },
+  "INT_7-12": {
+   "n": 60,
+   "low5": -13.6,
+   "median": 0.8,
+   "high95": 9.1,
+   "lowest": -16.4
+  }
+ },
+ "placebo_products": {
+  "4707": {
+   "china_2018": {
+    "1-3": -81.0,
+    "1-5": -71.5,
+    "4-6": -44.5,
+    "7-12": -47.4,
+    "13-24": -87.0
+   },
+   "basel_2021": {
+    "1-3": -26.5,
+    "1-5": -15.0,
+    "4-6": 26.2,
+    "7-12": -32.5,
+    "13-24": -13.9
+   },
+   "turkiye_2021": {
+    "1-3": -73.0,
+    "1-5": -58.3,
+    "4-6": -31.5,
+    "7-12": 13.6,
+    "13-24": -21.6
+   },
+   "consent_2026_as_planned": {
+    "1-3": 41.5,
+    "1-5": 43.0
+   },
+   "consent_2026": {
+    "1-3": 15.9,
+    "1-5": 13.2
+   },
+   "inside_eu_2026_months_1_4_pct": -2.0,
+   "extra_eu_noise_1_5": {
+    "n": 81,
+    "low5": -23.4,
+    "median": -0.9,
+    "high95": 66.6,
+    "lowest": -27.6
+   }
+  },
+  "7204": {
+   "china_2018": {
+    "1-3": -64.8,
+    "1-5": -63.8,
+    "4-6": -53.6,
+    "7-12": -81.9,
+    "13-24": -89.5
+   },
+   "basel_2021": {
+    "1-3": 24.9,
+    "1-5": 57.4,
+    "4-6": 157.3,
+    "7-12": 3.3,
+    "13-24": 53.2
+   },
+   "turkiye_2021": {
+    "1-3": -34.0,
+    "1-5": -20.8,
+    "4-6": -2.3,
+    "7-12": -23.0,
+    "13-24": -26.7
+   },
+   "consent_2026_as_planned": {
+    "1-3": 24.0,
+    "1-5": 29.5
+   },
+   "consent_2026": {
+    "1-3": 23.8,
+    "1-5": 22.9
+   },
+   "inside_eu_2026_months_1_4_pct": 0.5,
+   "extra_eu_noise_1_5": {
+    "n": 81,
+    "low5": -19.0,
+    "median": 4.1,
+    "high95": 51.2,
+    "lowest": -25.0
+   }
+  },
+  "7602": {
+   "china_2018": {
+    "1-3": -26.3,
+    "1-5": -17.4,
+    "4-6": 1.8,
+    "7-12": -27.8,
+    "13-24": -5.9
+   },
+   "basel_2021": {
+    "1-3": 55.9,
+    "1-5": 92.2,
+    "4-6": 127.7,
+    "7-12": 24.4,
+    "13-24": 33.0
+   },
+   "turkiye_2021": {
+    "1-3": 42.8,
+    "1-5": 26.7,
+    "4-6": 4.3,
+    "7-12": -7.9,
+    "13-24": -27.9
+   },
+   "consent_2026_as_planned": {
+    "1-3": 12.7,
+    "1-5": -0.1
+   },
+   "consent_2026": {
+    "1-3": 2.4,
+    "1-5": 0.2
+   },
+   "inside_eu_2026_months_1_4_pct": 6.8,
+   "extra_eu_noise_1_5": {
+    "n": 81,
+    "low5": -9.5,
+    "median": 6.5,
+    "high95": 27.2,
+    "lowest": -22.5
+   }
+  },
+  "3825": {
+   "china_2018": {
+    "1-3": -58.5,
+    "1-5": -52.1,
+    "4-6": 61.6,
+    "7-12": -72.4,
+    "13-24": -96.4
+   },
+   "basel_2021": {
+    "1-3": -50.0,
+    "1-5": -38.6,
+    "4-6": -28.2,
+    "7-12": 25.7,
+    "13-24": 28.1
+   },
+   "turkiye_2021": {
+    "1-3": null,
+    "1-5": -95.2,
+    "4-6": -100.0,
+    "7-12": -100.0,
+    "13-24": -98.3
+   },
+   "consent_2026_as_planned": {
+    "1-3": -16.5,
+    "1-5": -17.6
+   },
+   "consent_2026": {
+    "1-3": -3.6,
+    "1-5": -6.5
+   },
+   "inside_eu_2026_months_1_4_pct": -12.6,
+   "extra_eu_noise_1_5": {
+    "n": 81,
+    "low5": -28.3,
+    "median": 3.9,
+    "high95": 47.7,
+    "lowest": -37.3
+   }
+  }
+ },
+ "inside_eu_2026_months_1_4_pct": -0.6,
+ "polymers_2026_change_pct_months_1_5": {
+  "391510": -60.3,
+  "391520": -97.5,
+  "391530": -29.6,
+  "391590": -50.3
+ },
+ "other_baseline": {
+  "china_2018": {
+   "1-3": {
+    "before": 394836,
+    "after": 52304,
+    "lost": 342532,
+    "change_pct": -86.8,
+    "gain_other_extra_eu": 251527,
+    "gain_inside_eu": 50832,
+    "left_recorded_trade": 40173,
+    "share_inside_eu_pct": 15,
+    "share_other_extra_eu_pct": 73
+   },
+   "1-5": {
+    "before": 755867,
+    "after": 92156,
+    "lost": 663711,
+    "change_pct": -87.8,
+    "gain_other_extra_eu": 418045,
+    "gain_inside_eu": 62694,
+    "left_recorded_trade": 182972,
+    "share_inside_eu_pct": 9,
+    "share_other_extra_eu_pct": 63
+   },
+   "4-6": {
+    "before": 551169,
+    "after": 60163,
+    "lost": 491006,
+    "change_pct": -89.1,
+    "gain_other_extra_eu": 243395,
+    "gain_inside_eu": 21352,
+    "left_recorded_trade": 226259,
+    "share_inside_eu_pct": 4,
+    "share_other_extra_eu_pct": 50
+   },
+   "7-12": {
+    "before": 859045,
+    "after": 109940,
+    "lost": 749106,
+    "change_pct": -87.2,
+    "gain_other_extra_eu": 280894,
+    "gain_inside_eu": 96573,
+    "left_recorded_trade": 371638,
+    "share_inside_eu_pct": 13,
+    "share_other_extra_eu_pct": 37
+   },
+   "13-24": {
+    "before": 1805050,
+    "after": 224805,
+    "lost": 1580246,
+    "change_pct": -87.5,
+    "gain_other_extra_eu": 702109,
+    "gain_inside_eu": 270063,
+    "left_recorded_trade": 608074,
+    "share_inside_eu_pct": 17,
+    "share_other_extra_eu_pct": 44
+   }
+  },
+  "basel_2021": {
+   "1-3": {
+    "before": 271150,
+    "after": 110248,
+    "lost": 160901,
+    "change_pct": -59.3,
+    "gain_other_extra_eu": 77109,
+    "gain_inside_eu": 40039,
+    "left_recorded_trade": 43754,
+    "share_inside_eu_pct": 25,
+    "share_other_extra_eu_pct": 48
+   },
+   "1-5": {
+    "before": 473094,
+    "after": 178242,
+    "lost": 294852,
+    "change_pct": -62.3,
+    "gain_other_extra_eu": 134397,
+    "gain_inside_eu": 62168,
+    "left_recorded_trade": 98287,
+    "share_inside_eu_pct": 21,
+    "share_other_extra_eu_pct": 46
+   },
+   "4-6": {
+    "before": 278742,
+    "after": 116038,
+    "lost": 162705,
+    "change_pct": -58.4,
+    "gain_other_extra_eu": 48777,
+    "gain_inside_eu": 53048,
+    "left_recorded_trade": 60880,
+    "share_inside_eu_pct": 33,
+    "share_other_extra_eu_pct": 30
+   },
+   "7-12": {
+    "before": 455394,
+    "after": 263837,
+    "lost": 191557,
+    "change_pct": -42.1,
+    "gain_other_extra_eu": 4615,
+    "gain_inside_eu": 217519,
+    "left_recorded_trade": -30577,
+    "share_inside_eu_pct": 114,
+    "share_other_extra_eu_pct": 2
+   },
+   "13-24": {
+    "before": 1005286,
+    "after": 525900,
+    "lost": 479386,
+    "change_pct": -47.7,
+    "gain_other_extra_eu": 74052,
+    "gain_inside_eu": 369568,
+    "left_recorded_trade": 35766,
+    "share_inside_eu_pct": 77,
+    "share_other_extra_eu_pct": 15
+   }
+  },
+  "turkiye_2021": {
+   "1-3": {
+    "before": 66864,
+    "after": 34476,
+    "lost": 32389,
+    "change_pct": -48.4,
+    "gain_other_extra_eu": -93218,
+    "gain_inside_eu": 93674,
+    "left_recorded_trade": 31932,
+    "share_inside_eu_pct": 289,
+    "share_other_extra_eu_pct": -288
+   },
+   "1-5": {
+    "before": 121302,
+    "after": 107445,
+    "lost": 13856,
+    "change_pct": -11.4,
+    "gain_other_extra_eu": -175239,
+    "gain_inside_eu": 156431,
+    "left_recorded_trade": 32664,
+    "share_inside_eu_pct": 1129,
+    "share_other_extra_eu_pct": -1265
+   },
+   "4-6": {
+    "before": 82074,
+    "after": 120977,
+    "lost": -38902,
+    "change_pct": 47.4,
+    "gain_other_extra_eu": -100238,
+    "gain_inside_eu": 123845,
+    "left_recorded_trade": -62509
+   },
+   "7-12": {
+    "before": 186640,
+    "after": 203998,
+    "lost": -17358,
+    "change_pct": 9.3,
+    "gain_other_extra_eu": -146612,
+    "gain_inside_eu": 332935,
+    "left_recorded_trade": -203682
+   },
+   "13-24": {
+    "before": 335579,
+    "after": 301594,
+    "lost": 33985,
+    "change_pct": -10.1,
+    "gain_other_extra_eu": -196415,
+    "gain_inside_eu": 297300,
+    "left_recorded_trade": -66900,
+    "share_inside_eu_pct": 875,
+    "share_other_extra_eu_pct": -578
+   }
+  },
+  "consent_2026": {
+   "1-3": {
+    "before": 387400,
+    "after": 106852,
+    "lost": 280548,
+    "change_pct": -72.4,
+    "gain_other_extra_eu": 0,
+    "gain_inside_eu": 4022,
+    "left_recorded_trade": 276526,
+    "share_inside_eu_pct": 1,
+    "share_other_extra_eu_pct": 0
+   },
+   "1-5": {
+    "before": 636673,
+    "after": 246637,
+    "lost": 390036,
+    "change_pct": -61.3,
+    "gain_other_extra_eu": 0,
+    "share_other_extra_eu_pct": 0
+   }
+  }
+ },
+ "ports_pct_months_1_4": {
+  "china_2018": {
+   "to_NL_and_BE": 12.1,
+   "to_other_members": 5.1
+  },
+  "basel_2021": {
+   "to_NL_and_BE": 15.2,
+   "to_other_members": 13.5
+  },
+  "consent_2026": {
+   "to_NL_and_BE": -12.9,
+   "to_other_members": 2.9
+  }
+ },
+ "exposure": {
+  "BE": {
+   "extra_eu_2025_t": 232058,
+   "non_oecd_2025_t": 106189,
+   "non_oecd_share_pct": 46,
+   "non_oecd_oct_2026_t": 10695
+  },
+  "DE": {
+   "extra_eu_2025_t": 422238,
+   "non_oecd_2025_t": 207163,
+   "non_oecd_share_pct": 49,
+   "non_oecd_oct_2026_t": 10159
+  },
+  "ES": {
+   "extra_eu_2025_t": 216333,
+   "non_oecd_2025_t": 150723,
+   "non_oecd_share_pct": 70,
+   "non_oecd_oct_2026_t": 351
+  },
+  "GR": {
+   "extra_eu_2025_t": 26393,
+   "non_oecd_2025_t": 9055,
+   "non_oecd_share_pct": 34,
+   "non_oecd_oct_2026_t": 142
+  },
+  "IE": {
+   "extra_eu_2025_t": 64191,
+   "non_oecd_2025_t": 3032,
+   "non_oecd_share_pct": 5,
+   "non_oecd_oct_2026_t": 0
+  },
+  "IT": {
+   "extra_eu_2025_t": 97832,
+   "non_oecd_2025_t": 38829,
+   "non_oecd_share_pct": 40,
+   "non_oecd_oct_2026_t": 1258
+  },
+  "NL": {
+   "extra_eu_2025_t": 212577,
+   "non_oecd_2025_t": 162347,
+   "non_oecd_share_pct": 76,
+   "non_oecd_oct_2026_t": 27754
+  },
+  "PL": {
+   "extra_eu_2025_t": 44434,
+   "non_oecd_2025_t": 13915,
+   "non_oecd_share_pct": 31,
+   "non_oecd_oct_2026_t": 0
+  },
+  "RO": {
+   "extra_eu_2025_t": 28786,
+   "non_oecd_2025_t": 5624,
+   "non_oecd_share_pct": 20,
+   "non_oecd_oct_2026_t": 225
+  },
+  "SI": {
+   "extra_eu_2025_t": 38675,
+   "non_oecd_2025_t": 16050,
+   "non_oecd_share_pct": 41,
+   "non_oecd_oct_2026_t": 0
+  }
+ },
+ "monthly_2026_t": {
+  "EXT": {
+   "2026-01": 62304,
+   "2026-02": 105591,
+   "2026-03": 135872,
+   "2026-04": 148304,
+   "2026-05": 131756,
+   "2026-06": 29385,
+   "2026-07": 36935,
+   "2026-08": 40532,
+   "2026-09": 61659,
+   "2026-10": 78126
+  },
+  "OECD": {
+   "2026-01": 23669,
+   "2026-02": 55317,
+   "2026-03": 73572,
+   "2026-04": 82914,
+   "2026-05": 70690,
+   "2026-06": 15950,
+   "2026-07": 14512,
+   "2026-08": 16940,
+   "2026-09": 16313,
+   "2026-10": 24024
+  },
+  "NON_OECD": {
+   "2026-01": 38635,
+   "2026-02": 50274,
+   "2026-03": 62300,
+   "2026-04": 65390,
+   "2026-05": 61066,
+   "2026-06": 13435,
+   "2026-07": 22423,
+   "2026-08": 23592,
+   "2026-09": 45346,
+   "2026-10": 54102
+  },
+  "INT": {
+   "2026-01": 182148,
+   "2026-02": 196828,
+   "2026-03": 218648,
+   "2026-04": 215032,
+   "2026-05": 213147,
+   "2026-06": 230421,
+   "2026-07": 221121,
+   "2026-08": 185009,
+   "2026-09": 223615
+  },
+  "TR": {
+   "2026-01": 7562,
+   "2026-02": 40542,
+   "2026-03": 52041,
+   "2026-04": 61636,
+   "2026-05": 52370,
+   "2026-06": 983,
+   "2026-07": 1145,
+   "2026-08": 5268,
+   "2026-09": 6266,
+   "2026-10": 12791
+  },
+  "GB": {
+   "2026-01": 8102,
+   "2026-02": 8008,
+   "2026-03": 10918,
+   "2026-04": 11485,
+   "2026-05": 9544,
+   "2026-06": 5698,
+   "2026-07": 6156,
+   "2026-08": 5011,
+   "2026-09": 4886,
+   "2026-10": 5861
+  },
+  "CH": {
+   "2026-01": 5781,
+   "2026-02": 4556,
+   "2026-03": 8137,
+   "2026-04": 7625,
+   "2026-05": 6537,
+   "2026-06": 6733,
+   "2026-07": 5579,
+   "2026-08": 5276,
+   "2026-09": 3560,
+   "2026-10": 4066
+  },
+  "MY": {
+   "2026-01": 19278,
+   "2026-02": 25697,
+   "2026-03": 37957,
+   "2026-04": 28802,
+   "2026-05": 23959,
+   "2026-06": 1017,
+   "2026-07": 1109,
+   "2026-08": 1236,
+   "2026-09": 4317,
+   "2026-10": 4892
+  },
+  "ID": {
+   "2026-01": 0,
+   "2026-02": 0,
+   "2026-03": 0,
+   "2026-04": 19239,
+   "2026-05": 19395,
+   "2026-06": 4155,
+   "2026-07": 12656,
+   "2026-08": 13804,
+   "2026-09": 30756,
+   "2026-10": 28091
+  },
+  "VN": {
+   "2026-01": 14418,
+   "2026-02": 18771,
+   "2026-03": 16591,
+   "2026-04": 10800,
+   "2026-05": 6806,
+   "2026-06": 2296,
+   "2026-07": 2567,
+   "2026-08": 1879,
+   "2026-09": 1854,
+   "2026-10": 4098
+  },
+  "SN": {
+   "2026-01": 2,
+   "2026-02": 2,
+   "2026-03": 0,
+   "2026-04": 0,
+   "2026-05": 1056,
+   "2026-06": 0,
+   "2026-07": 0,
+   "2026-08": 0,
+   "2026-09": 0,
+   "2026-10": 9053
+  },
+  "XS": {
+   "2026-01": 121,
+   "2026-02": 226,
+   "2026-03": 1182,
+   "2026-04": 1640,
+   "2026-05": 1644,
+   "2026-06": 1669,
+   "2026-07": 2554,
+   "2026-08": 3252,
+   "2026-09": 2040,
+   "2026-10": 1818
+  }
+ },
+ "leave_one_reporter_out": {
+  "china_2018": {
+   "DE": {
+    "change_pct": -89.9,
+    "share_other_extra_eu_pct": 23,
+    "share_inside_eu_pct": 6
+   },
+   "NL": {
+    "change_pct": -88.9,
+    "share_other_extra_eu_pct": 26,
+    "share_inside_eu_pct": 9
+   },
+   "BE": {
+    "change_pct": -89.7,
+    "share_other_extra_eu_pct": 21,
+    "share_inside_eu_pct": -1
+   },
+   "ES": {
+    "change_pct": -88.5,
+    "share_other_extra_eu_pct": 29,
+    "share_inside_eu_pct": 7
+   },
+   "IT": {
+    "change_pct": -89.3,
+    "share_other_extra_eu_pct": 25,
+    "share_inside_eu_pct": 5
+   },
+   "FR": {
+    "change_pct": -88.8,
+    "share_other_extra_eu_pct": 24,
+    "share_inside_eu_pct": 4
+   },
+   "PL": {
+    "change_pct": -89.2,
+    "share_other_extra_eu_pct": 26,
+    "share_inside_eu_pct": 6
+   },
+   "IE": {
+    "change_pct": -89.2,
+    "share_other_extra_eu_pct": 26,
+    "share_inside_eu_pct": 6
+   }
+  },
+  "basel_2021": {
+   "DE": {
+    "change_pct": -26.8,
+    "share_other_extra_eu_pct": -38,
+    "share_inside_eu_pct": 254
+   },
+   "NL": {
+    "change_pct": -68.9,
+    "share_other_extra_eu_pct": -7,
+    "share_inside_eu_pct": 49
+   },
+   "BE": {
+    "change_pct": -44.5,
+    "share_other_extra_eu_pct": -12,
+    "share_inside_eu_pct": 123
+   },
+   "ES": {
+    "change_pct": -44.7,
+    "share_other_extra_eu_pct": -21,
+    "share_inside_eu_pct": 111
+   },
+   "IT": {
+    "change_pct": -42.7,
+    "share_other_extra_eu_pct": -21,
+    "share_inside_eu_pct": 113
+   },
+   "FR": {
+    "change_pct": -44.0,
+    "share_other_extra_eu_pct": -18,
+    "share_inside_eu_pct": 107
+   },
+   "PL": {
+    "change_pct": -43.0,
+    "share_other_extra_eu_pct": -24,
+    "share_inside_eu_pct": 105
+   },
+   "IE": {
+    "change_pct": -44.6,
+    "share_other_extra_eu_pct": -21,
+    "share_inside_eu_pct": 107
+   }
+  },
+  "consent_2026": {
+   "DE": {
+    "change_pct": -64.8,
+    "share_other_extra_eu_pct": 0,
+    "share_inside_eu_pct": -9
+   },
+   "NL": {
+    "change_pct": -73.5,
+    "share_other_extra_eu_pct": 0,
+    "share_inside_eu_pct": -2
+   },
+   "BE": {
+    "change_pct": -68.8,
+    "share_other_extra_eu_pct": 0,
+    "share_inside_eu_pct": 0
+   },
+   "ES": {
+    "change_pct": -65.2,
+    "share_other_extra_eu_pct": 0,
+    "share_inside_eu_pct": -8
+   },
+   "IT": {
+    "change_pct": -69.0,
+    "share_other_extra_eu_pct": 0,
+    "share_inside_eu_pct": 0
+   },
+   "FR": {
+    "change_pct": -69.4,
+    "share_other_extra_eu_pct": 0,
+    "share_inside_eu_pct": -1
+   },
+   "PL": {
+    "change_pct": -68.3,
+    "share_other_extra_eu_pct": 0,
+    "share_inside_eu_pct": -6
+   },
+   "IE": {
+    "change_pct": -69.4,
+    "share_other_extra_eu_pct": 0,
+    "share_inside_eu_pct": -5
+   }
+  }
+ }
+}
