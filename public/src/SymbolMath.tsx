@@ -53,12 +53,16 @@ function HomesMath({ material }: { material: MaterialKey }) {
         Collected adds back {lbs(lost)} lost at sorting plants. The study prints
         that loss as a bar without a number, so we measured the bar. It assumes
         plants sell on {Math.round(sorts * 100)}% of what they receive.
-        {deposit && ' Deposit returns skip the plant and lose less.'}
+        {deposit &&
+          ' Deposit returns skip the plant, so the study counts no loss for them.'}
       </p>
       <p>
-        <b>Nobody weighed the national total.</b> The study samples trash and
-        recycling from homes in 33 cities and counties in 2017 to 2022, then
-        multiplies by the number of US homes. It stops at the sale.
+        <b>Nobody weighed the national total.</b> The study averages samples of
+        trash and recycling from homes in 33 cities and counties, taken in 2017
+        to 2022, and multiplies by the number of US homes. The share collected
+        comes from how many homes can recycle the item, how many take part and
+        how much they put in. Some of those figures are assumptions. The study
+        stops at the sale.
         {material === 'film' &&
           ' It does not track bags returned to stores.'}{' '}
         The Recycling Partnership, a nonprofit backed by more than 80 companies,
@@ -138,11 +142,11 @@ export function SymbolMath(props: {
       {us ? <HomesMath {...props} /> : <EuropeMath {...props} />}
       <p>
         The blue line is as wide as the share that got through. Red is the rest.
-        An empty arrow has no published weight. The thinnest lines are widened
-        so you can see them. Arrowheads only point the way. EPA reads the three
-        arrows as collecting and sorting, manufacturing, and buying recycled
-        goods. This page splits the first of those in two, because the counts
-        stop there.
+        An empty arrow has no weight in these sources. The thinnest lines are
+        widened so you can see them. Arrowheads only point the way. EPA reads
+        the three arrows as collecting and sorting, manufacturing, and buying
+        recycled goods. This page splits the first of those in two, because the
+        counts stop there.
       </p>
     </details>
   )

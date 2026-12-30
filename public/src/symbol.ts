@@ -83,7 +83,7 @@ export const materialFor = (id: Id) =>
   materials.find((m) => m.items.includes(id))
 
 // The share of everything thrown out that completes each arrow. Every arrow in a
-// symbol has the same denominator. null means nobody published a weight for it.
+// symbol has the same denominator. null means its source gives no weight for it.
 export type Share = number | null
 export type Shares = [collected: Share, used: Share, made: Share]
 
