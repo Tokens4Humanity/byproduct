@@ -60,9 +60,11 @@ test('Stage new illustration, photo and vision paths without replacing the old c
     'images/pod.webp',
     'watch/heap.webp',
     'product/scissors.jpg',
+    'research/recycling.csv',
     'forms.json',
     'surfaces.json',
     'watch/not-a-photo.html',
+    'research/private-notes.csv',
     'robots.txt',
   ]) {
     await mkdir(path.dirname(path.join(b, name)), { recursive: true })
@@ -74,12 +76,14 @@ test('Stage new illustration, photo and vision paths without replacing the old c
     'forms.json',
     'images/pod.webp',
     'product/scissors.jpg',
+    'research/recycling.csv',
     'surfaces.json',
     'watch/heap.webp',
   ])
   assert.equal(await readFile(path.join(stage, 'index.html'), 'utf8'), a)
   assert.equal(await readFile(path.join(stage, 'labels.json'), 'utf8'), a)
   assert(!existsSync(path.join(stage, 'watch/not-a-photo.html')))
+  assert(!existsSync(path.join(stage, 'research/private-notes.csv')))
   assert(!existsSync(path.join(stage, 'robots.txt')))
   await verifyAssets(
     stage,

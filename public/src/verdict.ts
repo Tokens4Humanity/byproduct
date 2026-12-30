@@ -47,7 +47,7 @@ const fallback: Partial<Record<MaterialId, Call>> = {
     reason: 'Carbon black can make a tray invisible to optical sorters.',
   },
   rigid: {
-    label: 'Depends',
+    label: 'Check resin',
     reason: 'The body and cap can be different plastics.',
   },
   boxboard: {

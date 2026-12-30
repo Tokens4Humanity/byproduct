@@ -65,7 +65,14 @@ for (const url of paths) {
   }
   const internal = tags(page, /<a [^>]*?href="(\/[^"]*)"/g)
     .map((v) => new URL(v, domain).pathname)
-    .filter((p) => !p.startsWith('/product/'))
+    .filter((p) => {
+      if (!/^\/(?:images|research|product)\//.test(p)) return true
+      assert(
+        existsSync('dist' + p),
+        'Missing linked file ' + p + ' from ' + url,
+      )
+      return false
+    })
   links.set(u.pathname, internal)
   const assets = tags(
     page,

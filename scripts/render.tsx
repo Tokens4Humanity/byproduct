@@ -3,7 +3,10 @@ import path from 'node:path'
 import { renderToString } from 'react-dom/server'
 import App from '../public/src/App'
 import { routes, SITE } from '../public/src/routes'
+import { csv } from './recycling-data'
 const html = await readFile('dist/index.html', 'utf-8')
+await mkdir('dist/research', { recursive: true })
+await writeFile('dist/research/recycling.csv', csv())
 // The home photo, tapered label and pointer are separate web layers.
 // Social previews need to show the assembled design.
 await copyFile('docs/byproduct.png', 'dist/share.png')
@@ -21,9 +24,11 @@ for (const [url, [title, desc]] of Object.entries({
     ? '/images/' + url.slice(7) + '.webp'
     : url === '/landfills'
       ? '/watch/overview.png'
-      : url.startsWith('/materials')
-        ? '/images/bottle.webp'
-        : '/share.png'
+      : url === '/materials/periodic'
+        ? '/images/periodic-preview.png'
+        : url.startsWith('/materials')
+          ? '/images/bottle.webp'
+          : '/share.png'
   const route = 'dist' + (url === '/' ? '/index' : url) + '.html'
   const page = html
     .replace(/<title>.*?<\/title>/, '<title>' + esc(title) + '</title>')
@@ -32,6 +37,9 @@ for (const [url, [title, desc]] of Object.entries({
       (url === '/404'
         ? '<meta name="robots" content="noindex"/>'
         : '<link rel="canonical" href="' + SITE + url + '"/>') +
+        (url === '/materials/periodic'
+          ? '<meta name="twitter:card" content="summary_large_image"/>'
+          : '') +
         '<meta name="description" content="' +
         esc(desc) +
         '"/><meta property="og:title" content="' +
@@ -47,7 +55,9 @@ for (const [url, [title, desc]] of Object.entries({
             ? 'byproduct. Don’t lick the lid. An open yogurt cup and foil seal.'
             : picture === '/watch/overview.png'
               ? 'An accumulating trash pile and a 3D globe of estimated municipal waste generation.'
-              : title,
+              : url === '/materials/periodic'
+                ? 'The Periodic Table of Recycling. Mechanical recycling of HDPE has 78% lower modeled emissions than new resin. Dissolution has 89% more.'
+                : title,
         ) +
         '"/>',
     )

@@ -8,6 +8,8 @@ The three-arrow [logo](../public/static/logo.svg) and [paint marks](../public/sr
 
 The package evidence comes from Open Food Facts. The unlisted item is an unchanged [photograph of scissors](https://commons.wikimedia.org/wiki/File:Plastic_handle_Scissors.jpg) by Srini297 ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The watch uses Copernicus data. See [NOTICE](../NOTICE) and [source records](SOURCES.md) for attribution. No synthetic image is used to establish a material or a satellite change.
 
+The [periodic table](https://byproduct.io/materials/periodic) is rendered directly from the material reports and the same illustrations as the item checker. [Export the PNG, social preview and linked PDF](../research/materials/README.md#the-periodic-table-of-recycling). Read comparison sources in the linked reports.
+
 ## Generation record
 
 The destination names below are in [public/static/images](../public/static/images/) unless a path is given. The contact sheets are divided into individual tiles. The original prompts follow.

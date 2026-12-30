@@ -25,6 +25,7 @@ import {
 import { country, places, type Place } from './rules'
 import { Finder, Materials, SearchBox, matches, itemPath } from './Materials'
 import { Landfills } from './Landfills'
+import { Periodic } from './PeriodicTable'
 import { Methods } from './Methods'
 import { normalize, REPO } from './routes'
 import type { Scan } from './recognition'
@@ -542,6 +543,8 @@ export default function App({ path }: { path: string }) {
         fromCatalog={result.id !== 'custom'}
         {...here}
       />
+    ) : path === '/materials/periodic' ? (
+      <Periodic />
     ) : isMaterial(material) ? (
       <MaterialPage id={material} />
     ) : isId(key) ? (

@@ -67,6 +67,7 @@ https://byproduct.io/materials/mechanism
 https://byproduct.io/materials/news
 https://byproduct.io/materials/pack
 https://byproduct.io/materials/paper
+https://byproduct.io/materials/periodic
 https://byproduct.io/materials/pet
 https://byproduct.io/materials/phone
 https://byproduct.io/materials/pp

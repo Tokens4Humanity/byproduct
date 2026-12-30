@@ -21,6 +21,10 @@ This is a consumer investigation. Start at the end of the belt. Find out what su
 5. Every new statistic needs a primary link, document locator, observation period and reproducible calculation. Flag industry or advocacy sponsorship. Keep source records under `public/data` and reproducible research under `research/<topic>`. A new research topic can live independently of the website. Never publish scratch work as static assets.
 6. Use pounds and acres in the US. Convert the denominator too. EU displays use metric units. Preserve the original numbers in the evidence record. A matched pair may show a percent change. Use only a direction for a chart without totals. A one-sided price or depot cost cannot support a comparison. Never assign a result from clean industrial film to a discarded snack bag, or from aseptic cartons to chilled milk packs.
 
+For a reviewed hard-to-sort item with no verified ordinary recovery route, use **Landfill** as the household default and name an available exception. Apply it only to the affected component. Keep the assumed destination separate from measured rates and the processing comparison. A missing comparison alone cannot establish what happens to a package. Keep hazardous waste, electronics and batteries out of this default.
+
+Regenerate the periodic table and its link preview using the [materials instructions](research/materials/README.md) whenever the underlying figures, examples or layout change. Verify the selected route for every tile.
+
 ## Product and satellite checks
 
 - Use Gemini through the Worker for the default photo check. Explain the route before file selection. Send only a resized, metadata-free copy through OpenRouter. Keep the key server-side. Never store or log photos or text. Preserve a completely on-device mode and read barcodes locally. Only request a product lookup after a deliberate action.

@@ -9,6 +9,11 @@ export function Methods() {
       <p className="lead">
         What we count, what gets lost and who paid for the study.
       </p>
+      <p>
+        <a className="textlink" href="/materials/periodic">
+          The Periodic Table of Recycling
+        </a>
+      </p>
       <div className="evidence-list">
         <details>
           <summary>What counts as recycled?</summary>

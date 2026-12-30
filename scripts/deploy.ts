@@ -50,7 +50,7 @@ export async function plan(next: string, previous: string, scratch: string) {
         .split(path.sep)
         .join('/')
       if (
-        !/^(?:(?:images|watch|product)\/.+\.(?:png|webp|jpg)|(?:labels|forms|surfaces)\.json)$/.test(
+        !/^(?:(?:images|watch|product)\/.+\.(?:png|webp|jpg)|(?:labels|forms|surfaces)\.json|research\/recycling\.csv)$/.test(
           name,
         )
       )

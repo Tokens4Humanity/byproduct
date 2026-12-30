@@ -530,6 +530,48 @@ def check_food():
     )
 
 
+def check_periodic():
+    # Physical destination, sorting yield and the production comparison are independent.
+    link("/check/pod")
+    expect(page.locator(".finding-label b")).to_have_text("Landfill")
+    expect(page.locator(".finding")).to_contain_text(
+        "Too complex to recycle, no available recycling data"
+    )
+    click("Grounds")
+    expect(page.locator(".finding-label b")).to_have_text("Mixed")
+    click("Capsule")
+    expect(page.locator(".finding-label b")).to_have_text("Landfill")
+    link("/materials")
+    page.get_by_role("link", name="Periodic table").click()
+    expect(page.locator(".element")).to_have_count(36)
+    expect(page.locator(".element[data-id=hdpe]").first).to_contain_text("−78%")
+    expect(page.locator(".element[data-id=hdpe]").last).to_contain_text("+89%")
+    for role, ext in [("Data CSV", ".csv"), ("Save PNG", ".png")]:
+        with page.expect_download() as downloaded:
+            page.get_by_role("link", name=role, exact=True).click()
+        payload = downloaded.value.path().read_bytes()
+        assert downloaded.value.suggested_filename.endswith(ext)
+        if ext == ".png":
+            assert (
+                payload
+                == (root / "public/static/images/periodic-table.png").read_bytes()
+            )
+        else:
+            assert b"impact_verdict" in payload and b"Dissolution" in payload
+    page.locator(".element[data-id=hdpe]").last.click()
+    expect(page.locator(".routes button[aria-pressed=true]")).to_contain_text(
+        "Dissolution"
+    )
+    expect(page.locator(".finding-label b")).to_have_text("Bad trade")
+    page.get_by_role("link", name="Periodic table").click()
+    page.locator(".element[data-id=foil]").click()
+    expect(page.locator(".finding-label b")).to_have_text("Landfill")
+    print(
+        "Periodic table, pod and foil verdicts, paired routes and downloads passed.",
+        flush=True,
+    )
+
+
 def check_flow():
     link("/")
     click("Find an item")
@@ -540,7 +582,17 @@ def check_flow():
     click("Roof board vs. trash · Oregon Bad trade")
     expect(page.locator(".finding")).to_contain_text("Bad trade")
     expect(page.locator(".axes")).to_contain_text("Higher")
-    click("Chilled")
+    # After the comparison changes height, a WebKit auto-scroll can send
+    # a synthetic NaN click. Aim a real pointer at the visible switch.
+    chilled = page.get_by_role("button", name="Chilled", exact=True)
+    chilled.scroll_into_view_if_needed()
+    box = chilled.bounding_box()
+    assert box and box["width"] > 0 and box["height"] > 0
+    x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+    assert chilled.evaluate(
+        "(node,pt)=>node.contains(document.elementFromPoint(...pt))", [x, y]
+    )
+    page.mouse.click(x, y)
     expect(page.locator(".carton-key")).not_to_contain_text("Aluminum")
     expect(page.locator(".compare")).not_to_contain_text("Roof board")
     expect(page.locator(".loss-strip")).to_contain_text("43.8 lb")
@@ -593,7 +645,13 @@ with sync_playwright() as pw:
     )
     page = browser.new_page(viewport={"width": 1440, "height": 1000})
     page.set_default_timeout(12000)
-    page.on("pageerror", lambda e: problems.append(str(e)))
+
+    def script_error(error):
+        message = f"{page.url} {error} {error.stack}"
+        print("Script error", message, flush=True)
+        problems.append(message)
+
+    page.on("pageerror", script_error)
     page.on("request", lambda r: seen.append((r.method, r.url)))
     page.on(
         "response",
@@ -604,6 +662,7 @@ with sync_playwright() as pw:
     check_flow()
     check_food()
     check_comparisons()
+    check_periodic()
     check_world()
     check_watch()
     check_gemini()
@@ -620,6 +679,7 @@ with sync_playwright() as pw:
             "/check/tray",
             "/materials",
             "/materials/paper",
+            "/materials/periodic",
             "/landfills",
             "/check/carton",
         ]:

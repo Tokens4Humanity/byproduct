@@ -20,6 +20,7 @@ import {
   Recycle,
 } from 'lucide-react'
 import { ids, items, type Id } from './catalog'
+import { TableLink } from './PeriodicTable'
 import { verdict, landfillBasis } from './verdict'
 import { Receipts, Pic } from './common'
 import { batchChemicals, intensity, mass, plantMass, useUS } from './units'
@@ -245,7 +246,11 @@ export function Comparison({
         : ''
   if (unavailable)
     return (
-      <section className="compare" aria-label="Material comparison">
+      <section
+        className="compare"
+        id="comparison"
+        aria-label="Material comparison"
+      >
         <div className="split compared">
           <h2>Recycled vs. new</h2>
         </div>
@@ -257,7 +262,11 @@ export function Comparison({
       </section>
     )
   return (
-    <section className="compare" aria-label="Material comparison">
+    <section
+      className="compare"
+      id="comparison"
+      aria-label="Material comparison"
+    >
       <div className="split compared">
         <h2>{title}</h2>
         {link && (
@@ -370,10 +379,13 @@ export function MaterialPage({ id }: { id: MaterialId }) {
   const m = material(id)
   return (
     <main className="wrap sub single-mat">
-      <a href="/materials" className="return">
-        <ArrowLeft size={17} />
-        All materials
-      </a>
+      <div className="split">
+        <a href="/materials" className="return">
+          <ArrowLeft size={17} />
+          All materials
+        </a>
+        <TableLink />
+      </div>
       <h1>{m.name}</h1>
       <Comparison id={id} />
       <div className="mini-list">

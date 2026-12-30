@@ -2,6 +2,27 @@
 
 [Source notes](../../docs/SOURCES.md) identify the original reports. Keep national sorting estimates separate from factory yields and sale prices. Record the function of the finished material and the alternative before calculating savings.
 
+## The Periodic Table of Recycling
+
+[The interactive table](https://byproduct.io/materials/periodic) uses 36 examples from 30 groups. Every tile links to its evidence. [The selection](../../public/src/periodic.ts) includes paired routes for PET, HDPE, PP, LDPE, glass and liquid cartons. Adjacent comparisons can have different baselines.
+
+The build generates [recycling.csv](https://byproduct.io/research/recycling.csv) directly from the 52 reviewed reports. Each axis has a route value, reference value, original unit, rounded change, direction and a separate field for one-sided observations. Empty values stay empty. The change is 100 × (route − reference) / |reference|. A net credit can produce a decrease greater than 100%. The original units are preserved for replication. In EPA WARM, a ton of product is a US short ton.
+
+For the plastic tiles see Uekert et al. (2023), [Supporting Information, Table S27](https://ndownloader.figshare.com/files/38814830#page=44), [DOI](https://doi.org/10.1021/acssuschemeng.2c05497.s001). Per unit of resin the HDPE emissions pairs are 0.280 vs. 1.27 and 2.40 vs. 1.27. Mechanical recycling and dissolution give −78% and +89% respectively. The modeled minimum selling price excludes retail markup. Tox measures potential human toxicity. Point estimates in that column carry substantial uncertainty. Collection and sorting fall outside the resin comparison.
+
+The CSV keeps `impact_verdict` and `assumed_destination` separate. Landfill is the household default for a reviewed hard-to-sort item without a verified route. It supplies no numerical rate. A separate collection or specialty program can change that outcome. Compare [capsule data](https://byproduct.io/check/pod) with the [primary source notes](../../docs/SOURCES.md).
+
+Build once with `npm run build`, start `npm run preview` and install the [browser test dependencies](../../tests/requirements.txt) with Chromium. From the repository root run the following in a second terminal, substituting the displayed origin if needed.
+
+```sh
+python3 research/materials/export_table.py http://localhost:8787 .cache/table
+cp .cache/table/periodic-table.png .cache/table/periodic-preview.png public/static/images/
+npm test
+npm run seo:check
+```
+
+The exporter also writes a one-page PDF with links to the live studies. Check the print, phone and link-preview versions after changing any number, image or label.
+
 ## European observations
 
 From the repository root install `requests` from [the research dependencies](../requirements.txt) and run `python3 research/materials/eurostat.py`. The extractor uses Eurostat JSON-stat tables, preserving each value and status as a pair. It stores source responses under `.cache/eurostat`. Point `EURO_CACHE` at an empty directory for a fresh revision.

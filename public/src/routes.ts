@@ -16,6 +16,10 @@ export const routes: Record<string, [string, string]> = {
     'Material guide · byproduct',
     'Compare common recycling claims with sorting losses, possible destinations, energy and chemical costs across eight material groups.',
   ],
+  '/materials/periodic': [
+    'The Periodic Table of Recycling · byproduct',
+    'Explore 30 material groups by process. Compare emissions, energy, minimum selling price and human toxicity estimates. Download the chart and source data.',
+  ],
   '/landfills': [
     'Landfill watch · byproduct',
     'Watch global trash pile up, explore waste generation in 217 economies and compare satellite images of US and Polish landfills.',

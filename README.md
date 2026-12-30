@@ -12,6 +12,14 @@ A recycling symbol can survive a lot longer than the material. We follow everyda
 
 Select the US, the EU or one of its 27 members. A national table can group several formats. Each measurement identifies its scope, and unreported values stay unknown. [Read the evidence](docs/SOURCES.md).
 
+## The Periodic Table of Recycling
+
+[![The Periodic Table of Recycling comparing mechanical and alternative processes for PET and HDPE](public/static/images/periodic-preview.png)](https://byproduct.io/materials/periodic)
+
+[Explore the table](https://byproduct.io/materials/periodic) · [Full image](https://byproduct.io/images/periodic-table.png) · [Research data](https://byproduct.io/research/recycling.csv) · [Reproduce the chart](research/materials/#the-periodic-table-of-recycling)
+
+The same HDPE resin can come out ahead or behind on emissions. Select a tile to see the process, its alternative and the source. The data cover 52 comparisons across 30 material groups.
+
 ## Landfill watch
 
 [![A growing trash pile and a 3D globe of estimated municipal waste generation](docs/landfills.png)](https://byproduct.io/landfills)

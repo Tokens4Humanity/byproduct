@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Search, ArrowUpRight, ArrowRight } from 'lucide-react'
 import { categories, ids, items, type Id } from './catalog'
+import { TableLink } from './PeriodicTable'
 import { Pic } from './common'
 import {
   materialIds,
@@ -118,7 +119,10 @@ export function Materials() {
   return (
     <main className="wrap sub guide">
       <h1>Is recycling worth it?</h1>
-      <p className="lead">Made from scrap vs. made from scratch.</p>
+      <div className="guide-call">
+        <p className="lead">Made from scrap vs. made from scratch.</p>
+        <TableLink />
+      </div>
       <div className="spotlights">
         <a href="/materials/paper">
           <Pic id="paper" />
