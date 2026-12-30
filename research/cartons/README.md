@@ -70,12 +70,17 @@ We wrote [predictions](PREDICTIONS.md) before opening each source.
 | Citeo, 37 French bale checks, 2025 | Items that are not drink cartons | 10% (5–15) | 13.1% | Hit |
 | TU Wien, Vienna, 2025 | Moisture and dirt in separately collected cartons | 28% (19–35) | 23.0% and 22.7% | Hit |
 | Citeo | Moisture, food and stray items together | 21% (6–36) | Not reported | No test |
+| Wageningen and Aachen, six batches at one German mill, 2013 | Fiber out per fiber in | 79% (65–91) | 77, 85, 85, 86, 87 and 99.5% | **Miss** |
 | TU Wien | Fiber share by carton type | 72% and 78% | Not reported | No test |
 | Berlin case study, 2025 | Material returned in Germany | 37% (30–44) | Not opened | No test |
 
-Both hits test the dirt. **Neither tests the grams that leave a mill**, and we found no independent mill balance that does. The host of the Berlin paper blocks our network. The Vienna study replaced it. Anyone who can open the paper can finish that test with the numbers above.
+Both hits test the dirt. **The mill test is a miss, and it matters.** We asked for nine in ten batches inside our range and got five of six. Five of the six also beat our middle. So our fiber yield is probably too low.
 
-We did not retune anything afterwards. With Vienna's dirt, the German middle would move from 34.5 to 37 g.
+With the mill test's yields instead of ours, the middle rises from 36 to 39 g in Germany, 35 to 39 g in the Netherlands, 48 to 52 g in Belgium and 33 to 37 g in France. It rises by less than 3 g elsewhere. Every new middle stays inside the published range and below the reported rate. The website says so too. The code keeps this as `with_pilot_yield`.
+
+The test has limits. It is one mill, in 2013, with batches of 3 to 5 t. Its authors say the values show a magnitude only, because the water measurements were uncertain. Our own 80% goes back to work by the same institute, and this website already cited the report for its water and power use. We had not opened its yields. No source we found tests the final grams for a whole country. The host of the Berlin paper blocks our network. The Vienna study replaced it. Anyone who can open the paper can finish that test with the numbers above.
+
+We did not retune the headline afterwards. With Vienna's dirt, the German middle would move from 34.5 to 37 g.
 
 ## Robustness
 
@@ -123,7 +128,7 @@ The French, Canadian and Brazilian figures come from industry groups or a carton
 
 ## Limits
 
-- **The mill is borrowed.** Fiber yield comes from Dutch studies and a laboratory for every country. This is the biggest weakness. No mill publishes pulp out per tonne of cartons in.
+- **The mill is borrowed.** Fiber yield comes from Dutch studies and a laboratory for every country. This is the biggest weakness. The one mill test we found suggests it is too low by about 6 points. We found no mill that publishes pulp out per tonne of cartons in.
 - Most countries publish one rate for all cartons. We apply it to chilled and long-life alike. Only Japan reports them apart.
 - Inputs are drawn independently. If dirty bales also give less fiber, the low end is too high.
 - Aluminum is counted as back when it leaves inside a plastic product. Very little returns as metal.

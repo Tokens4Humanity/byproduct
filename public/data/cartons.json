@@ -16,6 +16,7 @@
     "delivery",
     12.0
    ],
+   "milltest": 3.1,
    "fresh": {
     "back": [
      30.4,
@@ -109,6 +110,7 @@
     "delivery",
     10.3
    ],
+   "milltest": 3.2,
    "fresh": {
     "back": [
      30.5,
@@ -202,6 +204,7 @@
     "yield",
     8.1
    ],
+   "milltest": 4.3,
    "fresh": {
     "back": [
      38.3,
@@ -294,6 +297,7 @@
     "delivery",
     11.0
    ],
+   "milltest": 3.3,
    "fresh": {
     "back": [
      26.7,
@@ -387,6 +391,7 @@
     "delivery",
     12.2
    ],
+   "milltest": 0.3,
    "fresh": {
     "back": [
      4.9,
@@ -482,6 +487,7 @@
     "delivery",
     37.8
    ],
+   "milltest": 0.2,
    "fresh": {
     "back": [
      15.0,
@@ -576,6 +582,7 @@
     "delivery",
     16.5
    ],
+   "milltest": 2.7,
    "fresh": {
     "back": [
      21.9,
@@ -669,6 +676,7 @@
     "delivery",
     40.9
    ],
+   "milltest": 0.4,
    "fresh": {
     "back": [
      3.5,
@@ -761,6 +769,7 @@
     "delivery",
     24.5
    ],
+   "milltest": 1.9,
    "fresh": {
     "back": [
      16.0,

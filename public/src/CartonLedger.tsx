@@ -20,6 +20,7 @@ type Country = {
   refs: Source[]
   fresh: Pack
   long: Pack
+  milltest: number
 }
 export const cartonCountries = data.countries as unknown as Record<
   string,
@@ -165,9 +166,18 @@ export function CartonLedger({
           We start from dry, empty cartons sold. Dirt and moisture come off the
           delivered weight. Several inputs are borrowed from other countries.
           Burning never counts as coming back. A register that counts deliveries
-          is following its own rules.
+          is following its own rules.{' '}
+          {!fresh &&
+            c.milltest >= 0.5 &&
+            'A 2013 mill test lost less fiber than we assume. It would add about ' +
+              number(c.milltest, 0) +
+              ' ' +
+              unit +
+              '.'}
         </p>
-        <Receipts ids={[...c.refs, 'cartonNL', 'nlClimate', 'cartonLab']} />
+        <Receipts
+          ids={[...c.refs, 'cartonNL', 'nlClimate', 'cartonLab', 'cartonPilot']}
+        />
       </details>
     </section>
   )

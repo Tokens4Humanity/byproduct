@@ -46,6 +46,13 @@
       "refs": []
     }
   },
+  "held_out": {
+    "pilot_yield": {
+      "trials": [0.857, 0.995, 0.773, 0.845, 0.870, 0.85],
+      "why": "Fiber out per fiber in, six batches at one German mill, 2013. Table 125, p. 140. Opened after the ledger was fixed, so it is a check and not an input. The authors warn that water measurements make each value uncertain.",
+      "refs": ["cartonPilot"]
+    }
+  },
   "countries": {
     "DE": {
       "name": "Germany", "period": "2024",

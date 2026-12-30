@@ -7,7 +7,7 @@ Python 3.11+, no packages, no network. Run from the repository root:
 import json
 import random
 from pathlib import Path
-from statistics import fmean
+from statistics import fmean, median
 
 HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
@@ -231,6 +231,17 @@ ASK = {
 }
 
 
+def with_pilot_yield(n=N // 5):
+    """The answer if fiber yield followed the 2013 mill test, which we opened after fixing the ledger."""
+    trials = sorted(DATA["held_out"]["pilot_yield"]["trials"])
+    keep = SHARED["yield"]
+    SHARED["yield"] = [trials[0], median(trials), trials[-1]]
+    try:
+        return {c: summary([total(s) for _, s in simulate(c, "long", n=n)]) for c in DATA["countries"]}
+    finally:
+        SHARED["yield"] = keep
+
+
 def extract(results):
     """The small file the website reads."""
     out = {}
@@ -240,6 +251,7 @@ def extract(results):
         out[code] = {k: r[k] for k in ("name", "period", "reported", "counts", "refs")} | {
             "ask": ASK[next(iter(r["long"]["narrowing"]))],
             "lever": [lever, gain[lever]],
+            "milltest": round(results["with_pilot_yield"][code][1] - r["long"]["back"][1], 1),
         }
         for kind in KINDS:
             out[code][kind] = {
@@ -288,6 +300,7 @@ def build(n=N):
         "seed": SEED,
         "countries": {c: country(c, n) for c in DATA["countries"]},
         "levers": levers(),
+        "with_pilot_yield": with_pilot_yield(),
         "no_figure": DATA["no_figure"],
     }
 

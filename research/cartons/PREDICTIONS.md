@@ -30,9 +30,9 @@ The French report was opened. The Berlin paper was not. Its host blocks our netw
 | Vienna, long-life cartons | Fiber share, clean and dry | 72% | 68–74% |
 | Vienna, chilled cartons | Fiber share, clean and dry | 78% | 76–80% |
 
-## Third round, 15:24 UTC
+## Third round, 15:21 UTC
 
-Rounds one and two only test the dirt. The [technical report on the 2013 Dutch pilot](https://research.wur.nl/en/publications/pilot-beverage-cartons-extended-technical-report/) may hold measured pulping yields. We know its title, authors and abstract, not its numbers.
+Rounds one and two only test the dirt. The [technical report on the 2013 Dutch pilot](https://research.wur.nl/en/publications/pilot-beverage-cartons-extended-technical-report/) may hold measured pulping yields. We know its title, authors and abstract, not its yields. The website already cites one of its tables for water and power use.
 
 This is a weaker test. Our middle of 80% goes back to one mill measurement from 2013, which may come from the same pilot. Agreement with the middle would prove little. The spread between trials is the part we have not seen.
 
@@ -42,4 +42,4 @@ This is a weaker test. Our middle of 80% goes back to one mill measurement from 
 
 A hit needs at least nine in ten trials inside the range. If the report gives only pulp per tonne of delivered cartons, we convert it with the fiber and dirt shares it reports, or call it no test.
 
-The outcomes are in the [README](README.md#tests-against-sources-we-had-not-opened). The Berlin rows were never tested.
+The outcomes are in the [README](README.md#tests-against-sources-we-had-not-opened). The Berlin rows were never tested. The third round is a miss.

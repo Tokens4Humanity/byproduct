@@ -46,6 +46,14 @@ class Ledger(unittest.TestCase):
             for a, b in zip(got, base):
                 self.assertAlmostEqual(a, b, delta=1)
 
+    def test_mill_check_leaves_the_ledger_alone(self):
+        before = list(L.SHARED["yield"])
+        got = L.with_pilot_yield(n=2_000)
+        self.assertEqual(before, L.SHARED["yield"])
+        for code, r in self.saved["countries"].items():
+            low, mid, high = r["long"]["back"]
+            self.assertTrue(mid < got[code][1] < min(high, r["reported"]), code)
+
     def test_saved_files_match_the_code(self):
         for code in ("BE", "IT", "JP"):
             got = L.summary([L.total(s) for _, s in L.simulate(code, "long")])
