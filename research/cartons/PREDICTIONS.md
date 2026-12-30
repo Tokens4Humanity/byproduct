@@ -29,3 +29,5 @@ The French report was opened. The Berlin paper was not. Its host blocks our netw
 | Vienna, separately collected cartons | Moisture and dirt as a share of delivered weight | 28% | 19–35% |
 | Vienna, long-life cartons | Fiber share, clean and dry | 72% | 68–74% |
 | Vienna, chilled cartons | Fiber share, clean and dry | 78% | 76–80% |
+
+The outcomes are in the [README](README.md#tests-against-sources-we-had-not-opened). The Berlin rows were never tested.

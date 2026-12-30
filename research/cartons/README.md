@@ -1,119 +1,155 @@
-# How much of a carton can the mills give back?
+# How much of a milk carton actually gets recycled?
 
-Germany reported that 70% of its liquid cartons went to material recycling in 2023. That is the weight handed to a recycler. We started at the other end and asked how much could come back out.
+**In the nine countries we could work out, between 3 and 60 g of every 100 g of used long-life carton comes back as usable material. Japan returns about 2 g of its foil-lined packs. The middle estimate is 50 to 70% of the reported rate, and a quarter of it in Italy.**
 
-**At most 66% of the carton weight used in 2023 could have returned as material through the plants we could document.** That allows clean bales, no fiber loss, a full plastic-aluminum plant in Germany and complete recycling of every exported carton. It assumes German mills sent no plastic-aluminum rejects abroad. With losses found in published measurements the range is 21% to 60%. The central case is 38%. The range is wide because three plant figures are not public.
+Who can use this:
 
-![Reported recycling against a mass balance for 2014 to 2023, and the countries that took German cartons in 2023 and 2024](ceiling.svg)
+- **Someone at the bin.** Little changes. Empty the carton and use the local carton route. In the United States and Japan, getting it collected matters most.
+- **A maker choosing a package.** Foil or no foil changes the answer by about 1 g in most countries. In Japan it changes 18 g to 2 g, because few places take foil-lined packs.
+- **A regulator.** Collection has the most to give in eight of nine countries. Italy is nearly a tie with fiber yield. A plant for the leftover plastic and aluminum never comes first. Before setting a target, ask for one number: what a delivered bale really contains.
 
-The reported rate follows German law. The register says so itself: its rates "do not reflect the quantity of recycled materials (output from recycling)". Nothing here suggests misreporting by any company or agency.
+![Reported recycling rate against the grams that come back from 100 g of carton in nine countries](countries.svg)
+
+The rates and the grams answer different questions. Most registers say openly what they count. No gap here means that anyone misreported.
+
+The same ledger is on the [carton page](https://byproduct.io/check/carton), with a country choice and the sources.
 
 ## Results
 
-Percent of the weight of cartons used. [The method](PROTOCOL.md) was written before the script ran. The source figures had already been read.
+Grams back from 100 g of clean, dry carton sold. Middle, with the 5th to 95th percentile.
 
-| Year | Reported | No-loss ceiling | Low | Central | High |
+| Country | Reported | Chilled | Long-life | Fiber | Plastic | Aluminum | Number worth asking for |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Belgium | 80% | 49 (38–62) | 48 (38–60) | 37 (28–47) | 9.2 (6.9–12.0) | 1.9 (1.5–2.5) | Dirt in the bales |
+| Germany | 70% | 37 (30–44) | 36 (30–44) | 28 (23–34) | 6.5 (3.5–10.2) | 1.4 (0.7–2.2) | Fiber lost at the mill |
+| Netherlands | 51% | 37 (30–44) | 36 (29–42) | 30 (23–37) | 5.0 (0.5–9.1) | 1.0 (0.1–1.9) | Fiber lost at the mill |
+| France | 57% | 35 (27–44) | 33 (26–42) | 28 (21–36) | 4.5 (3.3–5.9) | 0.9 (0.7–1.3) | Dirt in the bales |
+| Canada | 57% | 29 (22–39) | 28 (21–38) | 24 (18–30) | 3.9 (0.4–8.3) | 0.8 (0.1–1.8) | Dirt in the bales |
+| Brazil | 39% | 21 (16–28) | 21 (15–27) | 17 (13–22) | 2.9 (0.3–6.0) | 0.6 (0.1–1.3) | Dirt in the bales |
+| Italy | 44% | 12 (5–21) | 12 (5–20) | 11 (4–19) | 0.6 (0.1–1.2) | 0.1 (0.0–0.2) | Fiber lost in ordinary mills |
+| United States | 8% | 4.8 (3.5–6.3) | 4.6 (3.3–6.2) | 3.8 (2.8–5.0) | 0.6 (0.1–1.3) | 0.1 (0.0–0.3) | Dirt in the bales |
+| Japan | 30% | 18 (15–21) | 1.9 (1.6–2.2) | 1.8 (1.5–2.1) | 0.1 (0.0–0.1) | 0.0 (0.0–0.0) | Fiber lost at the mill |
+
+Fiber, plastic and aluminum are for the long-life carton. The Japanese rate covers packs without foil only. For foil packs it was 3.4% in FY2022.
+
+The last column holds one input at its middle and asks how much narrower the range gets. Bale dirt wins in five countries. Fiber loss at the mill wins in the other four, and in Italy that means ordinary paper mills. Germany is the close call: fiber yield cuts the range by 27%, plastic and aluminum recycling by 20%.
+
+[countries-results.json](countries-results.json) holds every segment.
+
+### What the numbers show
+
+1. **Italy counts two different trips.** About 6.8 kt went to two mills with a carton line. Almost 30 kt stayed inside mixed paper and went to ordinary mills. Nobody publishes how much fiber those mills get out. That one gap explains two thirds of the Italian range.
+2. **A standard dirt deduction hides a lot.** France takes off 10% and the Dutch rate builds in 10%. Dutch bales measured near 29% and Vienna cartons 23%. The Dutch operator says its 10% may be too low and plans a study.
+3. **Plastic and aluminum remain the weak spot.** At best about 11 of 28 g come back, in Belgium. We found a national figure for how much is recycled only in Belgium and France.
+4. **The United States loses it before the mill.** About 93 g of 100 g never arrive.
+
+## What raises the answer most
+
+Grams gained per 100 g of long-life carton if one step reached the best level documented anywhere in this set.
+
+| Country | Now | More delivered | Less fiber lost | More plastic and aluminum recycled | All three |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 2018 | 75.7 | 56.1 | 23.0 | 31.2 | 48.9 |
-| 2019 | 76.6 | 58.5 | 23.3 | 31.6 | 51.1 |
-| 2020 | 77.6 | 61.7 | 23.6 | 32.0 | 54.1 |
-| 2021 | 74.8 | 65.7 | 22.7 | 38.6 | 59.1 |
-| 2022 | 62.8 | 58.7 | 19.1 | 33.9 | 52.7 |
-| 2023 | 70.4 | 66.4 | 21.4 | 37.6 | 59.6 |
-| 2023 register | 71.3 | 67.9 | 21.7 | 38.6 | 60.6 |
-| 2024 register | 69.5 | 69.5 | 21.1 | 39.4 | 59.0 |
+| Belgium | 49.1 | 0.0 | 8.1 | 0.0 | 57.2 |
+| Netherlands | 35.4 | 10.3 | 6.3 | 2.7 | 57.2 |
+| Germany | 34.5 | 12.0 | 6.0 | 1.9 | 57.2 |
+| France | 34.1 | 11.0 | 6.1 | 2.9 | 57.2 |
+| Canada | 29.2 | 16.5 | 5.2 | 2.2 | 57.2 |
+| Brazil | 21.2 | 24.5 | 3.8 | 1.6 | 57.2 |
+| Italy | 11.8 | 12.2 | 11.6 | 4.7 | 57.2 |
+| United States | 4.7 | 40.9 | 0.8 | 0.4 | 57.2 |
+| Japan | 1.9 | 37.8 | 0.4 | 0.5 | 57.2 |
 
-The first six rows cover all liquid cartons. The register rows cover beverage cartons licensed with the dual systems, a smaller base. The two bases should not be joined into one series. [results.json](results.json) holds 2014 to 2017 and every variant.
+Best levels: 66% of clean carton weight arriving (Belgium, our middle), 97% fiber yield (a laboratory estimate) and 73% of the leftover plastic and aluminum recycled (Belgium). These are grams, not costs. Even with all three, 43 g of every 100 g are still lost.
 
-1. **The gap held in all ten years from 2014 to 2023 and vanished in 2024.** A second plant for plastic and aluminum opened that year. Total nameplate then exceeded the rejects from every carton delivered, so the ceiling stops being informative. Only losses separate the two numbers after that.
-2. **The 2023 gap is thin.** Some 6.7 kt of rejects had no documented plant. If German mills sent that much to a plant abroad, the ceiling would reach the reported rate. In 2018 the figure was 33 kt.
-3. **Mill closures do not cap the reported rate.** We expected them to. The carton rate fell 11.4 points in 2022, more than any control material in any year. It fell only 1.8 points in 2024, when a mill that had taken over a third of German cartons shut. The rule needed both, so the idea failed. Cartons recycled in Germany dropped by 33.2 kt. Exports rose by 32.1 kt, of which 19.7 kt went outside the EU. The register names Türkiye.
-4. **No single missing number settles it.** Fiber yield, plastic-aluminum throughput and bale impurity each move the 2023 result by 9 to 11 points. Throughput narrows the range most from 2022 to 2024. Fiber yield does in 2021. Our rule for naming one winner was not met.
-5. **Perfect collection still leaves a quarter behind.** If every carton arrived clean, 80% of the fiber came back and German plants ran full at 80% yield, 67% of the weight would return with 2023 plants and 76% with 2024 plants.
+## Tests against sources we had not opened
 
-The register describes a "29%" decline in the German share in 2024. The share fell by 29 percentage points, from 76.5% to 47.2%. The tonnage fell by 39%.
+We wrote [predictions](PREDICTIONS.md) before opening each source.
 
-## Why the numbers can differ without anyone being wrong
+| Source | Quantity | Predicted | Published | Verdict |
+| --- | --- | ---: | ---: | --- |
+| Citeo, 37 French bale checks, 2025 | Items that are not drink cartons | 10% (5–15) | 13.1% | Hit |
+| TU Wien, Vienna, 2025 | Moisture and dirt in separately collected cartons | 28% (19–35) | 23.0% and 22.7% | Hit |
+| Citeo | Moisture, food and stray items together | 21% (6–36) | Not reported | No test |
+| TU Wien | Fiber share by carton type | 72% and 78% | Not reported | No test |
+| Berlin case study, 2025 | Material returned in Germany | 37% (30–44) | Not opened | No test |
 
-- The law measures delivery. Moisture, leftover milk and stray packaging count in the delivered weight. The weight of cartons used is clean and dry.
-- UBA states that residues and foreign material must be deducted from the delivered weight under the EU method. It counts only the fiber of cartons as paper recycling there.
-- Mill rejects burned in a cement kiln replace fuel. This study counts them as energy, never as returned material.
-- Stocks can move between years. The Dutch 2020 figure includes bales held over from 2019.
-- Rejects from German mills may go to plants in other EU countries. We found no tonnage.
+Both hits test the dirt. **Neither tests the grams that leave a mill**, and we found no independent mill balance that does. The host of the Berlin paper blocks our network. The Vienna study replaced it. Anyone who can open the paper can finish that test with the numbers above.
 
-## The balance
+We did not retune anything afterwards. With Vienna's dirt, the German middle would move from 34.5 to 37 g.
 
-A carton is fiber plus plastic, with aluminum in shelf-stable packs. Pulping returns the fiber. The remaining plastic and aluminum, called PolyAl, needs its own plant. German nameplate was 18 kt a year from 2021. Another plant of similar size opened in 2024.
+## Robustness
 
-For each year the ceiling is `(D·f + min(D·(1−f), K + X·(1−f))) / U`. `U` is cartons used, `D` delivered, `X` exported, `f` the fiber share and `K` the nameplate. The range multiplies in bale impurity, fiber yield and PolyAl yield.
+- **No middle values.** Drawing every input evenly between its ends moves the middle by less than 1 g. The German range widens from 30–44 to 28–48 g.
+- **Bales as clean as the standard says.** With 10% dirt the Dutch middle rises from 35 to 45 g, against 51% reported. Germany rises from 35 to 42 g and France from 34 to 39 g. The gap narrows and stays.
+- **The older German study.** A different calculation gave 39% for 2024 with a 21–59% range. It took the worst corners. This one draws inputs independently.
+- **Our own off switch.** The plan said the idea fails if reported and middle values agree within 5 points in most countries. That happened only in the United States.
 
-| Input | Low | Central | High | Source |
-| --- | ---: | ---: | ---: | --- |
-| Part of a bale that is not carton | 15% | 29.1% | 38% | Wageningen, tables 3, 7 and 8. Small fresh milk packs, the average bale, and 1 − 21.2 / 34.17 |
-| Fiber that becomes pulp | 70% | 80% | 100% | [Laboratory board yield](../../docs/SOURCES.md), Wageningen tables 8 and 9 (13.01 / 16.2), no loss |
-| Fiber share of a carton | 70% | 72.0–72.8% | 74.6% | Deutsche Umwelthilfe, UBA for each year, Wageningen table 7 |
-| PolyAl yield | 0% | 80% | 100% | Nobody publishes output. Wageningen also assumed 80% |
+Single middle cases in this section and the lever table differ slightly from the medians above.
 
-The range takes the worst corners, so it needs no assumption about how the inputs relate. It is not a confidence interval. Independent uniform draws give a 95% span of 27% to 51% for 2023. That is narrower only because it assumes independence.
+## How it works
 
-## Checks
+Each country runs through one chain: sold, delivered, dirt removed, pulped, leftovers treated. Every layer splits into what comes back, what the mill loses, what is burned or buried afterwards and what never arrived. The four parts sum to the layer in all 20,000 draws. On the page the solid part is the 5th percentile. The striped part runs to the 95th. The losses share the rest in proportion to their averages.
 
-- **Placebo.** The closure rule stayed silent in 2020, 2021 and 2023. Controls are paper, glass, two plastics measures, aluminum and steel. Other paper composites are left out because they lost a mill too.
-- **Measured case.** Inputs quoted by Deutsche Umwelthilfe for German cartons, applied to the Dutch 2020 tonnage, predict 23.8% of used weight as pulp fiber. Wageningen's estimate is 23.6%. This tests the balance and the impurity figure. It does not test any German plant.
-- **Other base.** The dual-system register gives a 2023 ceiling of 67.9% against 71.3% reported.
-- **No foreign PolyAl recycling.** The 2023 ceiling drops to 61.9%.
-- **Highest fiber share.** The 2023 ceiling rises to 67.5%, still below 70.4%.
-- **Residual waste.** This one decided nothing. Sorting of German household residual waste found about 100 kt of all composite packaging. The balance needs 41 kt of cartons outside recycling in 2018 if bales are clean and 79 kt if they are 29% other matter. Both fit, because cartons were not listed separately.
+Burning never counts as coming back. Plant capacity only caps a figure.
+
+[The plan](PLAN-COUNTRIES.md) came first. [countries.json](countries.json) gives every input, its reason and its source key in [sources.json](../../public/data/sources.json).
+
+| Input | Range | From |
+| --- | --- | --- |
+| Fiber in a chilled carton | 75–80% | Wageningen, table 4. Carton Council design guide |
+| Fiber in a long-life carton | 67–75%, aluminum 4–6% | Same |
+| Dirt and moisture, measured | 15 / 29 / 38% | Wageningen, tables 3, 7 and 8. Used for Germany and the Netherlands |
+| Dirt and moisture, no local measurement | 4.5–38%, even | UK buyer guidance quoted by Eunomia, p. 48, to the Dutch balance |
+| Fiber yield, carton line | 59 / 80 / 97% | CE Delft, tables 8 and 10. Wageningen, tables 8 and 9. Cellulose 2026 |
+| Fiber yield, ordinary mill | 0–80%, even | Unknown. Eunomia, p. 2, says 2 to 4 minutes of pulping is too short |
+| Plastic and aluminum plant yield | 63 / 80 / 100% | Palurec slides, 2026, pp. 2 and 9 |
+| Leftovers recycled | Country figure, or 0–100% | See below |
+
+| Country | What we used | Where |
+| --- | --- | --- |
+| Germany, 2024 | 158.8 kt licensed, 110.3 kt delivered, 15 kt into one residue plant | UBA workbook, Destatis, Palurec |
+| Netherlands, 2025 | 51% net rate with a 38% deduction. We solve for the delivered weight, which is not printed | Verpact, pp. 21–22 and 33 |
+| Belgium, 2024 | 11,924 of 14,982 t. Fiber 9,588 of 11,237 t and plastic with aluminum 2,336 of 3,746 t, from the rows with and without cartons | Interregional Packaging Commission, section 4.1 |
+| France, 2023 | 66 kt sold, 42 kt delivered. 47% of leftovers recycled in 2024 | Alliance Carton Nature, pp. 7 and 10 |
+| Italy, 2024 | 6.8 kt to carton mills, almost 30 kt in mixed paper. 89 kt sold in 2023, called stable | Comieco, pp. 39–42, and 2023 report, p. 6 |
+| Japan, FY2024 | 30.1% of used packs without foil. Foil packs 3.4% in FY2022 | Yokankyo, Kyoto Prefecture |
+| Canada, 2025 | 57%, part collected and part baled | Carton Council of Canada, home page and method, table 1 |
+| United States, 2024 | 35,762 of 422,553 short tons, households | The Recycling Partnership, pp. 22–24 |
+| Brazil, 2023 | 104 kt, 39.1% | Tetra Pak Brasil |
+
+The French, Canadian and Brazilian figures come from industry groups or a carton maker. We found nothing independent to check them.
+
+**No usable figure.** For the United Kingdom, a 2020 study assumed a 48% collection rate from a Welsh survey, and the only mill pulping cartons [stopped in 2026](https://www.euwid-paper.com/news/companies/uk-loses-domestic-liquid-carton-recycling-capacity-as-sonoco-stainland-halts-reprocessing-130826/). For Spain, the delivered weight in that study dates from 2012. We tried trade press and a search for government tonnages for the first, and the national packaging scheme for the second.
 
 ## Limits
 
-- Bale impurity and fiber yield come from Dutch cartons. The Dutch buy more thick yogurt and custard in cartons, which leaves more residue. A German bale analysis could move the central case up.
-- The mill yield rests on transfer figures measured at one German mill in 2013. The central inputs are shared with earlier work, so agreement with it is not independent support.
-- Two closures are two events. High energy prices hit mills in 2022 as well.
-- No mill publishes the capacity of its carton pulping line. Total paper output, such as the 210 kt a year reported for Raubling, says little about cartons. The planned comparison with mill nameplates was therefore impossible, and closures stand in for it.
-- PolyAl nameplates cover rejects as delivered, which carry water and some fiber. We let them carry clean, dry plastic and aluminum only. The plants may also take foreign rejects. Both choices raise the ceiling.
-- The fiber share for years before 2020 repeats 2020. For 2024 it repeats 2023.
-- `TODO_VERIFY`: how much each PolyAl plant took in and sold, and where German mill rejects went before 2024.
+- **The mill is borrowed.** Fiber yield comes from Dutch studies and a laboratory for every country. This is the biggest weakness. No mill publishes pulp out per tonne of cartons in.
+- Most countries publish one rate for all cartons. We apply it to chilled and long-life alike. Only Japan reports them apart.
+- Inputs are drawn independently. If dirty bales also give less fiber, the low end is too high.
+- Aluminum is counted as back when it leaves inside a plastic product. Very little returns as metal.
+- "Usable" means sold as pulp or plastic. It does not mean a new milk carton.
+- The years differ by country, so this is not a league table.
+- The top of the Japanese film range (20%) is our judgment.
+- Industrial scrap is left out of Italy and Japan.
+- `TODO_VERIFY`: how much carton fiber an ordinary paper mill recovers, and how much foreign residue the German plants take.
 
-Nameplates appear here only as an upper limit. They are never a recovery rate.
-
-Three publishable numbers would replace most of this range: tonnes in and out of the PolyAl plants, one annual German bale analysis and pulp sold per tonne of cartons at the mill.
-
-## Changes from the protocol
-
-- The protocol did not say which plants the central PolyAl case fills. We used German plants only.
-- The tonnage of rejects without a plant was added after seeing how close the 2023 numbers were.
-- The figure leaves out 2024 because its base differs.
+A yearly bale analysis, pulp out per tonne of cartons, and residue sent to a recycler would replace most of this range.
 
 ## Prior work
 
-[Deutsche Umwelthilfe](https://www.duh.de/fileadmin/user_upload/download/Projektinformation/Kreislaufwirtschaft/Verpackungen/240418_Recyclingquote_Getraenkekarton_2021_final.pdf), an environmental group that campaigns for a deposit, published a mass balance for 2021 with a recycled share of 37.9%. It already used the 18 kt nameplate. [Eunomia for Zero Waste Europe](https://zerowasteeurope.eu/wp-content/uploads/2020/12/zero_waste_europe_report_-beverage-carton_en.pdf) recalculated German rates in 2020. Wageningen did the Dutch case. New here are the ceiling that needs no loss estimate, the ten-year series, ranges in place of points, the closure test and the ranking of missing numbers. A [Berlin case study](https://zenodo.org/records/17962647) from December 2025 covers the same chain. We read only its abstract.
+[Eunomia for Zero Waste Europe](https://zerowasteeurope.eu/wp-content/uploads/2020/12/zero_waste_europe_report_-beverage-carton_en.pdf) recalculated four European rates in 2020. [Wageningen](https://edepot.wur.nl/567789) did the Dutch balance. [Deutsche Umwelthilfe](https://www.duh.de/fileadmin/user_upload/download/Projektinformation/Kreislaufwirtschaft/Verpackungen/240418_Recyclingquote_Getraenkekarton_2021_final.pdf) did Germany for 2021. A brief search found no ledger that puts these countries on one basis by layer with ranges.
 
-## Sources
-
-| Figure | Source and locator | Period |
-| --- | --- | --- |
-| Used, delivered, exported | [UBA Texte 66/2026](https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-05/66_2026_TEXTE.pdf), table 45, p. 164. Earlier years in [166/2020](https://www.umweltbundesamt.de/system/files/medien/479/publikationen/texte_166-2020_aufkommen_und_verwertung_von_verpackungsabfaellen_in_deutschland_im_jahr_2018.pdf), table 49 | 2014–2023 |
-| Fiber share | UBA Texte 66/2026, p. 199. Same table in [109/2022](https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/109_2022_texte_aufkommen_und_verwertung_von_verpackungsabfaellen.pdf), [162/2023](https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/162_2023_texte_aufkommen_verpackungsabfaelle.pdf) and [156/2024](https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/156_2024_texte_verpackungsabfaelle_2022.pdf) | 2020–2023 |
-| Deductions under the EU method | UBA Texte 66/2026, pp. 226–227 | 2023 |
-| PolyAl nameplates | UBA Texte 66/2026, p. 163 | 2021, 2024 |
-| Destinations | [Destatis, disposal of packaging](https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Umwelt/Abfallwirtschaft/Tabellen/liste-systembeteiligungspflichtige-entsorgung-verpackungen.html) | 2023, 2024 |
-| Licensed weight 2024 | [UBA workbook on dual systems](https://www.umweltbundesamt.de/system/files/medien/384/bilder/dateien/14_Tab_Verwertungsquoten-duale-Systeme_2026-03-05.xlsx) | 2024 |
-| Register rates | Packaging register for [2019](https://www.verpackungsregister.org/fileadmin/Auswertungen/ZSVR_Recyclingquoten_2019.pdf), [2020](https://verpackungsregister.org/fileadmin/files/Presse/ZSVR_Auswertungen_Recyclingquoten_2018_-_2020.pdf), [2021](https://verpackungsregister.org/fileadmin/files/Presse/ZSVR_Auswertung_Recyclingquoten_2018-2021.pdf), [2022](https://www.verpackungsregister.org/fileadmin/Auswertungen/ZSVR_Auswertung_Recyclingquoten_2018_-_2022.pdf), [2023](https://www.verpackungsregister.org/fileadmin/files/Presse/ZSVR_Recycling-rates_2018-2023.pdf) and [2024](https://www.verpackungsregister.org/fileadmin/files/Presse/ZSVR_Recyclingquoten_2018-2024.pdf) | 2019–2024 |
-| What the rate means | [Register notes for journalists](https://verpackungsregister.org/fileadmin/files/Presse/20250121_Further_Information_for_journalists.pdf), p. 2 | 2023 |
-| Dutch bales and pulp | [Wageningen report 2275](https://edepot.wur.nl/567789), tables 3, 7, 8 and 9 | 2013–2020 |
-| Residual waste | [UBA Texte 113/2020](https://www.umweltbundesamt.de/system/files/medien/479/publikationen/texte_113-2020_analyse_von_siedlungsrestabfaellen_abschlussbericht.pdf), table 16 | 2017–2019 |
-| Mill closures | [EUWID on Raubling](https://www.euwid-recycling.de/news/wirtschaft/bei-aus-von-raubling-aenderungen-beim-getraenkekarton-recycling-180424/), [PaperAge on Raubling](https://www.paperage.com/2024news/07-15-2024heinzel-to-close-raubling-papier.html), [EUWID on Nortrup](https://www.euwid-paper.com/news/companies/delkeskamp-to-close-nortrup-paper-mill-after-all-030822/). Wageningen, section 3.2, names Nortrup as a main carton recycler | 2022, 2024 |
-
-The 2023 licensed weight is not in a file we could open. We divided the 111.404 kt from Destatis by the register's 71.3%, which gives 156.2 kt.
+[The German study](GERMANY.md) covers 2014 to 2024. It finds a ceiling that needs no loss estimate and shows that mill closures do not cap the reported rate.
 
 ## Reproduce
 
 Python 3.11 or newer, no packages, no network. Run from the repository root.
 
 ```sh
+python3 research/cartons/ledger.py
+python3 research/cartons/test_ledger.py
 python3 research/cartons/ceiling.py --svg research/cartons/ceiling.svg
 python3 research/cartons/test_ceiling.py
 ```
 
-[inputs.json](inputs.json) contains the copied figures. The source files stay with their publishers.
+The first command writes the results, the chart and the [extract](../../public/data/cartons.json) for the website. The source files stay with their publishers.

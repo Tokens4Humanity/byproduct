@@ -55,7 +55,7 @@
       "treated_kt": [5.6, 12.0, 28.8],
       "treated_why": "Carton plastic and aluminum entering plants. Middle: 15 kt of input at the plant near Cologne less 20% fiber and dirt. Low: only the 47% of cartons pulped in Germany feed it. High: both German nameplates full (36 kt) less 20%.",
       "mix_fiber": 0.726,
-      "refs": ["cartonDE", "cartonResidue"]
+      "refs": ["cartonDE", "cartonDEsold", "cartonDEsent", "cartonResidue"]
     },
     "NL": {
       "name": "Netherlands", "period": "2025",
@@ -76,7 +76,7 @@
       "refs": ["cartonBE", "cartonBE2"]
     },
     "FR": {
-      "name": "France", "period": "2023, residue 2024",
+      "name": "France", "period": "2023 and 2024",
       "reported": 57.0, "counts": "delivered weight less 5% moisture and 5% unwanted items",
       "sold": 66.0, "delivered": 42.0,
       "dirt": "dirt", "yield": "yield", "residue": 0.47,
@@ -92,14 +92,14 @@
       "refs": ["cartonIT", "cartonIT23"]
     },
     "JP": {
-      "name": "Japan", "period": "FY2024, foil packs FY2022",
+      "name": "Japan", "period": "FY2022 and FY2024",
       "reported": 30.1, "counts": "used packs without foil, collected for paper recycling",
       "arrival": {"fresh": 0.301, "long": 0.034},
       "dirt_range": [0.0, 0.1],
       "dirt_why": "Households rinse, cut open and dry the packs. No bale measurement found. The top is the usual European allowance.",
       "yield": "yield", "residue_range": [0.0, 0.2],
       "residue_why": "A 2026 company notice says the film was used only for heat until now. A carton maker says some becomes resin. No share is published. The top is our judgment.",
-      "refs": ["cartonJP", "cartonJPfoil", "cartonJPfilm"]
+      "refs": ["cartonJP", "cartonJPfoil", "cartonJPfilm", "cartonJPmill"]
     },
     "CA": {
       "name": "Canada", "period": "2025",
@@ -110,7 +110,7 @@
       "refs": ["cartonCA", "cartonCAhow", "cartonRate"]
     },
     "US": {
-      "name": "United States", "period": "2024, households",
+      "name": "United States", "period": "2024",
       "reported": 8.46, "counts": "household cartons recovered through sales or deposits",
       "dirt_range": [0.0, 0.38],
       "dirt_why": "The household tonnage may carry dirt on both sides of the division, which cancels. So the low end is zero.",
@@ -125,7 +125,7 @@
     }
   },
   "no_figure": {
-    "United Kingdom": "A 2020 study assumed a 48% collection rate from a Welsh survey. The only carton mill closed in 2026. We found no current tonnage.",
+    "United Kingdom": "A 2020 study assumed a 48% collection rate from a Welsh survey. The only mill pulping cartons stopped in 2026. We found no current tonnage.",
     "Spain": "The delivered weight in the 2020 study dates from 2012. We found no newer official carton figure."
   }
 }

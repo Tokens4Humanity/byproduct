@@ -1,4 +1,4 @@
-"""Draw the README figure as a standalone SVG."""
+"""Draw the figure in GERMANY.md as a standalone SVG."""
 from html import escape
 
 INK, GRAY, RED, BAND = "#111111", "#595959", "#d0021b", "#e4e4e4"

@@ -6,7 +6,6 @@ Python 3.11+, no packages, no network. Run from the repository root:
 
 import json
 import random
-import sys
 from pathlib import Path
 from statistics import fmean
 
@@ -17,7 +16,6 @@ SHARED = {k: v["range"] for k, v in DATA["shared"].items()}
 N = 20_000
 SEED = 20261230
 KINDS = ("fresh", "long")
-FATES = ("back", "mill", "after", "never")
 
 
 def draw(r, rng):
@@ -94,12 +92,9 @@ def split(code, kind, v, layers, levers=None):
     y, yo, p = v["yield"], v.get("yield_ordinary", 0.0), v["residue_yield"]
     levers = levers or {}
     if "delivery" in levers:
-        mill, ordinary = max(mill + ordinary, levers["delivery"]), 0.0
-        if code == "IT":  # More delivery keeps today's split between mills.
-            now = chain(code, kind, v)
-            total = now[0] + now[1]
-            goal = max(total, levers["delivery"])
-            mill, ordinary = now[0] * goal / total, now[1] * goal / total
+        # More delivery keeps today's split between carton mills and ordinary ones.
+        gain = max(1.0, levers["delivery"] / (mill + ordinary))
+        mill, ordinary = mill * gain, ordinary * gain
     if "yield" in levers:
         y, yo = max(y, levers["yield"]), max(yo, levers["yield"])
     if "residue" in levers:
@@ -162,6 +157,7 @@ def middle_case(code, kind, levers=None):
 
 
 def summary(xs):
+    xs = sorted(xs)
     return [round(pct(xs, 0.05), 1), round(pct(xs, 0.5), 1), round(pct(xs, 0.95), 1)]
 
 
@@ -182,8 +178,8 @@ def country(code, n=N):
         backs = [total(s) for _, s in runs]
         width = pct(backs, 0.95) - pct(backs, 0.05)
         cut = {}
-        for name in ranges(code):
-            b = [total(s) for _, s in simulate(code, kind, name, n // 4)]
+        for name in ranges(code) if kind == "long" else ():
+            b = [total(s) for _, s in simulate(code, kind, name, n // 5)]
             cut[name] = max(0, round(100 * (1 - (pct(b, 0.95) - pct(b, 0.05)) / width)))
         out[kind] = {
             "back": summary(backs),
@@ -199,10 +195,11 @@ def country(code, n=N):
                 }
                 for k in runs[0][0]
             },
-            "even": summary([total(s) for _, s in simulate(code, kind, n=n // 4, even=True)]),
+            "even": summary([total(s) for _, s in simulate(code, kind, n=n // 5, even=True)]),
             "arrived": summary([100 - total(s, 3) for _, s in runs]),
-            "narrowing": dict(sorted(cut.items(), key=lambda kv: -kv[1])),
         }
+        if cut:
+            out[kind]["narrowing"] = dict(sorted(cut.items(), key=lambda kv: -kv[1]))
     return out
 
 
@@ -225,23 +222,87 @@ def levers():
     return {"best": {k: round(v, 3) for k, v in best.items()}, "gain": rows}
 
 
-def main():
-    results = {
+ASK = {
+    "yield": "fiber lost at the mill",
+    "yield_ordinary": "fiber lost in ordinary paper mills",
+    "dirt": "dirt and moisture in the bales",
+    "residue": "plastic and aluminum recycled after the mill",
+    "treated_kt": "plastic and aluminum recycled after the mill",
+}
+
+
+def extract(results):
+    """The small file the website reads."""
+    out = {}
+    for code, r in results["countries"].items():
+        gain = {k: results["levers"]["gain"][code][k] for k in ("delivery", "yield", "residue")}
+        lever = max(gain, key=gain.get)
+        out[code] = {k: r[k] for k in ("name", "period", "reported", "counts", "refs")} | {
+            "ask": ASK[next(iter(r["long"]["narrowing"]))],
+            "lever": [lever, gain[lever]],
+        }
+        for kind in KINDS:
+            out[code][kind] = {
+                "back": r[kind]["back"],
+                "layers": {k: v["bar"] | {"range": v["range"]} for k, v in r[kind]["layers"].items()},
+            }
+    return {"countries": out, "noFigure": results["no_figure"]}
+
+
+def chart(results):
+    """Reported rate against grams that come back. Readable at phone width."""
+    kind_shown = lambda r: "fresh" if r["name"] == "Japan" else "long"
+    rows = sorted(results["countries"].values(), key=lambda r: -r[kind_shown(r)]["back"][1])
+    x = lambda g: 24 + g * 4.4
+    h = 150 + 62 * len(rows)
+    css = "text{font-family:Inter,Arial,sans-serif;fill:#13171d}.s{fill:#525b69;font-size:17px}.n{font-size:20px;font-weight:600}"
+    dark = "text,.n{fill:#f1f3f6}.s{fill:#b3bbc7}.bg{fill:#13171d}.t{fill:#343b46}.r{stroke:#f1f3f6}"
+    e = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 {h}" role="img" aria-label="Reported recycling rate and grams that come back from 100 grams of long-life carton in nine countries">',
+        f"<style>{css}@media(prefers-color-scheme:dark){{{dark}}}</style>",
+        f'<rect class="bg" width="480" height="{h}" fill="#fff"/>',
+        '<text x="24" y="36" style="font-size:23px;font-weight:700">What comes back from 100 g</text>',
+        '<text class="s" x="24" y="62">Long-life carton. Bar: likely range. Line: reported %.</text>',
+    ]
+    for i, r in enumerate(rows):
+        y = 100 + 62 * i
+        # Japan's rate covers packs without foil, so compare it with those.
+        lo, _, hi = r[kind_shown(r)]["back"]
+        e += [
+            f'<text class="n" x="24" y="{y}">{r["name"]}</text>',
+            f'<text class="s" x="456" y="{y}" text-anchor="end">{lo:.0f}–{hi:.0f} g · reported {r["reported"]:.0f}%</text>',
+            f'<rect class="t" x="24" y="{y + 9}" width="440" height="18" rx="4" fill="#e6e9ef"/>',
+            f'<rect x="{x(0):.0f}" y="{y + 9}" width="{lo * 4.4:.1f}" height="18" rx="4" fill="#2559f2"/>',
+            f'<rect x="{x(lo):.1f}" y="{y + 9}" width="{(hi - lo) * 4.4:.1f}" height="18" rx="4" fill="#8fa9f8"/>',
+            f'<path class="r" d="M{x(r["reported"]):.1f} {y + 5}v26" stroke="#13171d" stroke-width="3"/>',
+        ]
+    e.append(f'<text class="s" x="24" y="{h - 34}">Dark blue is the low end. Pale blue is unknown.</text>')
+    e.append(f'<text class="s" x="24" y="{h - 12}">Japan: chilled packs, the only ones its rate covers.</text>')
+    return "\n".join(e + ["</svg>"]) + "\n"
+
+
+def build(n=N):
+    return {
         "note": "Grams per 100 g of clean, dry carton sold. Triples are the 5th, 50th and 95th percentiles.",
-        "draws": N,
+        "draws": n,
         "seed": SEED,
-        "countries": {c: country(c) for c in DATA["countries"]},
+        "countries": {c: country(c, n) for c in DATA["countries"]},
         "levers": levers(),
         "no_figure": DATA["no_figure"],
     }
-    (HERE / "countries-results.json").write_text(json.dumps(results, indent=1) + "\n")
-    for c, r in results["countries"].items():
-        f, l = r["fresh"], r["long"]
-        print(f"{r['name']:14} reported {r['reported']:5}  fresh {f['back']}  long-life {l['back']}  ask for: {next(iter(l['narrowing'].items()))}")
-        print("   ", {k: v["range"] for k, v in l["layers"].items()}, l["narrowing"])
-    print(json.dumps(results["levers"]))
-    return results
+
+
+def main():
+    results = build()
+    (HERE / "countries-results.json").write_text(json.dumps(results, indent=1, ensure_ascii=False) + "\n")
+    (ROOT / "public/data/cartons.json").write_text(json.dumps(extract(results), indent=1, ensure_ascii=False) + "\n")
+    (HERE / "countries.svg").write_text(chart(results))
+    for r in results["countries"].values():
+        print(f"{r['name']:14} reported {r['reported']:5}%  fresh {r['fresh']['back']} g  long-life {r['long']['back']} g  {r['long']['narrowing']}")
+    print("Best documented values:", results["levers"]["best"])
+    for c, g in results["levers"]["gain"].items():
+        print(c, g)
 
 
 if __name__ == "__main__":
-    sys.exit(0 if main() else 1)
+    main()

@@ -1,6 +1,6 @@
 """How much of a German liquid carton can come back? Standard library only.
 
-Reads inputs.json, prints the tables in README.md and writes results.json.
+Reads inputs.json, prints the tables in GERMANY.md and writes results.json.
 Pass --svg PATH to draw the figure.
 """
 import argparse

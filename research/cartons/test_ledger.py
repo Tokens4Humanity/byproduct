@@ -1,0 +1,62 @@
+"""Checks for the country ledger. Run from the repository root."""
+
+import json
+import unittest
+
+import ledger as L
+
+
+class Ledger(unittest.TestCase):
+    def test_every_layer_adds_up_in_every_draw(self):
+        for code in L.DATA["countries"]:
+            for kind in L.KINDS:
+                for even in (False, True):
+                    for layers, out in L.simulate(code, kind, n=300, even=even):
+                        self.assertAlmostEqual(sum(layers.values()), 100, 9)
+                        for layer, grams in layers.items():
+                            self.assertAlmostEqual(sum(out[layer]), grams, 9)
+                            self.assertGreaterEqual(min(out[layer]), -1e-9, (code, layer))
+
+    def test_dutch_mill_balance_by_hand(self):
+        # Wageningen 2020: 21.2 kt of clean carton in, 55.24 sold, 74.6% fiber, 13.01 / 16.2 yield.
+        self.assertAlmostEqual(74.6 * 21.2 / 55.24 * 13.01 / 16.2, 13.01 / 55.24 * 100, delta=0.7)
+
+    def test_middle_case_by_hand(self):
+        # France: 42 / 66 delivered, 21.25% dirt, 80% yield, 47% of residue at 80%.
+        arrived = 42 / 66 * (1 - 0.2125)
+        want = arrived * (72 * 0.8 + 28 * 0.47 * 0.8)
+        self.assertAlmostEqual(L.total(L.middle_case("FR", "long")), want, 9)
+
+    def test_no_loss_returns_what_arrived(self):
+        v = {"yield": 1.0, "dirt": 0.0, "residue": 1.0, "residue_yield": 1.0, "sorted": 1.0}
+        out = L.split("CA", "long", v, {"fiber": 70, "plastic": 26, "aluminum": 4})
+        self.assertAlmostEqual(L.total(out), 57, 9)
+
+    def test_levers_never_hurt(self):
+        for row in L.levers()["gain"].values():
+            for k in ("delivery", "yield", "residue"):
+                self.assertGreaterEqual(row[k], 0)
+
+    def test_order_of_inputs_and_seed_do_not_drive_the_answer(self):
+        for seed in (1, 2):
+            L.SEED, keep = seed, L.SEED
+            got = L.summary([L.total(s) for _, s in L.simulate("DE", "long", n=4_000)])
+            L.SEED = keep
+            base = self.saved["countries"]["DE"]["long"]["back"]
+            for a, b in zip(got, base):
+                self.assertAlmostEqual(a, b, delta=1)
+
+    def test_saved_files_match_the_code(self):
+        for code in ("BE", "IT", "JP"):
+            got = L.summary([L.total(s) for _, s in L.simulate(code, "long")])
+            self.assertEqual(got, self.saved["countries"][code]["long"]["back"])
+        page = json.loads((L.ROOT / "public/data/cartons.json").read_text())
+        self.assertEqual(page, json.loads(json.dumps(L.extract(self.saved))))
+
+    @classmethod
+    def setUpClass(cls):
+        cls.saved = json.loads((L.HERE / "countries-results.json").read_text())
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -5,7 +5,7 @@ Each folder can contain an independent investigation. Only the Vite output in `d
 | Topic | What to reproduce |
 | --- | --- |
 | [Materials](materials/) | National statistics, losses and the cost of making a usable output |
-| [Cartons](cartons/) | A ceiling on what German liquid cartons can return as material |
+| [Cartons](cartons/) | What comes back from 100 g of milk carton in nine countries, layer by layer |
 | [Vision](vision/) | The product vocabulary and the CLIP prompt embeddings |
 | [Waste](waste/) | Global generation, national estimates and the 3D globe |
 | [Landfills](landfills/) | Scene pairs, exposed ground, agreement between sensors and controls |

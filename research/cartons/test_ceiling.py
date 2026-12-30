@@ -61,7 +61,7 @@ class Ceiling(unittest.TestCase):
         self.assertEqual((c.HERE / "ceiling.svg").read_text(), draw(OUT))
 
     def test_readme_numbers(self):
-        text = (c.HERE / "README.md").read_text()
+        text = (c.HERE / "GERMANY.md").read_text()
         for group, mark in (("years", ""), ("register", " register")):
             for year, r in OUT[group].items():
                 if int(year) < 2018:
