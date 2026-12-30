@@ -10,6 +10,13 @@ const landfill = (reason: string, scope?: string): Call => ({
   reason,
   scope,
 })
+export const isReject = (call: Call) =>
+  call.label === 'Landfill' || call.label === 'Not recyclable'
+const reject = (reason: string): Call => ({
+  label: 'Not recyclable',
+  scope: 'In ordinary mixed recycling',
+  reason,
+})
 const fallback: Partial<Record<MaterialId, Call>> = {
   food: {
     label: 'Compost',
@@ -34,10 +41,7 @@ const fallback: Partial<Record<MaterialId, Call>> = {
     'Glued soles need a specialist. Pass on a wearable pair.',
     'Worn out, with no take-back',
   ),
-  foil: {
-    label: 'Separate',
-    reason: 'Thin foil can burn away in a furnace set up for cans.',
-  },
+  foil: reject('Thin foil can turn to oxide in a furnace built for cans.'),
   cup: {
     label: 'Specialist',
     reason: 'A mill set up for lined cups can free the paper.',
@@ -80,13 +84,24 @@ const fallback: Partial<Record<MaterialId, Call>> = {
   },
 }
 const specific: Partial<Record<Id, Partial<Record<MaterialId, Call>>>> = {
+  cling: {
+    ldpe: reject(
+      'Used food wrap can jam the sorter before it reaches a plastic recycler.',
+    ),
+  },
+  foilpan: {
+    foil: {
+      label: 'Separate',
+      reason: 'Clean trays need a buyer equipped to melt foil products.',
+    },
+  },
   lid: {
-    foil: landfill(
+    foil: reject(
       'Loose seals can slip through sorting screens or burn away during melting.',
     ),
   },
   yogurt: {
-    foil: landfill(
+    foil: reject(
       'A thin seal can slip through the sorter. A smear of yogurt changes little.',
     ),
   },
@@ -133,7 +148,10 @@ const specific: Partial<Record<Id, Partial<Record<MaterialId, Call>>>> = {
 
 export function verdict(id: MaterialId, r: Report, product?: Id): Call {
   if (r.ruling === 'Unknown') {
-    const call = (product && specific[product]?.[id]) || fallback[id]
+    const call =
+      (product && specific[product]?.[id]) ||
+      (r.format && specific[r.format]?.[id]) ||
+      fallback[id]
     if (call) return call
   }
   return { label: r.ruling, reason: r.reason }

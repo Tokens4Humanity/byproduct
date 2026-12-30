@@ -16,7 +16,7 @@ The browser checks an item against three sets of text embeddings from the same C
 
 | Text prompts | Browser file | What they describe |
 | --- | --- | --- |
-| [prompts.json](prompts.json) | `/labels.json` | 44 illustrated items plus a rejection class |
+| [prompts.json](prompts.json) | `/labels.json` | 46 illustrated items plus a rejection class |
 | [forms.json](forms.json) | `/forms.json` | 68 visual hypotheses including mixed objects and non-product views |
 | [materials.json](materials.json) | `/surfaces.json` | 15 surface and component classes including an unclear view |
 
@@ -50,6 +50,18 @@ The [scan pipeline](../../public/src/scan.ts) also runs English and Polish OCR a
 
 [inference.ts](../../public/src/inference.ts) separates clues from the printed label, an optional product lookup, shape, surface evidence and the user's edits. With no recognized family it looks for a clear surface or agreement across views. A close contest between different shapes can still suggest shared materials. A recognizable pair of scissors can suggest metal and plastic, but no degree of image similarity proves the plastic is PP. A user can correct the mix or select a specific code. The broad fallback can also abstain entirely.
 
+Kitchen rolls illustrate the distinction. The photo can identify a foil sheet, foil tray, yogurt seal or food wrap. The food wrap gets its mixed-bin verdict immediately, even when only “Plastic film” is visible. A resin mark comes first. The [manufacturer records](../../docs/SOURCES.md#loose-foil-and-food-wrap) distinguish Japanese Saran Wrap (PVDC) from US Cling Plus (LDPE). Selecting a resin replaces the generic film label and keeps the household verdict.
+
 [advice.ts](../../public/src/advice.ts) gives special handling priority over ordinary sorting. It only links components to comparisons with the appropriate inputs. For example, an unmarked metal part cannot borrow a beverage can's rate. A manual correction replaces the inferred part. The original photograph stays available for inspection during the check.
+
+## Kitchen wrap photo checks
+
+To reproduce the manual checks, open the original images from Wikimedia Commons and try each with both photo modes. The files are linked here under their original credits and licenses.
+
+- Household aluminum foil in a [box](https://commons.wikimedia.org/wiki/File:Aluminumfoil.jpg), as a [flat sheet](https://commons.wikimedia.org/wiki/File:Aluminium_cooking_foil.jpg) and as a [crumpled ball](https://commons.wikimedia.org/wiki/File:Aluminium-foil.jpg).
+- Food film in an [Asahi Kasei dispenser](https://commons.wikimedia.org/wiki/File:Saran_Wrap_02.JPG) and on a [roll](https://commons.wikimedia.org/wiki/File:DDR_Frischhaltefolie_%28Ansicht_2%29.jpg).
+- [Wrapped sandwich](https://commons.wikimedia.org/wiki/File:Sandwiches_wrapped_in_plastic_wrap.jpg). The focal object is ambiguous. In our check, Gemini identified food and film together. The on-device scan identified the wrap. Both kept the film out of mixed recycling.
+
+We used these photos to refine the visual prompts. Repeating them checks for regressions and does not estimate accuracy on new products.
 
 [Test the inference rules](../../tests/inference.test.ts) with simulated rankings and [exercise the real scanner](../../tests/browser.py) with the public photographs. Include unfamiliar objects, near ties, non-product images, mixed materials and failed reads. The thresholds are heuristics. The examples and prompts are development aids, so a successful check of these fixtures is not an accuracy estimate.

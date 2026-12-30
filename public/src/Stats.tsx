@@ -42,6 +42,7 @@ export const usa: Partial<Record<Id, National>> = {
   spray: rigidContainer,
   deodorant: rigidContainer,
   clamshell: ['Other plastic packaging, including trays', 4460, 120, 850, 3490],
+  foil: ['Aluminum foil and closures', 510, null, 100, 410],
   foilpan: ['Aluminum foil and closures', 510, null, 100, 410],
   jeans: ['Clothing and footwear', 12970, 1690, 2210, 9070],
   shoe: ['Clothing and footwear', 12970, 1690, 2210, 9070],
@@ -62,6 +63,7 @@ export const usa: Partial<Record<Id, National>> = {
   peel: allFood,
 }
 type Stream = [string, number, number]
+const householdFilm: Stream = ['Film and flexible packaging', 4787126, 4569]
 export const households: Partial<Record<Id, Stream>> = {
   jar: ['Glass containers', 8000677, 2152303],
   box: ['Cardboard', 7509483, 2371572],
@@ -74,8 +76,9 @@ export const households: Partial<Record<Id, Stream>> = {
   bottle: ['PET bottles', 3412310, 971215],
   jug: ['Natural HDPE bottles', 739178, 188704],
   yogurt: ['PP containers', 1225325, 94881],
-  pouch: ['Film and flexible packaging', 4787126, 4569],
-  bag: ['Film and flexible packaging', 4787126, 4569],
+  cling: householdFilm,
+  pouch: householdFilm,
+  bag: householdFilm,
 }
 export const pct = (n: number) =>
   n > 0 && n < 1 ? '<1%' : n < 100 && n > 99 ? '>99%' : Math.round(n) + '%'
@@ -92,6 +95,7 @@ function Outcome({
   context,
   quantity,
   unfavorable = false,
+  thousand = false,
 }: {
   title: string
   scope: string
@@ -101,6 +105,7 @@ function Outcome({
   context?: string
   quantity?: string
   unfavorable?: boolean
+  thousand?: boolean
 }) {
   const flag = value != null && value > 100
   return (
@@ -115,6 +120,7 @@ function Outcome({
           <span>{scope}</span>
         </div>
       </div>
+      {thousand && <div className="film-grid" aria-hidden="true" />}
       {value != null && !flag && !quantity && (
         <div
           className={'waffle' + (unfavorable ? ' disposal' : '')}
@@ -143,6 +149,15 @@ function Outcome({
       </details>
     </div>
   )
+}
+const meaning: Record<string, string> = {
+  p: 'provisional',
+  e: 'estimated',
+  b: 'break in series',
+  i: 'see Eurostat metadata',
+  d: 'definition differs',
+  u: 'low reliability',
+  C: 'confidential',
 }
 const euNames: Record<string, string> = {
   W150102: 'Plastic',
@@ -191,14 +206,32 @@ export function Stats({
     if (h) {
       const [label, g, r] = h
       const x = (100 * r) / g
+      if (h === householdFilm)
+        return (
+          <Outcome
+            quantity={'≈' + Math.round((1000 * r) / g) + ' lb'}
+            title="sold per 1,000 lb of film and flexible packaging discarded"
+            scope="US households · 2024 estimate"
+            value={x}
+            thousand
+            context="A sale is where the study stops. The recycler can still reject it."
+            detail={
+              number(r * 2000) +
+              ' of ' +
+              plantMass(g, true) +
+              ' per year, or ' +
+              number(x, 3) +
+              '%. Each dot represents one pound. This estimate covers household film and flexible packaging together. It does not isolate this item or track separate store returns.'
+            }
+            refs={['usres', 'usresMethod']}
+          />
+        )
       const note =
         id === 'yogurt'
           ? 'This covers all polypropylene tubs and other PP containers. The foil seal is separate.'
           : id === 'pizza'
             ? 'All household cardboard. There is no separate pizza-box rate.'
-            : id === 'pouch' || id === 'bag'
-              ? 'The estimate groups flexible formats. It does not isolate a brand or measure store take-back.'
-              : ''
+            : ''
       return (
         <Outcome
           title={
@@ -230,6 +263,18 @@ export function Stats({
         />
       )
     }
+    if (id === 'foil')
+      return (
+        <Outcome
+          title="of foil went straight to rejects or residue"
+          scope="Florida sorting model · 2018 · By weight"
+          value={21.29 + 12.82 + 29.23}
+          unfavorable
+          context="Only 26% made it into the can pile. It still had to survive melting."
+          detail="In the University of Miami model, pre-sort rejects took 21.29%, fiber rejects took 12.82% and residue took 29.23%. The can pile took 25.59%. This study groups foil products. National sheet recovery is unknown."
+          refs={['flfoil', 'orFurnace']}
+        />
+      )
     if (id === 'lid')
       return (
         <Outcome
@@ -365,23 +410,30 @@ export function Stats({
   }
   if (row && key) {
     const n = observed(row.rate)
+    const status = String(row.rate[1] || '')
+      .replaceAll('|', '')
+      .split('')
+      .map((code) => meaning[code] || 'see metadata')
+      .join(', ')
     return (
       <Outcome
         title={euNames[key] + ' packaging recycled'}
         scope={
-          country +
-          ' · All formats, 2024' +
-          (row.rate[1] ? ' · ' + row.rate[1] : '')
+          country + ' · All formats, 2024' + (status ? ' · ' + status : '')
         }
         value={n}
         context={
           id === 'pizza'
             ? 'All paper packaging. Pizza boxes alone? Unknown.'
-            : undefined
+            : id === 'foil' || id === 'lid' || id === 'foilpan'
+              ? 'Includes cans. The rate for thin foil alone is unknown.'
+              : id === 'cling'
+                ? 'Includes bottles. The rate for used cling wrap alone is unknown.'
+                : undefined
         }
         detail={
           'National statistics group all formats. They do not measure this item alone. ' +
-          (row.rate[1] ? 'Eurostat status ' + row.rate[1] + ' applies. ' : '') +
+          (status ? 'Eurostat ' + row.rate[1] + ' (' + status + '). ' : '') +
           'Recycling can include treatment abroad.'
         }
         refs={['euroRate', 'euroMass']}
@@ -576,15 +628,6 @@ export function Endpoints({ id, place }: { id: Id; place: Place }) {
       ),
     ),
   ]
-  const meaning: Record<string, string> = {
-    p: 'provisional',
-    e: 'estimated',
-    b: 'break in series',
-    i: 'see Eurostat metadata',
-    d: 'definition differs',
-    u: 'low reliability',
-    C: 'confidential',
-  }
   const group =
     id === 'phone'
       ? 'Small IT and telecom equipment'
@@ -730,6 +773,48 @@ export function CartonParts({
     </section>
   )
 }
+export function IncineratorYield() {
+  return (
+    <section className="foil-split ash-test">
+      <h2>What survives the fire?</h2>
+      <p>Aluminum recoverable from ash · One 2012 incinerator study</p>
+      {(
+        [
+          ['Cans', 80],
+          ['Trays', 51],
+          ['Foil mix', 27],
+        ] as const
+      ).map(([label, percent]) => (
+        <div className="meter" key={label}>
+          <span>{label}</span>
+          <div>
+            <i style={{ width: percent + '%' }} />
+          </div>
+          <b>{percent}%</b>
+        </div>
+      ))}
+      <details>
+        <summary>
+          Where did the rest go? <ChevronDown size={16} />
+        </summary>
+        <p>
+          About 59% of the aluminum in foil residues had oxidized. Tiny
+          fragments also escape metal separators.{' '}
+        </p>
+        <p>
+          Researchers tested advanced ash treatment and remelting after burning
+          waste. The foil sample mixed plain and plastic-coated foil. These
+          percentages show what they could recover by weight in that test.
+        </p>
+        <Receipts ids={['ashMetal', 'ashMix']} />
+      </details>
+      <a className="link" href="/check/can">
+        Compare a drink can <ArrowUpRight size={16} />
+      </a>
+    </section>
+  )
+}
+
 export function FoilSplit() {
   const us = useUS()
   return (

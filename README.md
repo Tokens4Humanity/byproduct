@@ -1,12 +1,13 @@
 # byproduct
 
-**Does a yogurt lid really get recycled like a can?** [Check a photo](https://byproduct.io/?scan=1) · [Browse 44 items](https://byproduct.io/items) · [Compare materials](https://byproduct.io/materials) · [Watch landfills](https://byproduct.io/landfills)
+**Does a yogurt lid really get recycled like a can?** [Check a photo](https://byproduct.io/?scan=1) · [Browse 46 items](https://byproduct.io/items) · [Compare materials](https://byproduct.io/materials) · [Watch landfills](https://byproduct.io/landfills)
 
 [![byproduct showing the yogurt lid check, photo scanner and common packaging questions](docs/byproduct.png)](https://byproduct.io/)
 
 A recycling symbol can survive a lot longer than the material. We follow everyday packaging past the bin, through sorting, resale, reprocessing and disposal.
 
 - **How clean is clean?** Compare a smear with a spoonful in a [yogurt cup](https://byproduct.io/check/yogurt?wash=1). See how a recycler handles [unwashed milk jugs](https://byproduct.io/check/jug?wash=1) and why leftover liquid can send a [carton](https://byproduct.io/check/carton?wash=1) to an incinerator.
+- **What survives the furnace?** See the difference between [loose foil](https://byproduct.io/check/foil), [formed trays](https://byproduct.io/check/foilpan) and drink cans. Compare [used cling wrap](https://byproduct.io/check/cling) with clean film.
 - **Which bit gets recycled?** Separate the [pizza box](https://byproduct.io/check/pizza) from its scraps and liner. Pick a [carton layer](https://byproduct.io/check/carton) or [tray marking](https://byproduct.io/check/tray) for its own [illustrated comparison](docs/comparison.png).
 - **Is it worth it?** [Office paper](https://byproduct.io/materials/paper) shows the fiber lost for every 100 pounds collected. [Enzymatic PET](https://byproduct.io/materials/pet?route=enzymatic) shows how a process can save energy and produce more CO₂.
 
@@ -18,7 +19,7 @@ Select the US, the EU or one of its 27 members. A national table can group sever
 
 [Explore the table](https://byproduct.io/materials/periodic) · [Full image](https://byproduct.io/images/periodic-table.png) · [Research data](https://byproduct.io/research/recycling.csv) · [Reproduce the chart](research/materials/#the-periodic-table-of-recycling)
 
-The same HDPE resin can come out ahead or behind on emissions. Select a tile to see the process, its alternative and the source. The data cover 52 comparisons across 30 material groups.
+The same HDPE resin can come out ahead or behind on emissions. Select a tile to see the process, its alternative and the source. The data cover 54 comparisons across 30 material groups.
 
 ## Landfill watch
 

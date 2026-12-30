@@ -3,7 +3,7 @@ import { ArrowLeft, Download, FileSpreadsheet, Table2 } from 'lucide-react'
 import { Pic, Receipts } from './common'
 import { cells, colors, delta, compactOrder, type Cell } from './periodic'
 import { materialIds, material } from './impact'
-import { landfillBasis } from './verdict'
+import { landfillBasis, isReject } from './verdict'
 
 const path = '/materials/periodic'
 export const tableImage = '/images/periodic-table.png'
@@ -40,9 +40,7 @@ function Tile({ cell, position }: { cell: Cell; position: number }) {
       {fallback ? (
         <>
           <strong
-            className={
-              'element-action' + (call.label === 'Landfill' ? ' disposal' : '')
-            }
+            className={'element-action' + (isReject(call) ? ' disposal' : '')}
           >
             {call.label}
           </strong>

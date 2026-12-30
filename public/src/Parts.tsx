@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Check, X } from 'lucide-react'
 import { type Id } from './catalog'
-import { type MaterialId, itemMaterial } from './impact'
+import { type MaterialId, itemMaterial, material } from './impact'
 import { PartIcon, type Drawing } from './PartIcon'
 import { Comparison } from './Comparison'
 import { interpret } from './recognition'
@@ -433,6 +433,7 @@ export function ItemComparison({
   const p = choices?.[which]
   const selected = p?.resin && resin > 0 ? plasticOptions[resin] : p
   const m = selected?.material || (p?.resin ? 'rigid' : itemMaterial[id])
+  const formatRoute = material(m).reports.findIndex((r) => r.format === id)
   const instruction = inferred
     ? tray
       ? 'Tray material'
@@ -487,11 +488,13 @@ export function ItemComparison({
       }
       unavailable={!!selected && !selected.material && (!p?.resin || resin > 0)}
       fixedRoute={
-        id === 'pod'
-          ? Number(plasticPod)
-          : fresh || id === 'pouch'
-            ? 0
-            : undefined
+        formatRoute >= 0
+          ? formatRoute
+          : id === 'pod'
+            ? Number(plasticPod)
+            : fresh || id === 'pouch'
+              ? 0
+              : undefined
       }
     />
   )

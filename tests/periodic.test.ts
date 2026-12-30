@@ -63,6 +63,28 @@ test('Paired routes preserve the source result, including one-sided observations
     assert.match(cells.find((c) => c.id === id)!.detail, new RegExp(p + '%'))
 })
 
+test('The rejected format is separate from energy, chemical and final disposal claims', () => {
+  const rows = records().filter((r) =>
+    ['Loose sheets and seals', 'Used cling wrap'].includes(r.process),
+  )
+  assert.equal(rows.length, 2)
+  for (const row of rows) {
+    assert.equal(row.household_action, 'Not recyclable')
+    assert.equal(row.assumed_destination, '')
+    assert.equal(row.impact_verdict, 'Unknown')
+    assert.equal(row.chemical_burden, 'unknown')
+    assert.equal(row.net_negative_efficiency, 'unknown')
+    assert.equal(row.loss_pct, undefined)
+  }
+  assert.equal(
+    records().find((r) => r.process === 'Formed trays')?.household_action,
+    'Separate',
+  )
+  assert.equal(
+    cells.find((c) => c.id === 'foil')!.href,
+    '/check/foil#comparison',
+  )
+})
 test('Download includes every report in study units, with no imputed comparisons', () => {
   const rows = records()
   assert.equal(

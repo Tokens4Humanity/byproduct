@@ -548,6 +548,27 @@ details[open] > summary svg:last-child {
   font-size: 14px;
   color: var(--gray);
 }
+.film-grid {
+  position: relative;
+  height: 110px;
+  margin: 17px 0;
+  background: radial-gradient(circle, #cdd4dd 0 1.65px, transparent 2px) 0 0 /
+    2% 5%;
+}
+.film-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 2%;
+  height: 5%;
+  background: radial-gradient(circle, var(--blue) 0 2.4px, transparent 2.8px);
+}
+.ash-test .meter:nth-of-type(2) i {
+  background: #d49819;
+}
+.ash-test .meter span {
+  width: 62px;
+}
 .waffle {
   margin: 17px 0;
   display: grid;

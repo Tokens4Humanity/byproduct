@@ -24,10 +24,18 @@ export function Methods() {
             label this stage recovered.
           </p>
           <p>
+            A sale alone earns no recycling verdict. A can furnace can lose thin
+            foil to oxidation. When trash burns, we count only metal recovered
+            and made into usable material. The heat, ash and unrecovered metal
+            get no recycling credit.
+          </p>
+          <p>
             EPA’s US disposal estimates cover a different population and year.
             We show them separately. A blank rate stays unknown.
           </p>
-          <Receipts ids={['usres', 'usresMethod', 'epa']} />
+          <Receipts
+            ids={['usres', 'usresMethod', 'epa', 'orFurnace', 'ashMetal']}
+          />
         </details>
         <details>
           <summary>Why a national rate can mislead</summary>

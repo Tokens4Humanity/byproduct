@@ -32,7 +32,7 @@ export const stories: Record<Id, Story> = {
       'Oregon found very little foil came back as metal when sold with cans. A can furnace can burn it away.',
     hint: 'Small, shiny, easy to lose.',
     stamp: 'cross',
-    next: 'can',
+    next: 'foil',
     evidence: [
       'depotFoil',
       'orFurnace',

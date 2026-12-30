@@ -14,6 +14,22 @@ The [periodic table](https://byproduct.io/materials/periodic) is rendered direct
 
 The destination names below are in [public/static/images](../public/static/images/) unless a path is given. The contact sheets are divided into individual tiles. The original prompts follow.
 
+### Kitchen foil and cling wrap
+
+The two catalog illustrations use the built-in OpenAI image generator. Each square image was encoded as an 864 × 864 WebP.
+
+`foil.webp`
+
+```text
+Use case: product-mockup. Square editorial catalog photo for a consumer app about everyday waste. One household roll of shiny silver aluminum kitchen foil sitting diagonally, its axis running from lower left to upper right, with a large, very thin creased sheet unrolled toward the bottom right and its free jagged edge a little crumpled. The near end of the roll shows the circular brown kraft cardboard core. Highly legible small silhouette, bright specular folds and rich graphite reflections, photoreal. Show the complete object including the sheet, centered with generous white margins, about 78 percent of the square frame, on a perfectly seamless pure white #ffffff backdrop with a tiny soft contact shadow only. Slightly overhead 3/4 view, bright natural softbox. No dispenser, no box, no text, no logo, no hands, no decoration, no food, no other objects.
+```
+
+`cling.webp`
+
+```text
+Use case: product-mockup. Square editorial catalog photo for a consumer app about everyday waste. A single household roll of TRANSPARENT plastic kitchen cling wrap, the super-thin slightly wrinkled clear film is unrolled in front and bunched up a bit at the torn edge. Pale icy turquoise tint on the thick part of the roll from many layers, nearly invisible clear draping sheet catches crisp colorful blue-gray glossy highlights. Narrow cardboard tube core visible inside the circular end. The roll goes diagonally from upper left to lower right, large enough to see, one continuous thin flexible transparent sheet extends toward lower left. Clear legible silhouette, high contrast, no powder, foil or metal. Slightly overhead 3/4 view. Show the complete object including the sheet, centered with generous white margins, about 80 percent of the square frame, on a perfectly seamless pure white #ffffff backdrop with a tiny soft contact shadow only. Bright natural softbox. Photorealistic. No dispenser, no box, no text, no logo, no hands, no decoration, no food, no other objects.
+```
+
 ### Plastic bottle
 
 bottle.
