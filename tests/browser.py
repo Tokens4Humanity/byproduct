@@ -72,10 +72,17 @@ def check_scan():
         }""")
         shot(f"scan-{width}")
     page.set_viewport_size({"width": 1440, "height": 1000})
+    click("Food or grease")
+    click("Sleeve or glue")
+    page.locator("select").select_option("phone")
+    expect(page.get_by_role("button", name="Food or grease")).to_have_count(0)
+    page.locator("select").select_option("yogurt")
     page.locator(".edit-print summary").click()
     page.locator("textarea").fill("05 PP. 100% recyclable. Check locally. NET ZERO.")
     click("See verdict")
     expect(page.locator("h1")).to_have_text("Don’t lick the lid.")
+    expect(page.locator(".warning")).to_contain_text("paper sleeve")
+    expect(page.locator(".warning")).not_to_contain_text("box")
     expect(page.locator(".story-photo img")).to_have_attribute(
         "src", "/images/lid.webp"
     )

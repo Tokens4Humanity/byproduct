@@ -409,20 +409,71 @@ export function Lookup({
     </>
   )
 }
-const warnings = {
-  dark: 'Dark pigments can fool the sorter.',
-  layers: 'Fused layers need a specialist.',
-  sleeve: 'A glued sleeve can hide the resin.',
-  grease: 'Scrape off food. A grease stain alone rarely ruins a box.',
-  coating: 'Waterproof coatings fight the pulper.',
-}
-type Trap = keyof typeof warnings
-const trapNames: Record<Trap, string> = {
+const trapNames = {
   dark: 'Dark plastic',
   layers: 'Bonded layers',
   sleeve: 'Sleeve or glue',
   grease: 'Food or grease',
   coating: 'Coating',
+}
+type Trap = keyof typeof trapNames
+// Only offer relevant checks. An empty string means the main verdict already
+// addresses this condition. Re-evaluate the selection after a correction.
+const dark = 'Dark pigments can fool the sorter.'
+const layers = 'Fused layers need a specialist.'
+const sleeve = 'A glued sleeve can hide the resin.'
+const grease = 'Empty it and scrape out leftover food.'
+const coating = 'Waterproof coatings fight the pulper.'
+const seal = 'Shiny plastic can pass for foil. Look for ALU 41.'
+const checks: Record<Id, Partial<Record<Trap, string>>> = {
+  yogurt: {
+    grease: '',
+    sleeve: 'Pull the paper sleeve off the tub.',
+    layers: seal,
+    dark,
+  },
+  lid: {
+    grease: '',
+    layers: seal,
+    coating: 'Some plants strip coatings before melting.',
+  },
+  pizza: { grease: '', coating, layers },
+  box: {
+    grease: 'Scrape off food. An oil spot alone rarely ruins the box.',
+    coating,
+    layers,
+  },
+  cup: { grease, coating: '', layers },
+  carton: { grease: 'Empty the carton first.', coating: '', layers: '' },
+  pouch: {
+    grease,
+    layers: '',
+    coating:
+      'That silver coating can be a very thin layer of metal on plastic.',
+  },
+  bottle: { dark, sleeve, grease, layers },
+  jug: { dark, sleeve, grease, layers },
+  tray: { dark, sleeve, grease, layers },
+  bag: { grease: 'Food residue can spoil a clean film batch.', layers },
+  foam: {
+    grease: 'Food-soiled foam is outside the clean foam comparison.',
+    dark,
+  },
+  paper: {
+    coating,
+    layers,
+    grease: 'Keep heavily soiled sheets out of clean paper.',
+  },
+  glass: {
+    grease,
+    sleeve: 'Remove a loose sleeve so the sorter can see the glass.',
+  },
+  can: { grease, sleeve: 'Peel off any loose plastic sleeve.' },
+  steel: { grease },
+  shirt: {},
+  cable: {},
+  phone: {},
+  peel: {},
 }
 export function ReviewPanel({
   scan,
@@ -440,13 +491,14 @@ export function ReviewPanel({
     scan.code === known ? knownProduct : undefined,
   )
   const [traps, setTraps] = useState<Trap[]>([])
+  const relevant = id ? (Object.keys(checks[id]) as Trap[]) : []
   const result = interpret(notes)
   const conflict = id && checkBody(id, notes)
   const clues = [
-    scan.dark && 'dark area',
-    result.layers && 'multiple layers',
-    result.coated && 'coating',
-    result.sleeve && 'sleeve or glue',
+    scan.dark && relevant.includes('dark') && 'dark area',
+    result.layers && relevant.includes('layers') && 'multiple layers',
+    result.coated && relevant.includes('coating') && 'coating',
+    result.sleeve && relevant.includes('sleeve') && 'sleeve or glue',
   ].filter(Boolean)
   const hints = scan.matches
     .filter((m) => isId(m.id))
@@ -564,26 +616,34 @@ export function ReviewPanel({
               {lookup.parts.join(', ') || 'Material unknown'}
             </p>
           )}
-          <h4>Anything else?</h4>
-          {clues.length > 0 && (
-            <small>Possible clues · {clues.join(', ')}. Confirm below.</small>
+          {relevant.length > 0 && (
+            <>
+              <h4>Anything else?</h4>
+              {clues.length > 0 && (
+                <small>
+                  Possible clues · {clues.join(', ')}. Confirm below.
+                </small>
+              )}
+              <div className="chips">
+                {relevant.map((t) => (
+                  <button
+                    key={t}
+                    aria-pressed={traps.includes(t)}
+                    onClick={() =>
+                      setTraps((old) =>
+                        old.includes(t)
+                          ? old.filter((x) => x !== t)
+                          : [...old, t],
+                      )
+                    }
+                  >
+                    {traps.includes(t) && <Check size={14} />}
+                    {trapNames[t]}
+                  </button>
+                ))}
+              </div>
+            </>
           )}
-          <div className="chips">
-            {(Object.keys(warnings) as Trap[]).map((t) => (
-              <button
-                key={t}
-                aria-pressed={traps.includes(t)}
-                onClick={() =>
-                  setTraps((old) =>
-                    old.includes(t) ? old.filter((x) => x !== t) : [...old, t],
-                  )
-                }
-              >
-                {traps.includes(t) && <Check size={14} />}
-                {trapNames[t]}
-              </button>
-            ))}
-          </div>
         </div>
       </div>
       <div className="submitrow">
@@ -600,7 +660,9 @@ export function ReviewPanel({
               notes,
               code,
               lookup,
-              warnings: traps.map((k) => warnings[k]),
+              warnings: relevant
+                .filter((k) => traps.includes(k) && checks[id][k])
+                .map((k) => checks[id][k]!),
             })
           }
         >
