@@ -26,6 +26,9 @@ export type Report = {
   output?: string
   comparison?: [string, string]
   heading?: string
+  // Keep the original route as the stable link and data export key.
+  cartonOutput?: 'Paper pulp' | 'Roofing board' | 'Tissue paper'
+  baseline?: string
   measurements?: Partial<Record<Axis, Observation>>
   // Some studies print charts without exact totals. Keep the direction
   // without inventing precision by reading percentages off pixels.
@@ -253,6 +256,9 @@ function asepticMarket(roof: boolean): Report {
   return {
     route: roof ? 'Roof board vs. trash · Oregon' : 'Tissue vs. trash · Oregon',
     heading: roof ? 'Roof board vs. trash' : 'Tissue vs. trash',
+    cartonOutput: roof ? 'Roofing board' : 'Tissue paper',
+    baseline:
+      'Oregon · Compared with sending the carton to landfill or an incinerator.',
     reason: roof
       ? 'The roof board kept all the fiber. Making it still took more energy and emitted more CO₂.'
       : 'Tissue saved energy and CO₂ even after losing some fiber.',
@@ -583,6 +589,8 @@ export const materials = {
       {
         route: 'Pulp vs. burn · Netherlands',
         heading: 'Pulp it or burn it?',
+        cartonOutput: 'Paper pulp',
+        baseline: 'Netherlands · Compared with burning the carton for energy.',
         comparison: ['Pulp', 'Burn'],
         reason:
           'In the Dutch model, the CO₂ saving nearly vanishes unless the rejects replace coal.',

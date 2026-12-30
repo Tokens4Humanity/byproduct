@@ -3,6 +3,7 @@ import { items, type Id, type Source } from './catalog'
 import { type Place } from './rules'
 import { plantMass, number, useUS } from './units'
 import { Receipts } from './common'
+import { CartonLedger } from './CartonLedger'
 import eu from '../data/europe.json'
 
 type National = [string, number, number | null, number, number, number?]
@@ -94,6 +95,7 @@ function Outcome({
   refs,
   context,
   quantity,
+  math,
   unfavorable = false,
   thousand = false,
 }: {
@@ -104,6 +106,7 @@ function Outcome({
   refs: Source[]
   context?: string
   quantity?: string
+  math?: React.ReactNode
   unfavorable?: boolean
   thousand?: boolean
 }) {
@@ -141,10 +144,11 @@ function Outcome({
       {context && <p className="stat-context">{context}</p>}
       <details>
         <summary>
-          {value == null ? 'What’s counted?' : 'Show the math'}{' '}
+          {value == null && !math ? 'What’s counted?' : 'Show the math'}{' '}
           <ChevronDown size={16} />
         </summary>
         <p>{detail}</p>
+        {math}
         <Receipts ids={refs} />
       </details>
     </div>
@@ -170,11 +174,17 @@ export function Stats({
   id,
   place,
   plasticPod = false,
+  fresh = false,
 }: {
   id: Id
   place: Place
   plasticPod?: boolean
+  fresh?: boolean
 }) {
+  const cartonMath =
+    id === 'carton' ? (
+      <CartonLedger key={place.key} place={place} fresh={fresh} />
+    ) : null
   if (id === 'pod' && plasticPod && place.region === 'US')
     return (
       <Outcome
@@ -234,32 +244,30 @@ export function Stats({
             : ''
       return (
         <Outcome
+          math={cartonMath}
           title={
             id === 'pizza'
               ? 'of household cardboard reached a recycling buyer'
-              : label + ' recovered'
+              : id === 'carton'
+                ? 'of carton weight reached a recycling buyer'
+                : label + ' recovered'
           }
           scope="US households · 2024 estimate"
-          context={
-            id === 'carton'
-              ? '63% of households had collection access in 2025. The 8% above counts carton weight recovered.'
-              : id === 'pizza'
-                ? 'Pizza boxes alone? Unknown.'
-                : undefined
-          }
+          context={id === 'pizza' ? 'Pizza boxes alone? Unknown.' : undefined}
           value={x}
           detail={
-            number(r * 2000) +
-            ' of ' +
-            plantMass(g, true) +
-            ' per year. The study counts sales to buyers and eligible deposit returns. Further losses at the next plant are outside the count. ' +
-            note
-          }
-          refs={
             id === 'carton'
-              ? ['usres', 'usresMethod', 'cartonAccess']
-              : ['usres', 'usresMethod']
+              ? number(r / 500, 1) +
+                ' million lb sold to recyclers ÷ ' +
+                number(g / 500, 1) +
+                ' million lb discarded. The study stops at the sale.'
+              : number(r * 2000) +
+                ' of ' +
+                plantMass(g, true) +
+                ' per year. The study counts sales to buyers and eligible deposit returns. Further losses at the next plant are outside the count. ' +
+                note
           }
+          refs={['usres', 'usresMethod']}
         />
       )
     }
@@ -372,6 +380,7 @@ export function Stats({
     if (numbers)
       return (
         <Outcome
+          math={cartonMath}
           title="Carton recycling estimate"
           scope={country + ' · Eunomia, 2020'}
           value={numbers[1]}
@@ -389,6 +398,7 @@ export function Stats({
     if (place.key === 'NL')
       return (
         <Outcome
+          math={cartonMath}
           title="Carton fiber sent to a recycler"
           scope="Netherlands · 2020 estimate"
           value={31}
@@ -399,6 +409,7 @@ export function Stats({
     if (place.key === 'PL')
       return (
         <Outcome
+          math={cartonMath}
           title="All composite packaging recycled"
           scope="Poland · 2025, reported by ProKarton"
           value={65}
@@ -537,6 +548,7 @@ export function Stats({
   }
   return (
     <Outcome
+      math={cartonMath}
       title="Item recovery rate"
       scope={country + ' · No separate figure'}
       value={null}

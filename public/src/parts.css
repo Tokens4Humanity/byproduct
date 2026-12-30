@@ -157,6 +157,35 @@
 .route-control {
   margin: 23px 0 12px;
 }
+.compare .comparison-baseline {
+  font-size: 15px;
+}
+.fiber-yield {
+  margin: 20px 0;
+  font-size: 18px;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+.fiber-yield strong {
+  color: var(--blue);
+  white-space: nowrap;
+}
+.fiber-basis {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 12px;
+}
+.fiber-basis h3 {
+  font-size: 17px;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.fiber-basis span {
+  color: var(--gray);
+  font-size: 14px;
+}
 .route-control h3 {
   gap: 5px;
 }
@@ -362,6 +391,29 @@
     padding: 8px 9px;
     gap: 5px;
   }
+  .chips.carton-routes {
+    display: grid;
+    align-items: stretch;
+    grid-template-columns: 1fr 1.15fr 1fr;
+  }
+  .chips.carton-routes button {
+    position: relative;
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    padding: 10px 4px;
+    min-width: 0;
+    text-wrap: balance;
+  }
+  .carton-routes button svg {
+    height: 20px;
+    width: 20px;
+  }
+  .carton-routes .risk-dot {
+    position: absolute;
+    top: 9px;
+    right: 8px;
+  }
   .axis .measure-icon {
     height: 27px;
     width: 27px;
@@ -410,6 +462,10 @@
   }
 }
 @media (max-width: 370px) {
+  .chips.carton-routes button {
+    padding-inline: 2px;
+    font-size: 12.5px;
+  }
   .part b {
     font-size: 14px;
   }

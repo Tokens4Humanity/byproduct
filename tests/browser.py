@@ -33,13 +33,24 @@ def link(path):
     ), path
 
 
+def press(control):
+    # After layout changes WebKit can send a non-finite pointer coordinate
+    # to Playwright while auto-scrolling. Finish scrolling before hit-testing.
+    if engine == "webkit":
+        control.scroll_into_view_if_needed()
+        control.evaluate(
+            "() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))"
+        )
+    control.click()
+
+
 def click(name):
-    page.get_by_role("button", name=name, exact=True).click()
+    press(page.get_by_role("button", name=name, exact=True))
 
 
 def market(name):
-    page.locator("header .location").click()
-    page.locator(".regions").get_by_role("button", name=name, exact=True).click()
+    press(page.locator("header .location"))
+    press(page.locator(".regions").get_by_role("button", name=name, exact=True))
     expect(page.locator("header .location")).to_contain_text(name)
 
 
@@ -90,20 +101,30 @@ def check_gemini():
         expect(page.locator(".reality")).to_contain_text("aluminum")
         assert not any("/models/" in s or "/api/product" in s for _, s in seen)
         shot("gemini-verdict-" + str(width))
+        output = page.locator(".carton-ledger .ledger-total")
+        math = page.locator(".outcome > details > summary")
+        expect(output).to_be_hidden()
+        press(math)
+        expect(output).to_be_visible()
+        expect(output).to_contain_text("shelf-stable")
         click("Edit materials")
         page.locator(".choose-materials").get_by_role(
             "button", name="Aluminum", exact=True
         ).click()
         expect(page.locator(".carton-key")).not_to_contain_text("Aluminum")
         expect(page.locator(".scan-product")).not_to_contain_text("aluminum")
+        expect(output).to_contain_text("chilled")
+        expect(page.locator(".carton-ledger dt")).to_have_count(2)
         expect(page.locator(".reality")).not_to_contain_text("aluminum")
-        expect(page.locator(".compare")).not_to_contain_text("Roof board")
+        expect(page.locator(".compare")).not_to_contain_text("Roofing board")
         click("Reset")
         expect(page.locator(".carton-key")).to_contain_text("Aluminum")
+        expect(output).to_contain_text("shelf-stable")
+        press(math)
         click("Done")
         click("Correct scan")
         expect(page.locator(".review-grid select")).to_have_value("carton")
-        page.locator("select").select_option("cereal")
+        page.locator(".review-grid select").select_option("cereal")
         click("See verdict")
         expect(page.locator(".scan-product")).to_contain_text("Cereal box")
         click("Check another item")
@@ -156,7 +177,7 @@ def check_scan():
     page.locator("select").select_option("phone")
     expect(page.get_by_role("button", name="Food or grease")).to_have_count(0)
     page.locator("select").select_option("yogurt")
-    page.locator(".edit-print summary").click()
+    press(page.locator(".edit-print summary"))
     page.locator("textarea").fill("05 PP. 100% recyclable. Check locally. NET ZERO.")
     click("See verdict")
     expect(page.locator("h1")).to_have_text("Don’t lick the lid.")
@@ -174,7 +195,7 @@ def check_scan():
     expect(page.locator(".verdict")).to_be_visible(timeout=130000)
     click("Correct scan")
     expect(page.locator("select")).to_have_value("bottle")
-    page.locator(".edit-print summary").click()
+    press(page.locator(".edit-print summary"))
     page.locator("textarea").fill("02 HDPE")
     click("See verdict")
     expect(page.locator("h1")).to_contain_text("HDPE")
@@ -271,7 +292,7 @@ def check_world():
         "British Virgin Islands"
     )
     page.get_by_role("searchbox").fill("Poland")
-    page.locator(".waste-list button").click()
+    press(page.locator(".waste-list button"))
     expect(country).to_have_value("POL")
     expect(page.locator(".country-stat b")).to_have_text("2.14 lb/day")
     click("Total")
@@ -404,7 +425,7 @@ def check_unknown_barcode():
         "/api/product/96385074"
     ]
     page.unroute(path)
-    page.locator(".edit-print summary").click()
+    press(page.locator(".edit-print summary"))
     label = page.get_by_role("textbox", name="Label text")
     label.fill("Polypropylene shell. Steel spring. 100% recyclable.")
     click("See verdict")
@@ -414,7 +435,7 @@ def check_unknown_barcode():
     click("Already apart")
     expect(page.locator(".action-line")).to_contain_text("separately")
     click("Correct scan")
-    page.locator(".edit-print summary").click()
+    press(page.locator(".edit-print summary"))
     label.fill("ALU 41. Pressurized aerosol. Flammable.")
     expect(page.locator("dialog select")).to_be_disabled()
     click("See verdict")
@@ -505,7 +526,7 @@ def check_food():
     expect(answer).to_contain_text("sludge")
     expect(answer.locator("figure")).to_have_count(2)
     shot("wash-yogurt")
-    answer.locator("summary").click()
+    press(answer.locator("summary"))
     expect(answer).to_contain_text("11.7 lb per 100 lb")
     expect(answer).not_to_contain_text("kg")
     page.keyboard.press("Escape")
@@ -515,7 +536,7 @@ def check_food():
     click("Close dialog")
     market("Germany")
     click("Do I need to wash it?")
-    answer.locator("summary").click()
+    press(answer.locator("summary"))
     expect(answer).to_contain_text("11.7 kg per 100 kg")
     expect(answer).to_contain_text("Germany · Dual systems")
     click("Close dialog")
@@ -530,7 +551,7 @@ def check_food():
     page.set_viewport_size({"width": 320, "height": 725})
     click("Do I need to wash it?")
     shot("wash-jug-320")
-    answer.locator("summary").click()
+    press(answer.locator("summary"))
     expect(answer).to_contain_text("2% of the weight of an entire bale")
     answer.locator(".receipts a").last.scroll_into_view_if_needed()
     expect(page.get_by_role("button", name="Close dialog")).to_be_in_viewport(ratio=1)
@@ -538,7 +559,7 @@ def check_food():
     click("Close dialog")
     link("/check/carton?wash=1&place=PL")
     expect(answer).to_contain_text("incinerator")
-    answer.locator("summary").click()
+    press(answer.locator("summary"))
     expect(answer).to_contain_text("Poland")
     click("Close dialog")
     assert "place=PL" in page.url and "wash=" not in page.url
@@ -634,31 +655,54 @@ def check_flow():
     page.locator(".searchbox input").fill("tetra pak")
     page.locator(".optionList a").click()
     expect(page.locator(".carton-key")).to_contain_text("Aluminum")
-    click("Roof board vs. trash · Oregon Bad trade")
+    ledger = page.locator(".carton-ledger")
+    math = page.locator(".outcome > details > summary")
+    expect(ledger).to_have_count(1)
+    expect(ledger).to_be_hidden()
+    expect(math).to_have_text("Show the math")
+    press(math)
+    expect(ledger).to_be_visible()
+    expect(ledger.locator(".ledger-total")).to_contain_text("3.6–6.3 lb")
+    expect(page.get_by_role("button", name="Chilled", exact=True)).to_have_count(1)
+    click("Paper fiber")
+    expect(page.locator(".fiber-basis")).to_contain_text("100 lb of recovered pulp")
+    expect(page.locator(".axes .axis")).to_have_count(4)
+    expect(page.locator(".axes")).to_contain_text("38.3 kWh")
+    expect(page.locator(".axes")).to_contain_text("≈€3.38")
+    expect(page.locator(".axes")).to_contain_text("None added")
+    expect(page.locator(".axes")).to_contain_text("40.5 lb")
+    expect(page.locator(".axes-unknown")).to_have_count(0)
+    click("Whole carton")
+    expect(page.locator(".comparison-baseline")).to_contain_text("Netherlands")
+    click("Roofing board Bad trade")
+    expect(page.locator(".comparison-baseline")).to_contain_text("Oregon")
     expect(page.locator(".finding")).to_contain_text("Bad trade")
     expect(page.locator(".axes")).to_contain_text("Higher")
-    # After the comparison changes height, a WebKit auto-scroll can send
-    # a synthetic NaN click. Aim a real pointer at the visible switch.
-    chilled = page.get_by_role("button", name="Chilled", exact=True)
-    chilled.scroll_into_view_if_needed()
-    box = chilled.bounding_box()
-    assert box and box["width"] > 0 and box["height"] > 0
-    x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
-    assert chilled.evaluate(
-        "(node,pt)=>node.contains(document.elementFromPoint(...pt))", [x, y]
-    )
-    page.mouse.click(x, y)
+    click("Chilled")
     expect(page.locator(".carton-key")).not_to_contain_text("Aluminum")
-    expect(page.locator(".compare")).not_to_contain_text("Roof board")
+    expect(page.locator(".compare")).not_to_contain_text("Roofing board")
     expect(page.locator(".loss-strip")).to_contain_text("43.8 lb")
+    expect(ledger.locator(".ledger-total")).to_contain_text("3.8–6.5 lb")
+    expect(ledger.locator("dt")).to_have_count(2)
+    press(math)
+    expect(ledger).to_be_hidden()
     expect(page.locator(".story-photo img")).to_have_attribute(
         "src", "/images/chilled.webp"
     )
     click("Shelf-stable")
-    click("Tissue vs. trash · Oregon")
+    click("Tissue paper")
     expect(page.locator(".finding")).to_contain_text("Lower burden")
     market("Poland")
     expect(page.locator(".stat-context")).to_contain_text("Cartons alone? Unknown.")
+    press(math)
+    expect(ledger).to_contain_text("No estimate for Poland.")
+    expect(ledger.locator(".ledger-total")).to_have_count(0)
+    ledger.locator("select").select_option("DE")
+    expect(ledger.locator(".ledger-total")).to_contain_text("kg")
+    expect(page.locator("header .location")).to_contain_text("Poland")
+    click("Paper fiber")
+    expect(page.locator(".fiber-basis")).to_contain_text("100 kg of recovered pulp")
+    expect(page.locator(".axes")).to_contain_text("84.5 kWh")
     link("/check/phone")
     expect(page.locator(".stat-line")).to_contain_text("107.5%")
     expect(page.locator(".waffle")).to_have_count(0)
@@ -696,7 +740,9 @@ def check_flow():
 with sync_playwright() as pw:
     engine = os.getenv("BROWSER_ENGINE", "chromium")
     browser = getattr(pw, engine).launch(
-        channel=os.getenv("BROWSER_CHANNEL") or None, headless=True
+        channel=os.getenv("BROWSER_CHANNEL") or None,
+        headless=True,
+        slow_mo=35 if engine == "webkit" else 0,
     )
     page = browser.new_page(viewport={"width": 1440, "height": 1000})
     page.set_default_timeout(12000)

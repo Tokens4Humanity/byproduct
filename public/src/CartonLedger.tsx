@@ -15,12 +15,9 @@ type Country = {
   period: string
   reported: number
   counts: string
-  ask: string
-  lever: [string, number]
   refs: Source[]
   fresh: Pack
   long: Pack
-  milltest: number
   note: string
 }
 export const cartonCountries = data.countries as unknown as Record<
@@ -28,164 +25,143 @@ export const cartonCountries = data.countries as unknown as Record<
   Country
 >
 const missing: Record<string, string> = data.noFigure
-const parts = [
-  ['back', 'Comes back'],
-  ['unknown', 'Unknown'],
-  ['mill', 'Lost at the mill'],
-  ['after', 'Burned or buried after'],
-  ['never', 'Never arrived'],
-] as const
-const gains: Record<string, string> = {
-  delivery: 'getting more cartons to a mill',
-  yield: 'losing less fiber at the mill',
-  residue: 'recycling the plastic and aluminum left at the mill',
+const countries = Object.entries(cartonCountries).sort(([, a], [, b]) =>
+  a.name.localeCompare(b.name, 'en'),
+)
+const names: Record<string, string> = {
+  fiber: 'Paper fiber',
+  plastic: 'Plastic',
+  aluminum: 'Aluminum',
 }
-const span = (r: number[]) => {
-  const [lo, hi] = [r[0], r[2]].map((n) => number(n, n < 10 ? 1 : 0))
-  if (hi === '0') return 'under 0.1'
-  return lo === hi ? lo : lo + '–' + hi
-}
+const span = ([lo, , hi]: number[]) =>
+  hi === 0
+    ? '<0.1'
+    : lo === hi
+      ? number(lo, 1)
+      : number(lo, 1) + '–' + number(hi, 1)
+
+// These are independently modeled output ranges. The distance between two
+// percentiles is uncertainty, not a mass of waste with a known destination.
 export function CartonLedger({
   place,
   fresh,
-  set,
 }: {
   place: Place
   fresh: boolean
-  set: (fresh: boolean) => void
 }) {
-  const home = cartonCountries[place.key.toUpperCase()] !== undefined
-  const [code, setCode] = useState(home ? place.key.toUpperCase() : 'DE')
+  const home = cartonCountries[place.country] ? place.country : ''
+  const [code, setCode] = useState(home)
   const unit = mass(useUS())
   const c = cartonCountries[code]
-  const pack = fresh ? c.fresh : c.long
+  const pack = c && (fresh ? c.fresh : c.long)
   const foilJapan = code === 'JP' && !fresh
   return (
-    <section className="carton-ledger">
+    <section
+      className="carton-ledger"
+      aria-label="Estimated material recovered"
+    >
       <div className="split">
-        <h2>What comes back from 100 {unit}?</h2>
-        <div className="ledger-controls">
-          <label className="picker">
-            <select
-              aria-label="Country"
-              value={code}
-              onChange={(e) => setCode(e.target.value)}
-            >
-              {Object.entries(cartonCountries).map(([k, v]) => (
-                <option value={k} key={k}>
-                  {v.name}
-                </option>
-              ))}
-            </select>
-            <ChevronDown size={15} />
-          </label>
-          <div className="toggle">
-            <button aria-pressed={!fresh} onClick={() => set(false)}>
-              Shelf-stable
-            </button>
-            <button aria-pressed={fresh} onClick={() => set(true)}>
-              Chilled
-            </button>
+        <h4>Estimated output</h4>
+        <label className="picker">
+          <select
+            aria-label="Country for the output estimate"
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+          >
+            {!home && <option value="">{place.name}</option>}
+            {countries.map(([k, v]) => (
+              <option value={k} key={k}>
+                {v.name}
+              </option>
+            ))}
+          </select>
+          <ChevronDown size={15} />
+        </label>
+      </div>
+      {!c ? (
+        <p role="status">
+          No estimate for {place.name}. {missing[place.name]}
+        </p>
+      ) : (
+        <>
+          <div aria-live="polite" aria-atomic="true">
+            <p className="ledger-total">
+              <strong>
+                {span(pack.back)} {unit}
+              </strong>{' '}
+              of usable material per 100 {unit} of{' '}
+              {fresh ? 'chilled' : 'shelf-stable'} cartons sold.
+            </p>
+            <dl className="ledger-rows">
+              {Object.entries(pack.layers).map(([name, layer]) => {
+                const [lo, , hi] = layer.range
+                // One scale for all materials within this estimate.
+                const scale = 100 / pack.back[2]
+                return (
+                  <div key={name}>
+                    <dt>{names[name]}</dt>
+                    <dd>
+                      <span className="ledger-bar" aria-hidden="true">
+                        {hi > 0 && (
+                          <i
+                            style={{
+                              left: lo * scale + '%',
+                              width: (hi - lo) * scale + '%',
+                            }}
+                          />
+                        )}
+                      </span>
+                      <span>
+                        {span(layer.range)} {unit}
+                      </span>
+                    </dd>
+                  </div>
+                )
+              })}
+            </dl>
           </div>
-        </div>
-      </div>
-      <p className="ledger-note">
-        {code === 'JP'
-          ? 'Only Japan reports packs with foil apart from packs without.'
-          : c.name +
-            ' reports one rate for both types, so we can’t tell which does better.'}
-      </p>
-      {!home && (
-        <p className="ledger-note">
-          We found no usable figure for {place.name}. {missing[place.name]} Here
-          is {c.name} instead.
-        </p>
+          <details>
+            <summary>
+              How we estimated it <ChevronDown size={16} />
+            </summary>
+            <p>
+              {foilJapan
+                ? 'Japan collected 3.4% of cartons with foil in FY2022.'
+                : code === 'JP'
+                  ? 'Japan collected 30.1% of cartons without foil in FY2024.'
+                  : code === 'US'
+                    ? 'The US study estimated ' +
+                      number(c.reported, 2) +
+                      '% reached buyers (2017–2022 data). We use discarded weight as a proxy for cartons sold. Collection access is separate. In 2025, 63% of households had it.'
+                    : c.name +
+                      ' · ' +
+                      c.period +
+                      '. The ' +
+                      number(c.reported, 2) +
+                      '% figure counts ' +
+                      c.counts +
+                      '. Both carton types share that figure.'}
+            </p>
+            <p>
+              We vary the layers, moisture, sorting and mill losses. The ranges
+              cover the middle 90% of simulations. Some inputs come from other
+              countries. Burning earns no credit.{' '}
+              {!fresh && 'Aluminum can stay in a plastic product. '}
+              {c.note}
+            </p>
+            <Receipts
+              ids={[
+                ...(home === 'US' && code === 'US' ? [] : c.refs),
+                ...(code === 'US' ? ['cartonAccess' as const] : []),
+                'cartonNL',
+                'nlClimate',
+                'cartonLab',
+                'cartonPilot',
+              ]}
+            />
+          </details>
+        </>
       )}
-      <div className="stat-line" aria-live="polite">
-        <strong>
-          {span(pack.back)} {unit}
-        </strong>
-        <div>
-          <h3>
-            {c.name} reports {number(c.reported, 0)}%
-          </h3>
-          <span>
-            {foilJapan
-              ? 'That covers packs without foil. For foil packs it was 3.4%.'
-              : 'It counts ' + c.counts + '.'}{' '}
-            {c.period}.
-          </span>
-        </div>
-      </div>
-      <div className="ledger-rows">
-        {Object.entries(pack.layers).map(([name, l]) => {
-          const whole = parts.reduce((s, [k]) => s + l[k], 0)
-          return (
-            <div key={name}>
-              <div className="ledger-label">
-                <b>{name[0].toUpperCase() + name.slice(1)}</b>
-                <span>
-                  {span(l.range)} of {number(whole, 0)} {unit} back
-                </span>
-              </div>
-              <div
-                className="ledger-bar"
-                role="img"
-                aria-label={
-                  name +
-                  ': ' +
-                  parts
-                    .map(([k, t]) => `${t.toLowerCase()} ${number(l[k], 1)}`)
-                    .join(', ')
-                }
-              >
-                {parts.map(([k]) => (
-                  <i
-                    key={k}
-                    className={k}
-                    style={{ width: (l[k] / whole) * 100 + '%' }}
-                  />
-                ))}
-              </div>
-            </div>
-          )
-        })}
-      </div>
-      <div className="ledger-key">
-        {parts.map(([k, t]) => (
-          <span key={k}>
-            <i className={k} />
-            {t}
-          </span>
-        ))}
-      </div>
-      <details>
-        <summary>
-          How sure is this? <ChevronDown size={16} />
-        </summary>
-        <p>
-          The striped part is what the published numbers can’t settle. Here the
-          biggest missing number is {c.ask}. {c.name} would gain most from{' '}
-          {gains[c.lever[0]]}: about {number(c.lever[1], 0)} {unit} more at the
-          best level we found documented anywhere.
-        </p>
-        <p>
-          We start from dry, empty cartons sold. Dirt and moisture come off the
-          delivered weight. Several inputs are borrowed from other countries.
-          Burning never counts as coming back. A register that counts deliveries
-          is following its own rules. {c.note}{' '}
-          {!fresh &&
-            c.milltest >= 0.5 &&
-            'A 2013 mill test lost less fiber than we assume. It would add about ' +
-              number(c.milltest, 0) +
-              ' ' +
-              unit +
-              '.'}
-        </p>
-        <Receipts
-          ids={[...c.refs, 'cartonNL', 'nlClimate', 'cartonLab', 'cartonPilot']}
-        />
-      </details>
     </section>
   )
 }

@@ -1,0 +1,21 @@
+{
+  "repa2013": {
+    "sources": ["cartonPilot", "nlPilot"],
+    "fiberYieldPct": [85.7, 99.5, 77.3, 84.5, 87.0],
+    "addedChemicals": false
+  },
+  "dutchModel2021": {
+    "sources": ["nlPulper", "nlGrid"],
+    "discardedCartonKg": 1000,
+    "fiberKg": 740,
+    "rejectedFiberKg": 302,
+    "pulpKg": 438,
+    "sortingKWh": 61,
+    "pulpingKWh": 370,
+    "grid2018KgCO2ePerKWh": 0.48
+  },
+  "dutchNonHousehold2018": {
+    "source": "nlPowerPrice",
+    "euroPerKWhBySemester": [0.0871, 0.0895]
+  }
+}

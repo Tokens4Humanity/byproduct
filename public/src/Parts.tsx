@@ -3,7 +3,8 @@ import { Check, X } from 'lucide-react'
 import { type Id } from './catalog'
 import { type MaterialId, itemMaterial, material } from './impact'
 import { PartIcon, type Drawing } from './PartIcon'
-import { Comparison } from './Comparison'
+import { Comparison, type PartStudy } from './Comparison'
+import { CartonFiber } from './CartonFiber'
 import { interpret } from './recognition'
 
 export type Part = {
@@ -13,6 +14,7 @@ export type Part = {
   hint?: string
   note?: string
   resin?: boolean
+  study?: PartStudy
 }
 function part(
   label: string,
@@ -116,13 +118,12 @@ const parts: Partial<Record<Id, Part[]>> = {
   ],
   carton: [
     part('Whole carton', 'carton', 'carton', 'Liquid pack'),
-    part(
-      'Paper fiber',
-      'paper',
-      undefined,
-      'Pulp',
-      'The mill makes pulp from the paper layer. See “Whole carton” for the measured yield.',
-    ),
+    {
+      label: 'Paper fiber',
+      icon: 'paper',
+      hint: 'Pulp',
+      study: { title: 'At the paper mill', contents: <CartonFiber /> },
+    },
     liner,
     cap,
   ],
@@ -486,7 +487,13 @@ export function ItemComparison({
           ? 'Resin production only. Dark pigment can still get the tray rejected.'
           : selected?.note
       }
-      unavailable={!!selected && !selected.material && (!p?.resin || resin > 0)}
+      study={selected?.study}
+      unavailable={
+        !!selected &&
+        !selected.study &&
+        !selected.material &&
+        (!p?.resin || resin > 0)
+      }
       fixedRoute={
         formatRoute >= 0
           ? formatRoute

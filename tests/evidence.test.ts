@@ -213,7 +213,11 @@ test('Twenty-seven EU members, EU aggregate and US keep their own rates and miss
 test('Unmatched denominators and missing weights are visible to readers', () => {
   const stat = (place: string, id: (typeof ids)[number]) =>
     renderToString(createElement(Stats, { place: country(place), id }))
-  assert.match(stat('us', 'carton'), /63% of households.*8% above/)
+  assert.match(
+    stat('us', 'carton'),
+    /of carton weight reached a recycling buyer/,
+  )
+  assert.match(stat('us', 'carton'), /Show the math.*63% of households/)
   assert.match(stat('PL', 'carton'), /Cartons alone\? Unknown/)
   assert.match(stat('DE', 'carton'), /Industry claimed 75%.*47.8%/)
   assert.match(stat('ES', 'carton'), /Industry claimed 80%.*21.4%/)

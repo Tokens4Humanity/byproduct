@@ -14,7 +14,7 @@ Who can use this:
 
 The rates and the grams answer different questions. Most registers say openly what they count. No gap here means that anyone misreported.
 
-The same ledger is on the [carton page](https://byproduct.io/check/carton), with a country choice and the sources.
+The [carton page](https://byproduct.io/check/carton) puts these estimates under **Show the math**. The **Paper fiber** tab covers [what happens at the mill](PULP.md) once cartons arrive.
 
 ## Results
 
@@ -80,7 +80,7 @@ Both hits test the dirt. **Together they suggest France is lower than we say.** 
 
 **The mill test is a miss.** We asked for nine in ten batches inside our range and got four of five. Four of the five also beat our middle. Our middle was low partly through an error of our own, corrected below. With the corrected range the 5–95% span is 76 to 92% and the score is still four of five, so it stays a miss.
 
-With the mill test's yields instead of ours, the middle rises from 38 to 39 g in Germany, 37 to 39 g in the Netherlands, 56 to 58 g in Belgium and 35 to 37 g in France. It rises by less than 1.5 g elsewhere. Every new middle stays inside the published range and below the reported rate. The website says so too. The code keeps this as `with_pilot_yield`.
+With the mill test's yields instead of ours, the middle rises from 38 to 39 g in Germany, 37 to 39 g in the Netherlands, 56 to 58 g in Belgium and 35 to 37 g in France. It rises by less than 1.5 g elsewhere. Every new middle stays inside the published range and below the reported rate. The code keeps this as `with_pilot_yield`.
 
 The test has limits. It is one mill, in 2013, with batches of 3 to 5 t. Its authors say the values show a magnitude only, because the water measurements were uncertain. Our own 80% goes back to work by the same institute, and this website already cited the report for its water and power use. We had not opened its yields. No source we found tests the final grams for a whole country. The host of the Berlin paper blocks our network. The Vienna study replaced it. Anyone who can open the paper can finish that test with the numbers above.
 
