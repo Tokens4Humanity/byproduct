@@ -4,6 +4,7 @@ import { type Place } from './rules'
 import { plantMass, number, useUS } from './units'
 import { Receipts } from './common'
 import eu from '../data/europe.json'
+import homes from '../data/households.json'
 
 type National = [string, number, number | null, number, number, number?]
 const packaging: National = [
@@ -63,19 +64,24 @@ export const usa: Partial<Record<Id, National>> = {
   peel: allFood,
 }
 type Stream = [string, number, number]
-const householdFilm: Stream = ['Film and flexible packaging', 4787126, 4569]
+const stream = (label: string, key: keyof typeof homes): Stream => [
+  label,
+  homes[key].generated,
+  homes[key].sold,
+]
+const householdFilm = stream('Film and flexible packaging', 'film')
 export const households: Partial<Record<Id, Stream>> = {
-  jar: ['Glass containers', 8000677, 2152303],
-  box: ['Cardboard', 7509483, 2371572],
-  pizza: ['Cardboard', 7509483, 2371572],
-  paper: ['Mixed paper', 14814158, 3401524],
-  carton: ['Liquid cartons', 422553, 35762],
-  glass: ['Glass containers', 8000677, 2152303],
-  steel: ['Steel cans', 1198282, 231156],
-  can: ['Aluminum cans', 1308956, 393488],
-  bottle: ['PET bottles', 3412310, 971215],
-  jug: ['Natural HDPE bottles', 739178, 188704],
-  yogurt: ['PP containers', 1225325, 94881],
+  jar: stream('Glass containers', 'glass'),
+  box: stream('Cardboard', 'cardboard'),
+  pizza: stream('Cardboard', 'cardboard'),
+  paper: stream('Mixed paper', 'paper'),
+  carton: stream('Liquid cartons', 'carton'),
+  glass: stream('Glass containers', 'glass'),
+  steel: stream('Steel cans', 'steel'),
+  can: stream('Aluminum cans', 'can'),
+  bottle: stream('PET bottles', 'pet'),
+  jug: stream('Natural HDPE bottles', 'jug'),
+  yogurt: stream('PP containers', 'tub'),
   cling: householdFilm,
   pouch: householdFilm,
   bag: householdFilm,
