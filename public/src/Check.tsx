@@ -92,13 +92,27 @@ export function ProductPhotos() {
     </section>
   )
 }
-function LabelCheck({ review }: { review: Review }) {
+function LabelCheck({
+  review,
+  showPhoto = false,
+}: {
+  review: Review
+  showPhoto?: boolean
+}) {
   const result = interpret(review.notes)
   return (
     <details className="photo-notes" open={!!result.claims.length}>
       <summary>
-        Your label <ChevronDown size={16} />
+        {showPhoto ? 'Your photo and label' : 'Your label'}{' '}
+        <ChevronDown size={16} />
       </summary>
+      {showPhoto && (
+        <img
+          className="scanned-label"
+          src={review.scan.preview}
+          alt="Your chosen photo"
+        />
+      )}
       {review.lookup && (
         <p>
           <b>{review.lookup.name}</b>{' '}
@@ -110,11 +124,11 @@ function LabelCheck({ review }: { review: Review }) {
           </TextLink>
         </p>
       )}
-      <p>
-        {result.materials.length
-          ? 'Possible markings · ' + result.materials.join(', ')
-          : 'Material code unconfirmed.'}
-      </p>
+      {result.materials.length ? (
+        <p>Possible markings · {result.materials.join(', ')}</p>
+      ) : (
+        !review.lookup?.parts.length && <p>Material code unconfirmed.</p>
+      )}
       {result.claims.map((hit) => (
         <p key={hit.label}>
           <b>“{hit.quote}”</b> · {hit.explanation}
@@ -198,7 +212,7 @@ export function Verdict({
       </div>
       <div className="story-grid">
         <div className={'story-photo ' + id}>
-          {review?.scan.preview ? (
+          {review?.scan.preview && id !== 'yogurt' ? (
             <img src={review.scan.preview} alt="Your chosen photo" />
           ) : foil ? (
             <img
@@ -249,7 +263,7 @@ export function Verdict({
           </details>
         </div>
       </div>
-      {review && <LabelCheck review={review} />}
+      {review && <LabelCheck review={review} showPhoto={id === 'yogurt'} />}
       <div className="readout">
         <section>
           <div className="split market">

@@ -1,11 +1,12 @@
 """End-to-end check of the built Worker. Uses actual photos and mouse drags."""
 
-import sys
-import os
 import json
-from urllib.parse import urlsplit
+import os
+import sys
 from pathlib import Path
-from playwright.sync_api import sync_playwright, expect
+from urllib.parse import urlsplit
+
+from playwright.sync_api import expect, sync_playwright
 
 base = sys.argv[1].rstrip("/")
 root = Path(__file__).resolve().parents[1]
@@ -21,7 +22,8 @@ def shot(name):
 
 def link(path):
     res = page.goto(base + path, wait_until="networkidle")
-    assert res.status == 200, (path, res.status)
+    assert res.status in (200, 304), (path, res.status)
+    expect(page.locator("main h1")).to_have_count(1)
     page.evaluate("document.fonts.ready")
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), (
         path
@@ -59,10 +61,25 @@ def check_scan():
         if u.startswith("http")
     )
     shot("scan-example")
+    for width, height in ((320, 725), (390, 844)):
+        page.set_viewport_size({"width": width, "height": height})
+        button = page.get_by_role("button", name="See verdict")
+        expect(button).to_be_in_viewport(ratio=1)
+        assert button.evaluate("""el => {
+            const rect=el.getBoundingClientRect()
+            const dialog=el.closest('dialog').getBoundingClientRect()
+            return rect.bottom <= dialog.bottom - 8 && rect.right <= dialog.right
+        }""")
+        shot(f"scan-{width}")
+    page.set_viewport_size({"width": 1440, "height": 1000})
     page.locator(".edit-print summary").click()
     page.locator("textarea").fill("05 PP. 100% recyclable. Check locally. NET ZERO.")
     click("See verdict")
     expect(page.locator("h1")).to_have_text("Don’t lick the lid.")
+    expect(page.locator(".story-photo img")).to_have_attribute(
+        "src", "/images/lid.webp"
+    )
+    expect(page.locator(".photo-notes img")).to_be_visible()
     expect(page.locator(".photo-notes")).to_contain_text("100% recyclable")
     click("Check another item")
     expect(page.locator(".hero")).to_be_visible()
@@ -78,7 +95,7 @@ def check_scan():
     expect(page.locator(".compare")).to_be_visible()
     click("Check another item")
     file.set_input_files(
-        dict(name="broken.jpg", mimeType="image/jpeg", buffer=b"bad image")
+        {"name": "broken.jpg", "mimeType": "image/jpeg", "buffer": b"bad image"}
     )
     expect(page.get_by_role("alert")).to_be_visible()
     click("Close dialog")
@@ -108,7 +125,7 @@ def check_watch():
         slider.scroll_into_view_if_needed()
         box = slider.bounding_box()
 
-        def move(x):
+        def move(x, box=box):
             page.mouse.move(
                 box["x"] + box["width"] * x, box["y"] + box["height"] * 0.5, steps=9
             )
@@ -211,10 +228,11 @@ def check_flow():
 
 
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(
+    engine = os.getenv("BROWSER_ENGINE", "chromium")
+    browser = getattr(pw, engine).launch(
         channel=os.getenv("BROWSER_CHANNEL") or None, headless=True
     )
-    page = browser.new_page(viewport=dict(width=1440, height=1000))
+    page = browser.new_page(viewport={"width": 1440, "height": 1000})
     page.set_default_timeout(12000)
     page.on("pageerror", lambda e: problems.append(str(e)))
     page.on("request", lambda r: seen.append((r.method, r.url)))
@@ -228,7 +246,7 @@ with sync_playwright() as pw:
     check_watch()
     check_scan()
     for w, h in [(1440, 1000), (390, 844), (320, 725), (768, 975)]:
-        page.set_viewport_size(dict(width=w, height=h))
+        page.set_viewport_size({"width": w, "height": h})
         for path in [
             "/",
             "/check/yogurt",
