@@ -67,11 +67,12 @@ export function Arrows({
   )
 }
 // Screen pixels per unit of the drawing, for saying when a line is not to scale.
+// The first tile can be larger than the others, and the last one never is.
 export function usePixels<T extends HTMLElement>() {
   const ref = useRef<T>(null)
   const [pixels, measure] = useState(0)
   useEffect(() => {
-    const drawing = ref.current?.querySelector('.arrows')
+    const drawing = Array.from(ref.current!.querySelectorAll('.arrows')).at(-1)
     if (!drawing) return
     const observer = new ResizeObserver(([entry]) =>
       measure(entry.contentRect.width / 64),

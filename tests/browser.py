@@ -732,6 +732,9 @@ def check_symbol():
     page.locator(".nations .tile", has_text="Romania").click()
     expect(steps.nth(1)).to_contain_text("No 2024 figure")
     expect(page.locator(".practice .unknown")).to_have_count(3)
+    # Croatia's 4.8% is thinner than its tile can show. The larger EU tile could show it.
+    link("/materials/symbol?place=HR&material=steel")
+    expect(page.locator(".nations .widened")).to_contain_text("under 10%")
     link("/materials/symbol?place=CY&material=steel")
     expect(steps.nth(1)).to_contain_text("230 kg")
     expect(steps.nth(1)).to_contain_text("More than was thrown out")
