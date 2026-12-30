@@ -24,6 +24,7 @@ def link(path):
     res = page.goto(base + path, wait_until="networkidle")
     assert res.status in (200, 304), (path, res.status)
     expect(page.locator("main h1")).to_have_count(1)
+    expect(page.locator("select")).to_have_count(0)
     page.evaluate("document.fonts.ready")
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), (
         path
@@ -34,14 +35,30 @@ def link(path):
 
 
 def press(control):
-    # After layout changes WebKit can send a non-finite pointer coordinate
-    # to Playwright while auto-scrolling. Finish scrolling before hit-testing.
     if engine == "webkit":
+        # Settle nested scrolling before Playwright starts testing pointer
+        # coordinates. This also covers options in the top-layer picker.
         control.scroll_into_view_if_needed()
-        control.evaluate(
-            "() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))"
-        )
+        control.evaluate("""async el => {
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+            const r = el.getBoundingClientRect()
+            const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+            if (!el.contains(hit)) throw new Error('Control obscured: ' + el.outerHTML.slice(0, 100))
+        }""")
     control.click()
+
+
+def picker(name):
+    return page.get_by_role("button", name=name, exact=True)
+
+
+def pick(name, value):
+    button = picker(name)
+    press(button)
+    expect(page.locator(".select-search input")).to_be_focused()
+    press(page.locator(f'.select-list [role=option][data-value="{value}"]'))
+    expect(button).to_have_attribute("value", value)
+    expect(button).to_have_attribute("aria-expanded", "false")
 
 
 def click(name):
@@ -108,9 +125,11 @@ def check_gemini():
         expect(output).to_be_visible()
         expect(output).to_contain_text("shelf-stable")
         click("Edit materials")
-        page.locator(".choose-materials").get_by_role(
-            "button", name="Aluminum", exact=True
-        ).click()
+        press(
+            page.locator(".choose-materials").get_by_role(
+                "button", name="Aluminum", exact=True
+            )
+        )
         expect(page.locator(".carton-key")).not_to_contain_text("Aluminum")
         expect(page.locator(".scan-product")).not_to_contain_text("aluminum")
         expect(output).to_contain_text("chilled")
@@ -123,8 +142,22 @@ def check_gemini():
         press(math)
         click("Done")
         click("Correct scan")
-        expect(page.locator(".review-grid select")).to_have_value("carton")
-        page.locator(".review-grid select").select_option("cereal")
+        item_type = picker("Item type")
+        expect(item_type).to_have_attribute("value", "carton")
+        press(item_type)
+        search = page.locator(".select-search input")
+        expect(search).to_be_focused()
+        search.fill("no such product")
+        expect(page.locator(".select-menu [role=status]")).to_have_text("No matches")
+        search.press("Escape")
+        expect(item_type).to_be_focused()
+        expect(page.locator("dialog")).to_be_visible()
+        expect(item_type).to_have_attribute("value", "carton")
+        item_type.press("ArrowDown")
+        search.fill("cErEaL")
+        shot("item-picker-" + str(width))
+        search.press("Enter")
+        expect(item_type).to_have_attribute("value", "cereal")
         click("See verdict")
         expect(page.locator(".scan-product")).to_contain_text("Cereal box")
         click("Check another item")
@@ -141,7 +174,7 @@ def check_scan():
     seen.clear()
     click("Check a photo")
     click("On device")
-    page.get_by_role("button", name="Try a real barcode photo").click()
+    press(page.get_by_role("button", name="Try a real barcode photo"))
     expect(page.locator(".verdict h1")).to_have_text(
         "Don’t lick the lid.", timeout=140000
     )
@@ -149,7 +182,7 @@ def check_scan():
     expect(page.locator(".scan-product")).to_contain_text("Exquisa")
     click("Correct scan")
     expect(page.locator("#code")).to_have_value("4019300170005")
-    assert page.locator("select").input_value() == "yogurt"
+    expect(picker("Item type")).to_have_attribute("value", "yogurt")
     assert page.locator("dialog [role=alert]").count() == 0
     assert any("clip-" in u for _, u in seen)
     assert any("worker.min.js" in u for _, u in seen)
@@ -174,9 +207,9 @@ def check_scan():
     page.set_viewport_size({"width": 1440, "height": 1000})
     click("Food or grease")
     click("Sleeve or glue")
-    page.locator("select").select_option("phone")
+    pick("Item type", "phone")
     expect(page.get_by_role("button", name="Food or grease")).to_have_count(0)
-    page.locator("select").select_option("yogurt")
+    pick("Item type", "yogurt")
     press(page.locator(".edit-print summary"))
     page.locator("textarea").fill("05 PP. 100% recyclable. Check locally. NET ZERO.")
     click("See verdict")
@@ -194,7 +227,7 @@ def check_scan():
     file.set_input_files(str(root / "public/static/images/bottle.webp"))
     expect(page.locator(".verdict")).to_be_visible(timeout=130000)
     click("Correct scan")
-    expect(page.locator("select")).to_have_value("bottle")
+    expect(picker("Item type")).to_have_attribute("value", "bottle")
     press(page.locator(".edit-print summary"))
     page.locator("textarea").fill("02 HDPE")
     click("See verdict")
@@ -213,9 +246,11 @@ def check_scan():
         if item == "cling":
             click("Edit materials")
             click("More materials")
-            page.locator(".choose-materials").get_by_role(
-                "button", name="PVDC", exact=True
-            ).click()
+            press(
+                page.locator(".choose-materials").get_by_role(
+                    "button", name="PVDC", exact=True
+                )
+            )
             expect(page.locator(".scan-product")).to_contain_text("PVDC")
             expect(page.locator(".scan-product")).not_to_contain_text("Plastic film")
             expect(page.locator(".finding-label b")).to_have_text("Not recyclable")
@@ -260,14 +295,19 @@ def check_world():
             float(canvas.get_attribute("data-" + k)) for k in ("azimuth", "elevation")
         ]
 
-    box = canvas.bounding_box()
-    x, y = box["x"] + box["width"] * 0.5, box["y"] + box["height"] * 0.5
+    canvas.scroll_into_view_if_needed()
+    expect(canvas).to_be_in_viewport(ratio=1)
     for dx, dy, key in [
         (59, 0, "Right"),
         (-59, 0, "Left"),
         (0, -54, "Up"),
         (0, 54, "Down"),
     ]:
+        box = canvas.bounding_box()
+        x, y = box["x"] + box["width"] * 0.5, box["y"] + box["height"] * 0.5
+        assert canvas.evaluate(
+            "(el, p) => document.elementFromPoint(...p) === el", [x, y]
+        )
         axis = 0 if dx else 1
         before = angles()
         page.mouse.move(x, y)
@@ -276,13 +316,13 @@ def check_world():
         page.mouse.up()
         page.wait_for_timeout(120)
         after = angles()
-        assert (after[axis] - before[axis]) * (dx + dy) > 0
+        assert (after[axis] - before[axis]) * (dx + dy) > 0, (key, before, after)
         canvas.press("Arrow" + key)
         page.wait_for_timeout(120)
         assert (angles()[axis] - after[axis]) * (dx + dy) > 0
     page.mouse.move(20, 20)
-    country = page.get_by_role("combobox", name="Waste by country or economy")
-    country.select_option("USA")
+    country = picker("Waste by country or economy")
+    pick("Waste by country or economy", "USA")
     expect(page.locator(".country-stat b")).to_have_text("19,201 lb/sec")
     click("Per person")
     expect(page.locator(".country-stat b")).to_contain_text("lb/day")
@@ -293,7 +333,7 @@ def check_world():
     )
     page.get_by_role("searchbox").fill("Poland")
     press(page.locator(".waste-list button"))
-    expect(country).to_have_value("POL")
+    expect(country).to_have_attribute("value", "POL")
     expect(page.locator(".country-stat b")).to_have_text("2.14 lb/day")
     click("Total")
     market("Poland")
@@ -301,7 +341,7 @@ def check_world():
     expect(page.locator(".waste-flow")).to_contain_text("81,177 kg")
     market("United States")
     link("/landfills?site=stadium")
-    expect(page.get_by_role("combobox", name="Watch site")).to_have_value("stadium")
+    expect(picker("Watch site")).to_have_attribute("value", "stadium")
     expect(page.locator("#satellites")).to_be_in_viewport()
     print(
         "Counter, pause, real drags in four directions, arrow keys, rankings and site links passed.",
@@ -311,7 +351,7 @@ def check_world():
 
 def check_comparisons():
     link("/")
-    page.locator(".all").click()
+    press(page.locator(".all"))
     expect(page.locator(".item-card")).to_have_count(46)
     click("Electronics")
     expect(page.locator(".item-card")).to_have_count(4)
@@ -326,7 +366,14 @@ def check_comparisons():
     click("Food scraps")
     expect(page.locator(".compared a")).to_have_attribute("href", "/materials/food")
     click("Liner")
+    expect(page.locator(".part[aria-pressed=true] .part-reject")).to_contain_text(
+        "Not recyclable"
+    )
+    expect(page.locator(".finding")).to_contain_text("waxed liner")
+    expect(page.locator(".axes-unknown")).to_be_hidden()
+    press(page.locator(".compare details summary"))
     expect(page.locator(".axes-unknown > div")).to_have_count(4)
+    expect(page.locator(".axes-unknown")).to_be_visible()
     click("Box")
     expect(page.locator(".loss-strip")).to_contain_text("6.5 lb")
     link("/check/tray")
@@ -346,7 +393,8 @@ def check_comparisons():
         "aria-pressed", "true"
     )
     click("No code")
-    expect(page.locator(".compare .axes-unknown")).to_be_visible()
+    expect(page.locator(".finding b")).to_have_text("At risk")
+    expect(page.locator(".compare .axes-unknown")).to_be_hidden()
     print(
         "All items, no search match, pizza, part switching and process reset passed.",
         flush=True,
@@ -357,7 +405,7 @@ def check_unlisted():
     link("/?scan=1")
     seen.clear()
     click("On device")
-    page.get_by_role("button", name="Try an unlisted item").click()
+    press(page.get_by_role("button", name="Try an unlisted item"))
     expect(page.locator(".scan-product")).to_contain_text("Scissors", timeout=140000)
     expect(page.locator("dialog")).to_have_count(0)
     assert all(
@@ -371,9 +419,11 @@ def check_unlisted():
     expect(page.locator("h1")).to_have_text("Likely metal + plastic")
     expect(page.locator(".action-line")).to_contain_text("blades attached")
     expect(page.locator(".part")).to_have_count(2)
+    expect(page.locator(".finding b")).to_have_text("Specialist")
+    expect(page.locator(".axes-unknown")).to_be_hidden()
     shot("unlisted-verdict")
     click("Edit materials")
-    page.locator(".choose-materials").get_by_role("button", name="PP · 05").click()
+    press(page.locator(".choose-materials").get_by_role("button", name="PP · 05"))
     click("Done")
     click("PP · 05")
     expect(page.locator(".compared a")).to_have_attribute("href", "/materials/pp")
@@ -406,7 +456,7 @@ def check_unknown_barcode():
     )
     expect(page.locator(".verdict h1")).to_have_text("Material unclear")
     click("Correct scan")
-    expect(page.locator("dialog select")).to_have_value("")
+    expect(picker("Item type")).to_have_attribute("value", "")
     expect(page.locator(".inferred")).to_have_count(0)
     page.locator("#code").fill("96385074")
     assert not any("/api/product" in path for _, path in seen)
@@ -420,7 +470,7 @@ def check_unknown_barcode():
     )
     click("Look up")
     expect(page.locator(".review-grid .hint")).to_contain_text("Material unknown")
-    expect(page.locator("dialog select")).to_have_value("")
+    expect(picker("Item type")).to_have_attribute("value", "")
     assert [urlsplit(url).path for _, url in seen if "/api/" in url] == [
         "/api/product/96385074"
     ]
@@ -437,7 +487,7 @@ def check_unknown_barcode():
     click("Correct scan")
     press(page.locator(".edit-print summary"))
     label.fill("ALU 41. Pressurized aerosol. Flammable.")
-    expect(page.locator("dialog select")).to_be_disabled()
+    expect(picker("Item type")).to_be_disabled()
     click("See verdict")
     expect(page.locator(".action-line")).to_contain_text("puncture")
     expect(page.locator(".attachment")).to_have_count(0)
@@ -458,7 +508,7 @@ def check_watch():
     click("Joint change")
     for site in observations:
         key = site["id"]
-        page.get_by_role("combobox", name="Watch site").select_option(key)
+        pick("Watch site", key)
         for image in page.locator(".viewer img").all():
             expect(image).to_have_js_property("complete", True)
             assert image.evaluate("el=>el.naturalWidth") > 0
@@ -520,7 +570,7 @@ def check_food():
     link("/")
     click("Find an item")
     page.get_by_role("searchbox").fill("Do I need to wash a yogurt cup?")
-    page.locator(".optionList a").click()
+    press(page.locator(".optionList a"))
     answer = page.locator(".wash-answer")
     expect(answer).to_contain_text("0.38%")
     expect(answer).to_contain_text("sludge")
@@ -543,7 +593,7 @@ def check_food():
 
     link("/items")
     page.get_by_role("searchbox").fill("wash a plastic milk bottle")
-    page.locator(".cards .item-card").click()
+    press(page.locator(".cards .item-card"))
     expect(page.locator("dialog h2")).to_have_text("Just drain the jug.")
     click("Close dialog")
     market("United States")
@@ -585,13 +635,13 @@ def check_periodic():
     click("Capsule")
     expect(page.locator(".finding-label b")).to_have_text("Landfill")
     link("/materials")
-    page.get_by_role("link", name="Periodic table").click()
+    press(page.get_by_role("link", name="Periodic table"))
     expect(page.locator(".element")).to_have_count(36)
     expect(page.locator(".element[data-id=hdpe]").first).to_contain_text("−78%")
     expect(page.locator(".element[data-id=hdpe]").last).to_contain_text("+89%")
     for role, ext in [("Data CSV", ".csv"), ("Save PNG", ".png")]:
         with page.expect_download() as downloaded:
-            page.get_by_role("link", name=role, exact=True).click()
+            press(page.get_by_role("link", name=role, exact=True))
         payload = downloaded.value.path().read_bytes()
         assert downloaded.value.suggested_filename.endswith(ext)
         if ext == ".png":
@@ -601,27 +651,27 @@ def check_periodic():
             )
         else:
             assert b"impact_verdict" in payload and b"Dissolution" in payload
-    page.locator(".element[data-id=hdpe]").last.click()
+    press(page.locator(".element[data-id=hdpe]").last)
     expect(page.locator(".routes button[aria-pressed=true]")).to_contain_text(
         "Dissolution"
     )
     expect(page.locator(".finding-label b")).to_have_text("Bad trade")
-    page.get_by_role("link", name="Periodic table").click()
-    page.locator(".element[data-id=foil]").click()
+    press(page.get_by_role("link", name="Periodic table"))
+    press(page.locator(".element[data-id=foil]"))
     expect(page.locator(".finding-label b")).to_have_text("Not recyclable")
     expect(page.locator(".ash-test .meter b")).to_have_text(["80%", "51%", "27%"])
     expect(page.locator("main")).to_contain_text("Loose foil? Trash it.")
     expect(page.locator("main")).to_contain_text(
         "Even if it gets sorted, the furnace can burn it away."
     )
-    page.locator(".ash-test summary").click()
+    press(page.locator(".ash-test summary"))
     expect(page.locator(".ash-test details")).to_contain_text("oxidized")
     link("/check/foilpan")
     expect(page.locator(".finding-label b")).to_have_text("Separate")
     link("/check/cling")
     expect(page.locator(".finding-label b")).to_have_text("Not recyclable")
     expect(page.locator(".stat-line")).to_contain_text("1,000 lb")
-    page.locator(".compared a").click()
+    press(page.locator(".compared a"))
     expect(page.locator(".routes button[aria-pressed=true]")).to_contain_text(
         "Used cling wrap"
     )
@@ -640,7 +690,7 @@ def check_periodic():
         search.fill(query)
         expect(page.locator(".material-table tbody tr")).to_have_count(1)
         expect(page.locator(".material-table tbody")).to_contain_text(label)
-    page.locator(".material-table tbody a").click()
+    press(page.locator(".material-table tbody a"))
     expect(page.locator(".finding-label b")).to_have_text("Not recyclable")
     print(
         "Periodic table, pod and foil verdicts, paired routes and downloads passed.",
@@ -651,9 +701,10 @@ def check_periodic():
 def check_flow():
     link("/")
     click("Find an item")
+    expect(page.locator(".optionList a").first).to_be_visible()
     assert page.locator(".optionList a").count() >= 20
     page.locator(".searchbox input").fill("tetra pak")
-    page.locator(".optionList a").click()
+    press(page.locator(".optionList a"))
     expect(page.locator(".carton-key")).to_contain_text("Aluminum")
     ledger = page.locator(".carton-ledger")
     math = page.locator(".outcome > details > summary")
@@ -664,7 +715,25 @@ def check_flow():
     expect(ledger).to_be_visible()
     expect(ledger.locator(".ledger-total")).to_contain_text("3.6–6.3 lb")
     expect(page.get_by_role("button", name="Chilled", exact=True)).to_have_count(1)
+    expect(page.locator(".part .part-reject")).to_have_count(2)
+    for name in ("Plastic", "Aluminum"):
+        click(name)
+        expect(page.locator(".part[aria-pressed=true] .part-reject")).to_contain_text(
+            "In paper mills"
+        )
+        expect(page.locator(".finding")).to_contain_text("mill screens out")
+        expect(page.locator(".axes-unknown")).to_be_hidden()
+        press(page.locator(".compare details summary"))
+        expect(page.locator(".compare details")).to_contain_text("Palurec")
+        expect(page.locator(".axes-unknown")).to_be_visible()
+    click("Cap")
+    pick("Mark on the cap", "5")
+    expect(page.locator(".compared a")).to_have_attribute("href", "/materials/pp")
+    pick("Mark on the cap", "7")
+    expect(page.locator(".finding b")).to_have_text("Check format")
+    expect(page.locator(".axes-unknown")).to_be_hidden()
     click("Paper fiber")
+    expect(page.locator(".finding b")).to_have_text("Recycle")
     expect(page.locator(".fiber-basis")).to_contain_text("100 lb of recovered pulp")
     expect(page.locator(".axes .axis")).to_have_count(4)
     expect(page.locator(".axes")).to_contain_text("38.3 kWh")
@@ -697,7 +766,7 @@ def check_flow():
     press(math)
     expect(ledger).to_contain_text("No estimate for Poland.")
     expect(ledger.locator(".ledger-total")).to_have_count(0)
-    ledger.locator("select").select_option("DE")
+    pick("Country for the output estimate", "DE")
     expect(ledger.locator(".ledger-total")).to_contain_text("kg")
     expect(page.locator("header .location")).to_contain_text("Poland")
     click("Paper fiber")
@@ -713,21 +782,22 @@ def check_flow():
     link("/materials")
     click("Plastic")
     page.get_by_role("searchbox").fill("PET")
-    page.locator('a[href="/materials/pet?route=enzymatic"]').last.click()
+    press(page.locator('a[href="/materials/pet?route=enzymatic"]').last)
     expect(page.locator(".finding")).to_contain_text("Bad trade")
     expect(page.locator(".axes")).to_contain_text("16% more")
     click("Mechanical")
     expect(page.locator(".finding")).to_contain_text("Lower burden")
     link("/check/pouch")
     expect(page.locator(".compare")).not_to_contain_text("STRAP")
-    expect(page.locator(".axes-unknown")).to_be_visible()
+    expect(page.locator(".finding b")).to_have_text("Landfill")
+    expect(page.locator(".axes-unknown")).to_be_hidden()
     link("/check/yogurt")
     expect(page.locator(".action-line")).to_contain_text("A smear is fine")
     click("Foil seal")
     expect(page.locator(".compared a")).to_contain_text("Aluminum foil")
-    page.locator(".proof-details > summary").click()
+    press(page.locator(".proof-details > summary"))
     for name in ["Front", "Foil seal", "Tub base", "Sleeve"]:
-        page.locator(".gallery").get_by_role("button", name=name, exact=True).click()
+        press(page.locator(".gallery").get_by_role("button", name=name, exact=True))
         image = page.locator(".photo-proof img")
         expect(image).to_have_js_property("complete", True)
         assert image.evaluate("el=>el.naturalWidth") > 0

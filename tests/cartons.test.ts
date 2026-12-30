@@ -59,7 +59,9 @@ test('All carton estimates live inside the closed math disclosure', () => {
       place.name,
     )
     assert.equal(html.split('class="carton-ledger"').length, 2, place.name)
-    assert.doesNotMatch(html, /<details open|<button|Burned or buried after/)
+    assert.doesNotMatch(html, /<details open|<select|Burned or buried after/)
+    assert.equal(html.split('<button').length, 2)
+    assert.match(html, /aria-label="Country for the output estimate"/)
     if (cartonCountries[place.country]) {
       assert.match(html, place.region === 'US' ? /per 100 lb/ : /per 100 kg/)
     } else {

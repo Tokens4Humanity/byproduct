@@ -1,3 +1,4 @@
+import { Select } from './Select'
 import { useState, useRef, useEffect } from 'react'
 import {
   ArrowRight,
@@ -736,25 +737,25 @@ export function ReviewPanel({
           ))}
         </div>
         <div>
-          <label className="form">
+          <div className="form">
             Item type
-            <select
+            <Select
+              label="Item type"
               disabled={!!protective}
               value={id || ''}
-              onChange={(e) =>
-                select(isId(e.target.value) ? e.target.value : '')
-              }
-            >
-              <option value="">By material · Unlisted item</option>
-              {[...ids]
-                .sort((a, b) => items[a].name.localeCompare(items[b].name))
-                .map((k) => (
-                  <option key={k} value={k}>
-                    {items[k].name}
-                  </option>
-                ))}
-            </select>
-          </label>
+              onChange={(v) => select(isId(v) ? v : '')}
+              options={[
+                { id: '', label: 'By material · Unlisted item' },
+                ...[...ids]
+                  .sort((a, b) => items[a].name.localeCompare(items[b].name))
+                  .map((k) => ({
+                    id: k,
+                    label: items[k].name,
+                    keywords: items[k].keywords,
+                  })),
+              ]}
+            />
+          </div>
 
           {protective && (
             <small>

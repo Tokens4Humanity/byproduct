@@ -25,6 +25,7 @@ import {
 import { ids, items, type Id } from './catalog'
 import { TableLink } from './PeriodicTable'
 import { verdict, landfillBasis, isReject } from './verdict'
+import type { PartRoute } from './partRoutes'
 import { Receipts, Pic } from './common'
 import { batchChemicals, intensity, mass, plantMass, useUS } from './units'
 import {
@@ -207,6 +208,31 @@ function AxisGraphic({ k, r }: { k: Axis; r: Report }) {
     </div>
   )
 }
+export function Finding({
+  call,
+  color,
+}: {
+  call: { label: string; reason: ReactNode }
+  color?: string
+}) {
+  return (
+    <div className="finding" aria-live="polite" aria-atomic="true">
+      <span className="finding-label">
+        <strong>Verdict</strong>{' '}
+        <b className={isReject(call) ? 'bad' : color}>{call.label}</b>
+      </span>{' '}
+      <span>{call.reason}</span>
+    </div>
+  )
+}
+function SourcesTitle() {
+  return (
+    <summary>
+      <Info size={16} />
+      Basis and sources <ChevronDown size={16} />
+    </summary>
+  )
+}
 export type PartStudy = { title: string; contents: ReactNode }
 export function Comparison({
   id,
@@ -216,7 +242,7 @@ export function Comparison({
   controls,
   study,
   context,
-  unavailable = false,
+  route,
   comparisonKey = id,
 }: {
   id: MaterialId
@@ -227,7 +253,7 @@ export function Comparison({
   controls?: ReactNode
   study?: PartStudy
   context?: string
-  unavailable?: boolean
+  route?: PartRoute
 }) {
   const m = material(id)
   const us = useUS(),
@@ -263,17 +289,17 @@ export function Comparison({
   const hasMetrics = axes.some(
     (k) => r[k] || r.measurements?.[k] || r.trend?.[k],
   )
-  const title = r.cartonOutput
-    ? 'Is recycling worth it?'
-    : r.heading || 'Recycled vs. new'
+  const title =
+    !hasMetrics && !r.heading
+      ? 'What happens to it?'
+      : r.cartonOutput
+        ? 'Is recycling worth it?'
+        : r.heading || 'Recycled vs. new'
   const call = verdict(id, r, product)
   const color =
-    isReject(call) || r.ruling === 'Bad trade'
-      ? 'bad'
-      : r.ruling === 'Lower burden'
-        ? 'good'
-        : ''
-  if (study || unavailable)
+    r.ruling === 'Bad trade' ? 'bad' : r.ruling === 'Lower burden' ? 'good' : ''
+  const extraNote = !hasMetrics || isReject(call)
+  if (study || route)
     return (
       <section
         className="compare"
@@ -281,19 +307,23 @@ export function Comparison({
         aria-label="Material comparison"
       >
         <div className="split compared">
-          <h2>{study?.title ?? 'Recycled vs. new'}</h2>
+          <h2>{study?.title ?? 'What happens to it?'}</h2>
         </div>
         {controls}
-        {study ? (
-          study.contents
-        ) : (
-          <>
-            <p className="part-verdict" aria-live="polite">
-              {context}
-            </p>
-            <MissingAxes />
-          </>
-        )}
+        {study
+          ? study.contents
+          : route && (
+              <>
+                <Finding call={route} />
+                <details key={comparisonKey}>
+                  <SourcesTitle />
+                  {route.detail && <p>{route.detail}</p>}
+                  {context && <p>{context}</p>}
+                  <MissingAxes />
+                  <Receipts ids={route.refs} />
+                </details>
+              </>
+            )}
       </section>
     )
   return (
@@ -312,7 +342,7 @@ export function Comparison({
         )}
       </div>
       {controls}
-      {context && <p className="part-note">{context}</p>}
+      {context && !extraNote && <p className="part-note">{context}</p>}
       {fixedRoute === undefined && routes.length > 1 && (
         <div className="route-control">
           <h3>
@@ -352,21 +382,14 @@ export function Comparison({
           {r.baseline}
         </p>
       )}
-      {call.scope && <p className="part-note">{call.scope}</p>}
-      <div className="finding" aria-live="polite" aria-atomic="true">
-        <span className="finding-label">
-          <strong>Verdict</strong> <b className={color}>{call.label}</b>
-        </span>{' '}
-        <span>{call.reason}</span>
-      </div>
-      {hasMetrics ? (
+      {call.scope && <p className="part-note call-scope">{call.scope}</p>}
+      <Finding call={call} color={color} />
+      {hasMetrics && (
         <div className="axes">
           {axes.map((k) => (
             <AxisGraphic key={k} k={k} r={r} />
           ))}
         </div>
-      ) : (
-        <MissingAxes />
       )}
       {r.loss !== undefined && (
         <div className="loss-strip">
@@ -390,11 +413,9 @@ export function Comparison({
           </span>
         </div>
       )}
-      <details>
-        <summary>
-          <Info size={16} />
-          Basis and sources <ChevronDown size={16} />
-        </summary>
+      <details key={comparisonKey + ':' + choice}>
+        <SourcesTitle />
+        {extraNote && context && <p>{context}</p>}
         {call.label === 'Landfill' && <p>{landfillBasis}</p>}
         <p>{r.basis}</p>
         {r.quality && <p>{r.quality}</p>}
@@ -424,6 +445,7 @@ export function Comparison({
           r.chemicals ||
           r.measurements?.chemicals ||
           r.trend?.chemicals) && <p>{batchChemicals(r.chemicalInput, us)}</p>}
+        {!hasMetrics && <MissingAxes />}
         <Receipts ids={r.refs} />
       </details>
     </section>

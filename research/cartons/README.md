@@ -16,6 +16,8 @@ The rates and the grams answer different questions. Most registers say openly wh
 
 The [carton page](https://byproduct.io/check/carton) puts these estimates under **Show the math**. The **Paper fiber** tab covers [what happens at the mill](PULP.md) once cartons arrive.
 
+See the [desktop](page-desktop.png) and [phone](page-phone.png) views of the estimates. The [layer verdicts](layers-phone.png) apply to the paper mill. Its screens remove the plastic and foil, which a [separate processor](https://www.palurec.com/en/palurec-en/) can recover.
+
 ## Results
 
 Grams back from 100 g of clean, dry carton sold. Middle, with the 5th to 95th percentile.

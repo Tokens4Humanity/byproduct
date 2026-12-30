@@ -690,9 +690,9 @@ details[open] > summary svg:last-child {
   margin: 0;
   letter-spacing: -0.025em;
 }
-.carton-ledger .picker select {
+.carton-ledger .select-trigger {
   font-size: 14px;
-  padding: 8px 31px 8px 10px;
+  padding: 8px 10px;
 }
 .carton-ledger p {
   font-size: 14px;

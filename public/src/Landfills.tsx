@@ -1,3 +1,4 @@
+import { Select } from './Select'
 import { useState, useEffect, type CSSProperties } from 'react'
 import {
   ChevronDown,
@@ -132,33 +133,20 @@ export function Landfills() {
       <div className="watch-grid">
         <div>
           <div className="split watch-controls">
-            <div className="picker">
-              <select
-                aria-label="Watch site"
-                value={key}
-                onChange={(e) => switchSite(e.target.value)}
-              >
-                {groups.map((name, i) => {
-                  const group = observations.filter((o) =>
+            <Select
+              label="Watch site"
+              value={key}
+              onChange={switchSite}
+              options={groups.flatMap((group, i) =>
+                observations
+                  .filter((o) =>
                     i === 2
                       ? isControl(o)
                       : o.type === (i === 0 ? 'landfill' : 'candidate-site'),
                   )
-                  return (
-                    group.length > 0 && (
-                      <optgroup key={i} label={name}>
-                        {group.map((o) => (
-                          <option key={o.id} value={o.id}>
-                            {o.name}
-                          </option>
-                        ))}
-                      </optgroup>
-                    )
-                  )
-                })}
-              </select>
-              <ChevronDown size={16} />
-            </div>
+                  .map((o) => ({ id: o.id, label: o.name, group })),
+              )}
+            />
             <div className="toggle">
               <button aria-pressed={!radar} onClick={() => sensor(false)}>
                 Optical

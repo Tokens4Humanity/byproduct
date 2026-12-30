@@ -42,16 +42,12 @@ a {
 }
 button,
 input,
-textarea,
-select {
+textarea {
   font: inherit;
   color: inherit;
 }
-button,
-select {
-  cursor: pointer;
-}
 button {
+  cursor: pointer;
   border: 0;
   background: none;
   padding: 0;
@@ -76,7 +72,6 @@ a {
 }
 button:focus-visible,
 a:focus-visible,
-select:focus-visible,
 textarea:focus-visible,
 input:focus-visible {
   outline: 3px solid #759bff;
@@ -1089,7 +1084,13 @@ dialog::backdrop {
 .form:first-child {
   margin-top: 0;
 }
-.form select,
+.form .select-field {
+  margin-top: 8px;
+}
+.form .select-trigger {
+  font-size: 14px;
+  font-weight: 450;
+}
 .form textarea,
 .barcode input {
   display: block;
@@ -1257,28 +1258,6 @@ td .loss {
 }
 .watch-controls {
   margin-bottom: 16px;
-}
-.picker {
-  display: flex;
-  position: relative;
-  align-items: center;
-  min-width: 0;
-}
-.picker svg {
-  position: absolute;
-  right: 13px;
-  pointer-events: none;
-}
-.picker select {
-  border: 1px solid #d9dfe8;
-  background: #fff;
-  border-radius: 10px;
-  appearance: none;
-  padding: 10px 36px 10px 14px;
-  font-size: 15px;
-  font-weight: 530;
-  min-width: 0;
-  text-overflow: ellipsis;
 }
 .toggle {
   background: #f0f2f6;
@@ -2054,8 +2033,7 @@ td .loss {
     flex-wrap: wrap;
     gap: 10px;
   }
-  .picker,
-  .picker select {
+  .watch-controls .select-field {
     width: 100%;
   }
   .toggle {
@@ -2089,7 +2067,6 @@ td .loss {
   dialog input,
   dialog textarea,
   .form textarea,
-  .form select,
   .barcode input,
   .searchbox input {
     font-size: 16px;

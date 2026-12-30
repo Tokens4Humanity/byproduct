@@ -1,3 +1,4 @@
+import { Select } from './Select'
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import data from '../data/cartons.json'
@@ -62,21 +63,15 @@ export function CartonLedger({
     >
       <div className="split">
         <h4>Estimated output</h4>
-        <label className="picker">
-          <select
-            aria-label="Country for the output estimate"
-            value={code}
-            onChange={(e) => setCode(e.target.value)}
-          >
-            {!home && <option value="">{place.name}</option>}
-            {countries.map(([k, v]) => (
-              <option value={k} key={k}>
-                {v.name}
-              </option>
-            ))}
-          </select>
-          <ChevronDown size={15} />
-        </label>
+        <Select
+          label="Country for the output estimate"
+          value={code}
+          onChange={setCode}
+          options={[
+            ...(!home ? [{ id: '', label: place.name }] : []),
+            ...countries.map(([id, c]) => ({ id, label: c.name })),
+          ]}
+        />
       </div>
       {!c ? (
         <p role="status">

@@ -93,6 +93,276 @@ function Resin({ code }: { code: string }) {
   )
 }
 const artwork = {
+  waxSheet: (
+    <g transform="rotate(-10 38 27)">
+      <path
+        d="M10 10Q18 7 28 11T50 11L66 13 61 43Q51 46 39 42T13 43Z"
+        fill="#fff3dc"
+      />
+      <path d="M12 30L23 43 13 43ZM50 11L59 19 66 13" fill={sand} />
+      <path
+        d="M23 18q-6 7 3 8t7-7q-2-6-10-1Zm23 8q-8 3-4 9t10 0q6-10-6-9Z"
+        fill="#f3cf92"
+        stroke="none"
+      />
+      <path d="M37 13L35 40M19 30L32 32" stroke="#d7a965" strokeWidth="1.5" />
+    </g>
+  ),
+  tape: (
+    <>
+      <path d="M25 29H66L70 43H25Z" fill="#ffda9a" />
+      <path d="M51 30L54 43M63 37L66 37" strokeWidth="1.5" />
+      <path d="M24 7H37A18 18 0 0 1 37 43H24Z" fill="#d89e59" />
+      <circle cx="24" cy="25" r="18" fill={amber} />
+      <circle cx="24" cy="25" r="10.5" fill="#fff4e2" />
+      <path d="M30 16Q17 25 30 34" fill={sand} />
+      <path d="M13 18Q16 13 21 12" stroke={pale} strokeWidth="3" />
+    </>
+  ),
+  mailer: (
+    <g transform="rotate(-9 38 26)">
+      <rect x="11" y="12" width="54" height="34" rx="4" fill={sand} />
+      <path d="M11 16V10Q11 6 16 6H60Q65 6 65 10V16Z" fill="#ffdfab" />
+      <path
+        d="M12 17H64M16 20V42M60 20V42"
+        strokeWidth="1.4"
+        strokeDasharray="3 3"
+      />
+      <rect x="22" y="22" width="24" height="15" rx="2" fill={pale} />
+      <path d="M27 27H40M27 31H35" strokeWidth="1.5" />
+    </g>
+  ),
+  bubbles: (
+    <g transform="rotate(-9 38 26)">
+      <rect x="11" y="8" width="54" height="38" rx="4" fill={aqua} />
+      {[15, 27, 39].map((y) =>
+        [19, 32, 45, 58].map((x) => (
+          <g key={x + '-' + y}>
+            <circle
+              cx={x}
+              cy={y}
+              r="5"
+              fill="#b3d2ff"
+              stroke="#476491"
+              strokeWidth="1.4"
+            />
+            <path d={`M${x - 2} ${y}q0-2 2-2`} stroke={pale} strokeWidth="2" />
+          </g>
+        )),
+      )}
+    </g>
+  ),
+  envelope: (
+    <g transform="rotate(-8 38 26)">
+      <rect x="7" y="9" width="62" height="36" rx="3" fill={pale} />
+      <path d="M8 11L35 29Q38 31 41 29L68 11" fill={aqua} />
+      <path d="M10 43L28 25M66 43L48 25" />
+    </g>
+  ),
+  window: (
+    <g transform="rotate(-8 38 26)">
+      <rect x="7" y="9" width="62" height="36" rx="3" fill={pale} />
+      <path d="M51 15H63V22H51Z" fill={sand} />
+      <rect
+        x="14"
+        y="23"
+        width="32"
+        height="15"
+        rx="3"
+        fill="#b9ddff"
+        stroke={blue}
+      />
+      <path d="M22 35L30 26M30 35L38 26" stroke={pale} strokeWidth="3.5" />
+    </g>
+  ),
+  wireJacket: (
+    <g transform="rotate(-22 38 27)">
+      <path d="M8 18H42V36H8C2 36 2 18 8 18Z" fill={blue} />
+      <path d="M10 23H32" stroke={aqua} strokeWidth="3" />
+      <ellipse cx="42" cy="27" rx="6" ry="9" fill={aqua} />
+      <path d="M41 24H57V30H41Q38 27 41 24Z" fill={pale} />
+      <path
+        d="M57 25L71 22M57 27H71M57 29L71 32"
+        stroke="#b86022"
+        strokeWidth="2.8"
+      />
+    </g>
+  ),
+  brush: (
+    <g transform="rotate(-25 38 27)">
+      <path d="M7 16h19v12H7Z" fill={aqua} />
+      <path d="M12 17v9m5-9v9m5-9v9" stroke={blue} strokeWidth="2" />
+      <path
+        d="M6 26h23q7 0 11-2 7-3 24-1c9 1 9 10 0 11H43l-12-3H9q-5 0-3-5Z"
+        fill={blue}
+      />
+      <path d="M46 27h17" stroke={pale} strokeWidth="3" />
+    </g>
+  ),
+  bristles: (
+    <g transform="rotate(-8 38 26)">
+      {[0, 1, 2, 3, 4].map((i) => (
+        <g key={i} transform={`translate(${i * 10} ${(i % 2) * 4})`}>
+          <path d="M12 9L14 33H21L22 9Z" fill={i % 2 ? aqua : green} />
+          <path d="M17 10V25" strokeWidth="1.35" />
+        </g>
+      ))}
+      <rect x="9" y="32" width="57" height="11" rx="5.5" fill={blue} />
+      <path d="M17 36H42" stroke={pale} />
+    </g>
+  ),
+  razorHead: (
+    <g transform="rotate(-13 38 26)">
+      <path d="M29 36H48L43 45H34Z" fill={grey} />
+      <rect x="10" y="10" width="56" height="27" rx="5" fill={blue} />
+      <rect x="15" y="14" width="46" height="19" rx="2" fill={aqua} />
+      <path d="M16 20H60M16 25H60M16 30H60" />
+      <path d="M19 17H57" stroke={green} strokeWidth="3" />
+    </g>
+  ),
+  razorGrip: (
+    <g transform="rotate(-32 38 27)">
+      <path d="M7 18H15L21 23V31L15 36H7V30H13V24H7Z" fill={grey} />
+      <path
+        d="M18 20Q35 24 42 21C60 14 71 20 70 28Q69 37 52 35L31 31 18 34Z"
+        fill={blue}
+      />
+      <path d="M39 26Q57 20 66 25L63 30 39 28Z" fill={aqua} strokeWidth="1.6" />
+      <circle cx="24" cy="27" r="3" fill={amber} />
+    </g>
+  ),
+  podSeal: (
+    <g transform="rotate(-15 38 27)">
+      <ellipse cx="38" cy="27" rx="29" ry="17" fill={grey} />
+      <ellipse
+        cx="38"
+        cy="27"
+        rx="24"
+        ry="13"
+        fill="#e1e9f4"
+        strokeWidth="1.5"
+      />
+      <path
+        d="M20 24L32 18M26 30L44 20M38 33L53 25"
+        stroke={pale}
+        strokeWidth="3"
+      />
+      <path d="M26 23l3 2-4 2ZM44 21l4 4-5 1ZM38 30l4 4-6-1Z" fill={dark} />
+    </g>
+  ),
+  chargingCase: (
+    <>
+      <rect x="14" y="5" width="48" height="28" rx="13" fill={aqua} />
+      <rect
+        x="20"
+        y="10"
+        width="36"
+        height="13"
+        rx="6"
+        fill={grey}
+        strokeWidth="1.4"
+      />
+      <path
+        d="M26 32V26A6 6 0 1 1 33 21V32ZM50 32V26A6 6 0 1 0 43 21V32Z"
+        fill={pale}
+      />
+      <path d="M13 28H63V34Q63 48 50 48H26Q13 48 13 34Z" fill={pale} />
+      <path d="M19 34Q19 43 28 43H48" stroke={aqua} strokeWidth="4" />
+      <circle cx="38" cy="35" r="2" fill={green} strokeWidth="1" />
+    </>
+  ),
+  zipper: (
+    <>
+      <g transform="rotate(18 24 27)">
+        <rect x="13" y="7" width="22" height="40" rx="2" fill={blue} />
+        <path d="M24 8V46" stroke={aqua} strokeWidth="8" />
+        <path d="M24 8V46" strokeDasharray="2 4" strokeWidth="6" />
+        <rect x="18" y="10" width="12" height="18" rx="4" fill={grey} />
+        <path d="M24 17v5" strokeWidth="3" />
+      </g>
+      <circle cx="53" cy="27" r="12" fill={sand} />
+      <circle cx="53" cy="27" r="6" fill={amber} />
+      <path d="M50 25L53 23" stroke={pale} />
+    </>
+  ),
+  teaBag: (
+    <g transform="rotate(-9 38 27)">
+      <path d="M12 45V18L20 9H35L43 18V45Z" fill="#fff5df" />
+      <path d="M16 40V31L25 28 33 32 39 28V40Z" fill="#99835e" stroke="none" />
+      <path d="M24 15H32M28 14C28 -2 58 3 58 26" />
+      <path d="M51 27L58 23 65 27V41H51Z" fill={green} />
+    </g>
+  ),
+  jeans: (
+    <g transform="rotate(7 38 26)">
+      <path d="M22 5H54L60 48H43L38 23 33 48H16Z" fill={blue} />
+      <path d="M21 12H55M29 12Q29 19 21 21M47 12Q47 19 55 21M39 12V19" />
+      <path d="M19 43H33M43 43H57" stroke={aqua} />
+      <circle cx="38" cy="8.5" r="1.5" fill={amber} stroke="none" />
+    </g>
+  ),
+  shoe: (
+    <g transform="rotate(-8 38 26)">
+      <path
+        d="M7 39V19Q7 13 14 17 26 26 32 11Q34 7 39 13L50 25Q68 29 69 36V40Z"
+        fill={aqua}
+      />
+      <path d="M7 39H69V43Q57 47 35 44H7Z" fill={pale} />
+      <path d="M8 28Q18 23 23 39H7Z" fill={blue} />
+      <path d="M38 15L33 20M43 20L38 25M48 25L43 30" strokeWidth="3" />
+    </g>
+  ),
+  sole: (
+    <g transform="rotate(-18 38 27)">
+      <path
+        d="M9 35Q3 23 11 18C17 13 22 21 37 15 53 9 70 15 70 26 70 40 56 41 41 37 23 32 14 43 9 35Z"
+        fill={grey}
+      />
+      <path
+        d="M17 21V33M23 22V31M37 21L44 26 37 31M47 19L55 26 47 33M58 19L65 26 58 33"
+        strokeWidth="3.3"
+      />
+    </g>
+  ),
+  dial: (
+    <g transform="rotate(-16 38 26)">
+      <path d="M34 33V6H42V33Z" fill={aqua} />
+      <path d="M34 11L42 9M34 17L42 15M34 23L42 21" strokeWidth="1.7" />
+      <rect x="14" y="30" width="48" height="13" rx="5" fill={blue} />
+      <path
+        d="M21 34V39M28 34V39M35 34V39M42 34V39M49 34V39M56 34V39"
+        stroke={pale}
+        strokeWidth="1.6"
+      />
+    </g>
+  ),
+  handset: (
+    <g transform="rotate(-13 38 26)">
+      <rect x="24" y="4" width="28" height="46" rx="5" fill={grey} />
+      <rect
+        x="27"
+        y="10"
+        width="22"
+        height="32"
+        fill={aqua}
+        strokeWidth="1.5"
+      />
+      <path
+        d="M35 7h6M36 46h4M30 24L41 13M34 30L45 19"
+        stroke={pale}
+        strokeWidth="3"
+      />
+    </g>
+  ),
+  squeezeTube: (
+    <g transform="rotate(30 38 27)">
+      <path d="M20 6H56L50 37 44 43H32L26 37Z" fill={aqua} />
+      <path d="M22 14H54L52 22H24Z" fill={green} />
+      <path d="M20 7H56M29 31H45M30 35H41" strokeWidth="1.7" />
+      <rect x="31" y="43" width="14" height="7" rx="1" fill={blue} />
+    </g>
+  ),
+
   metal: (
     <g transform="rotate(-27 38 27)">
       <path d="M27 21h35l6 6-6 6H27Z" fill={grey} />

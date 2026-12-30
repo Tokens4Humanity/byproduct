@@ -1,6 +1,6 @@
 import { ChevronDown, Info } from 'lucide-react'
 import evidence from '../data/carton-fiber.json'
-import { AxisHeading } from './Comparison'
+import { AxisHeading, Finding } from './Comparison'
 import { Receipts } from './common'
 import { axes, type Axis } from './impact'
 import { kgPerLb, mass, number, useUS } from './units'
@@ -40,13 +40,22 @@ export function CartonFiber() {
   }
   return (
     <>
-      <p className="fiber-yield" aria-live="polite">
-        A German mill recovered{' '}
-        <strong>
-          {Math.min(...trial.fiberYieldPct)}–{Math.max(...trial.fiberYieldPct)}%
-        </strong>{' '}
-        of incoming paper fiber in five 2013 trials.
-      </p>
+      <Finding
+        color="good"
+        call={{
+          label: 'Recycle',
+          reason: (
+            <>
+              A German mill recovered{' '}
+              <strong className="fiber-yield">
+                {Math.min(...trial.fiberYieldPct)}–
+                {Math.max(...trial.fiberYieldPct)}%
+              </strong>{' '}
+              of the paper fiber in five trials in 2013.
+            </>
+          ),
+        }}
+      />
       <div className="fiber-basis">
         <h3>Per 100 {unit} of recovered pulp</h3>
         <span>Dutch model · 2021</span>
