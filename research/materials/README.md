@@ -37,6 +37,12 @@ It downloads the report to `.cache/households`, checks its SHA-256 and writes [t
 
 Collected is (sold + lost) / generated. For groups without a deposit it matches sold / sorts to a tenth of a point. Glass, cans and PET bottles also come back through deposit machines and lose less. No row has a weight for the finished material.
 
+After changing a number or the drawing, rebuild and start the preview as above. Then replace the link preview.
+
+```sh
+python3 research/materials/export_symbol.py http://localhost:8787 public/static/images
+```
+
 ## European observations
 
 From the repository root install `requests` from [the research dependencies](../requirements.txt) and run `python3 research/materials/eurostat.py`. The extractor uses Eurostat JSON-stat tables, preserving each value and status as a pair. It stores source responses under `.cache/eurostat`. Point `EURO_CACHE` at an empty directory for a fresh revision.
