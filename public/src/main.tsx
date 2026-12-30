@@ -1,0 +1,9 @@
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import App from './App'
+import '@fontsource-variable/inter/index.css'
+import './styles.css'
+const node = document.getElementById('root')!
+const tree = <App path={location.pathname} />
+if (node.childElementCount) hydrateRoot(node, tree)
+else createRoot(node).render(tree)
+import './consumer.css'

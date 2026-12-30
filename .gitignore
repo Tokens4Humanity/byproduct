@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.cache/
+public/static/models/
+.DS_Store
+*.local
+.env*
+__pycache__/
+.wrangler/
+playwright-report/
+test-results/
+.ruff_cache/
+.venv/
+.dev.vars*
+research/design/proof.png

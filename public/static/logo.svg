@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#174df5">
+ <title>byproduct</title>
+ <defs><path id="a" d="M17.7 17.45 23.8 6.9C27.4.6 36.6.6 40.2 6.9L45.6 16.25l5-2.9-2.8 16.25-15.4-5.8 5-2.9L32 11.6l-6.15 10.55z"/></defs>
+ <use href="#a"/><use href="#a" transform="rotate(120 32 34.6)"/><use href="#a" transform="rotate(240 32 34.6)"/>
+</svg>

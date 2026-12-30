@@ -1,0 +1,164 @@
+import { useUS, plantMass } from './units'
+import { Receipts, TextLink } from './common'
+import { REPO } from './routes'
+export function Methods() {
+  const us = useUS()
+  return (
+    <main className="wrap sub methods">
+      <h1>Show me the receipts.</h1>
+      <p className="lead">
+        What we count, what gets lost and who paid for the study.
+      </p>
+      <div className="evidence-list">
+        <details>
+          <summary>What counts as recycled?</summary>
+          <p>
+            The Recycling Partnership’s 2024 US household study counts material
+            sold to buyers and eligible deposit returns. It models loss in homes
+            and sorting plants, then stops. The actual output can be smaller. We
+            label this stage recovered.
+          </p>
+          <p>
+            EPA’s US disposal estimates cover a different population and year.
+            We show them separately. A blank rate stays unknown.
+          </p>
+          <Receipts ids={['usres', 'usresMethod', 'epa']} />
+        </details>
+        <details>
+          <summary>Why a national rate can mislead</summary>
+          <p>
+            Eurostat’s 2024 packaging rates use the 2025 target definition. Each
+            groups many formats. An aluminum recovery rate includes a lot more
+            than yogurt lids. Exports can count toward a country’s total.
+          </p>
+          <p>
+            Each verdict labels the geography and measurement. A sorting study
+            illustrates how material gets lost. It can’t represent a whole
+            country.
+          </p>
+          <Receipts
+            ids={['euroRate', 'euroMass', 'euroMSW', 'euroEE', 'flfoil']}
+          />
+        </details>
+        <details>
+          <summary>Who loses when the numbers don’t add up?</summary>
+          <p>
+            Brooklyn’s Sunset Park sorting plant logged {plantMass(272237, us)}{' '}
+            received in 2025. Four material subtotals plus residue add to{' '}
+            {plantMass(310757, us)}. The metal subtotal also leaves out{' '}
+            {plantMass(2777, us)} on a separate line.
+          </p>
+          <p>
+            We show no recovery rate from that filing. The 2022 report names
+            five destinations for rejects.{' '}
+            <a href="/landfills">See the sites</a>
+          </p>
+          <Receipts ids={['nyMRF', 'nyResidue']} />
+        </details>
+        <details>
+          <summary>How we flag a bad trade</summary>
+          <p>
+            We flag a process when it costs more and emits more CO₂e than making
+            equivalent new material. A penalty on one axis alongside savings on
+            another gets a mixed verdict. Where measurements are missing, any
+            savings apply only to the measured stages.
+          </p>
+          <p>
+            Plastic comparisons use Uekert et al., Table S27. Minimum selling
+            price is a modeled break-even price. The chemical measure estimates
+            potential human toxicity, with large uncertainty. The inventories
+            also list chemical inputs. Neither tells you what a consumer
+            touches.
+          </p>
+          <p>
+            EPA WARM compares energy and associated emissions in manufacturing.
+            Fuel mix can make a lower-energy route emit more. The paper
+            comparison excludes forest carbon. Sorting revenue and production
+            costs are different measures.
+          </p>
+          <Receipts
+            ids={[
+              'poly',
+              'polyData',
+              'warm',
+              'enzymatic',
+              'mrfMoney',
+              'compModel',
+            ]}
+          />
+        </details>
+        <details>
+          <summary>Who is behind the packaging claims?</summary>
+          <p>
+            Package claims in the checker are examples. We identify industry
+            sources, including Citeo, the Carton Council and WestRock. Eunomia’s
+            older carton analysis was commissioned by Zero Waste Europe. Their
+            boundaries and incentives differ.
+          </p>
+          <Receipts
+            ids={[
+              'claims',
+              'pizzaStudy',
+              'cartonRate',
+              'cartonSpec',
+              'frSmall',
+              'foil',
+              'apr',
+              'black',
+            ]}
+          />
+        </details>
+        <details>
+          <summary>How the satellite test works</summary>
+          <p>
+            We align optical and radar scenes to {us ? '33 ft' : '10 m'} cells.
+            The study outlines are visual search areas. We mask snow, cloud and
+            shadow and withhold estimates below 80% common coverage.
+          </p>
+          <p>
+            Yellow needs a radar shift above 3 dB plus a visible-band change
+            above 0.07 or a vegetation index shift above 0.20. Each patch needs
+            nine connected cells. Blue marks non-water ground below a vegetation
+            index of 0.25. We also test 0.20 and 0.30.
+          </p>
+          <p>
+            A change is unverified until a human checks independent records for
+            the exact dates. Try the quarry, stadium, snow and cloud examples.
+          </p>
+          <Receipts
+            ids={['optical', 'radar', 'veg', 'lmop', 'pa', 'sloan', 'stadium']}
+          />
+        </details>
+        <details>
+          <summary>Does my photo leave this device?</summary>
+          <p>
+            No. CLIP ranks objects, Tesseract reads English and Polish, and
+            ZXing scans barcodes. You review the result. A shiny surface can
+            hide several materials.
+          </p>
+          <p>
+            Look up sends the digits through our Worker to Open Food Facts. The
+            featured skyr example is saved locally. Photos and text stay in
+            memory. We save your chosen country in this browser.
+          </p>
+          <p>
+            Studio images illustrate the examples. The package photos and
+            satellite scenes come from the credited sources.
+          </p>
+          <TextLink to={REPO + '/blob/main/NOTICE'}>
+            Credits and licenses
+          </TextLink>
+        </details>
+      </div>
+      <div className="research-links">
+        <TextLink to={REPO + '/tree/main/research'}>Research files</TextLink>
+        <TextLink to={REPO + '/blob/main/public/data/sources.json'}>
+          Source register
+        </TextLink>
+        <TextLink to={REPO + '/blob/main/CONTRIBUTING.md'}>
+          Submit a correction
+        </TextLink>
+      </div>
+    </main>
+  )
+}

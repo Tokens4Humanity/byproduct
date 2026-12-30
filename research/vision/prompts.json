@@ -1,0 +1,119 @@
+{
+  "bottle": [
+    "a clear disposable plastic water bottle",
+    "a crushed transparent PET drink bottle with a screw cap",
+    "a plastic soda bottle"
+  ],
+  "yogurt": [
+    "a single serving yogurt pot with a peel-off foil lid",
+    "a plastic yogurt cup or tub",
+    "a tub of greek yogurt or skyr"
+  ],
+  "lid": [
+    "a peel off aluminum foil yogurt lid",
+    "a torn piece of shiny kitchen aluminum foil",
+    "a thin round metallic foil seal"
+  ],
+  "can": [
+    "an aluminum soda can with a pull tab",
+    "a dented aluminum beverage can",
+    "a beer can"
+  ],
+  "glass": [
+    "a glass wine or beer bottle",
+    "an empty glass food jar",
+    "a clear glass soda bottle"
+  ],
+  "box": [
+    "a brown corrugated cardboard box",
+    "a flattened shipping box"
+  ],
+  "shirt": [
+    "a cotton t-shirt",
+    "a clothing care tag with fabric composition",
+    "a piece of worn clothing"
+  ],
+  "cable": [
+    "a coiled USB charging cable",
+    "an electrical cord with connectors",
+    "an old power cable"
+  ],
+  "peel": [
+    "a banana peel",
+    "fruit and vegetable scraps",
+    "vegetable peels for compost"
+  ],
+  "pouch": [
+    "a potato chip bag",
+    "a flexible laminated plastic pouch of food",
+    "an empty snack wrapper"
+  ],
+  "cup": [
+    "a disposable paper coffee cup with a plastic lid",
+    "a paper takeaway coffee cup",
+    "a disposable hot beverage cup"
+  ],
+  "tray": [
+    "a black plastic takeout food tray",
+    "a black plastic meat tray",
+    "an empty rigid plastic food tray"
+  ],
+  "jug": [
+    "a white translucent plastic milk jug with a handle",
+    "a natural HDPE plastic milk bottle",
+    "an empty gallon water jug"
+  ],
+  "bag": [
+    "a plastic grocery shopping bag",
+    "a crinkled thin transparent plastic bag",
+    "a plastic bread bag"
+  ],
+  "carton": [
+    "a milk carton",
+    "a rectangular juice box with a straw",
+    "a cardboard beverage carton with a plastic cap",
+    "a Tetra Pak milk carton with a plastic cap",
+    "a tall long-life milk carton"
+  ],
+  "phone": [
+    "a mobile smartphone",
+    "a broken cell phone with a cracked screen",
+    "an old smartphone"
+  ],
+  "foam": [
+    "white styrofoam takeout container",
+    "a white expanded polystyrene foam tray",
+    "a styrofoam food box"
+  ],
+  "paper": [
+    "a stack of newspapers",
+    "a printed magazine",
+    "mixed letters and paper"
+  ],
+  "steel": [
+    "a steel soup can",
+    "a tin can of beans",
+    "an empty ribbed tin food can"
+  ],
+  "other": [
+    "a landscape",
+    "a pet cat or dog",
+    "a human face",
+    "a blank background",
+    "a screenshot of text",
+    "an unidentifiable object",
+    "a house or building",
+    "a pair of shoes",
+    "a car",
+    "a piece of furniture",
+    "a battery",
+    "an outdoor scene",
+    "a recycling bin",
+    "a computer screen"
+  ],
+  "pizza": [
+    "an open greasy used cardboard pizza box",
+    "a cardboard pizza delivery box with cheese and grease marks",
+    "an empty pizza box"
+  ]
+}

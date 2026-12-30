@@ -1,0 +1,42 @@
+byproduct
+Copyright 2026 Tokens4Humanity and byproduct contributors
+
+The Apache License 2.0 covers original code. The byproduct and
+Tokens4Humanity marks, including public/static/logo.svg and tokens.webp,
+are brand assets. Independent forks should replace them. Third-party
+images, data, models and libraries keep their own terms.
+
+Open Food Facts
+The four Exquisa Mild Skyr photographs in public/static/product are
+credited to Open Food Facts contributors under CC BY-SA 3.0.
+https://world.openfoodfacts.org/product/4019300170005
+https://creativecommons.org/licenses/by-sa/3.0/
+The images are unchanged copies in their published sizes, renamed locally.
+front.jpg  kiliweb    https://images.openfoodfacts.org/images/products/401/930/017/0005/1.400.jpg
+lid.jpg    foodvisor  https://images.openfoodfacts.org/images/products/401/930/017/0005/4.jpg
+base.jpg   Open Food Facts contributors
+                      https://images.openfoodfacts.org/images/products/401/930/017/0005/8.400.jpg
+sleeve.jpg elbin      https://images.openfoodfacts.org/images/products/401/930/017/0005/6.400.jpg
+Product database © Open Food Facts contributors, Open Database License 1.0.
+Individual contents are available under the Database Contents License.
+https://world.openfoodfacts.org/data
+
+Earth observation and statistics
+Contains modified Copernicus Sentinel data (2023, 2026).
+Sentinel-2 L2A and Sentinel-1 RTC via Microsoft Planetary Computer.
+Crops, display stretches, projections, overlays and interpretations by
+byproduct. No endorsement or certification is implied.
+Source for the EU statistical extract, Eurostat, 2024 observations.
+The project selected rows, retained status flags and calculated its own
+displays. See docs/SOURCES.md and public/data/sources.json.
+
+Software, fonts and model assets
+The OpenAI CLIP model is used through Xenova/clip-vit-base-patch32,
+revision 6b7c523703ae26e39be4b03774966f8571c7f523 (MIT). Quantized
+vision weights are split for deployment. Prompt embeddings were computed
+from the paired text encoder. ONNX Runtime is distributed under MIT.
+Tesseract.js, Tesseract core, the upstream OCR data and ZXing use
+Apache 2.0. The English and Polish data packages declare MIT. Inter uses
+the SIL Open Font License 1.1. Lucide uses ISC and portions use MIT.
+The build collects published license notices from the locked packages and
+licenses/ in the public /licenses.txt file.

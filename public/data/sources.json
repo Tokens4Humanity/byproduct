@@ -1,0 +1,354 @@
+{
+  "ny": [
+    "NYC Sanitation · Metal, glass, plastic and cartons",
+    "https://www.nyc.gov/site/dsny/collection/get-rid-of/metal-glass-plastic-cartons.page"
+  ],
+  "nyPaper": [
+    "NYC Sanitation · Paper and cardboard",
+    "https://www.nyc.gov/site/dsny/collection/get-rid-of/mixed-paper-cardboard.page"
+  ],
+  "nyBio": [
+    "NYC Sanitation · Curbside compost",
+    "https://www.nyc.gov/site/dsny/collection/residents/curbside-composting.page"
+  ],
+  "nyCloth": [
+    "NYC Sanitation · Clothing and textiles",
+    "https://www.nyc.gov/site/dsny/collection/get-rid-of/clothing-household-fabrics-accessories.page"
+  ],
+  "nyElectronics": [
+    "NYC Sanitation · E-waste sites",
+    "https://www.nyc.gov/site/dsny/collection/get-rid-of/e-waste-drop-off-sites.page"
+  ],
+  "nyDeposit": [
+    "New York DEC · Bottle deposits",
+    "https://dec.ny.gov/environmental-protection/recycling-composting/bottle-bill"
+  ],
+  "nyMRF": [
+    "Sunset Park · 2025 filing, pp. 2, 4–6",
+    "https://extapps.dec.ny.gov/fs/projects/SWMF/Annual%20Reports_Solid%20Waste%20Management%20Facility/Annual%20Reports_by%20Activity%20Type/Recyclables%20Handling%20and%20Recovery%20Facilities_RHRF/RHRF%20Annual%20Reports%20-%202025/R2/24MGO_SIMS_Metal_Municipal_Recycling_LLC_Sunset_Park_rhrf_R2_2025.2026-7-15.AR.pdf#page=5"
+  ],
+  "nyResidue": [
+    "Sunset Park · 2022 residue destinations, p. 8",
+    "https://extapps.dec.ny.gov/fs/projects/SWMF/Annual%20Reports_Solid%20Waste%20Management%20Facility/Annual%20Reports_by%20Activity%20Type/Recyclables%20Handling%20and%20Recovery%20Facilities_RHRF/RHRF%20Annual%20Reports%20-%202022/R2/24MGO_SIMS_Metal_Municipal_Recycling_rhrf_R2_2022.2023-2-28.AR.pdf#page=8"
+  ],
+  "nyPlan": [
+    "NYC · Refuse contracts, draft plan",
+    "https://www.nyc.gov/assets/dsny/downloads/resources/reports/solid-waste-management/2026-swmp/draft-swmp-2026-revised.pdf#page=164"
+  ],
+  "nySort": [
+    "NYC · Zero waste report, 2025",
+    "https://www.nyc.gov/assets/dsny/downloads/resources/reports/zero-waste-plan/zero-waste-report-2025.pdf#page=10"
+  ],
+  "pdx": [
+    "Portland · Curbside rules",
+    "https://www.portland.gov/bps/garbage-recycling/recycling"
+  ],
+  "pdxSize": [
+    "Portland · Foil and size rules",
+    "https://www.portland.gov/bps/garbage-recycling/news/2026/6/15/yes-you-can-recycle-pizza-boxes-and-other-recycling-updates"
+  ],
+  "pdxSort": [
+    "Portland · Sorting and exports",
+    "https://www.portland.gov/bps/garbage-recycling/what-happens-recycling"
+  ],
+  "pdxBio": [
+    "Portland · Compost",
+    "https://www.portland.gov/bps/garbage-recycling/home-recycling/compost-tips"
+  ],
+  "orDeposit": [
+    "Oregon · Bottle return",
+    "https://www.oregon.gov/olcc/pages/bottle-bill-redeemable.aspx"
+  ],
+  "aus": [
+    "Austin · Blue cart",
+    "https://www.austintexas.gov/resource-recovery/programs/residential-recycling-collection"
+  ],
+  "ausPlastic": [
+    "Austin · Plastic containers",
+    "https://www.austintexas.gov/resource-recovery/road-zero-waste/what-plastics-can-and-cant-be-recycled-curbside"
+  ],
+  "wrs": [
+    "Warsaw · Sorting guide",
+    "https://segregujna5.um.warszawa.pl/jak-segregowac-odpady-w-warszawie/"
+  ],
+  "wrsLid": [
+    "Warsaw · Yogurt lid",
+    "https://segregujna5.um.warszawa.pl/odpady/wieczko-po-opakowaniu-po-jogurcie/"
+  ],
+  "wrsTrash": [
+    "Warsaw · Mixed waste treatment",
+    "https://segregujna5.um.warszawa.pl/odpady/papier-foliowany/"
+  ],
+  "pl": [
+    "Poland · Separate collection",
+    "https://www.gov.pl/web/klimat/segregacjaodpadow"
+  ],
+  "plMetal": [
+    "Poland · Yellow bin",
+    "https://www.gov.pl/web/klimat/segregacjaodpadow-pojemniki-metalplastik"
+  ],
+  "plDeposit": [
+    "Poland · Marked containers",
+    "https://www.gov.pl/web/climate/the-deposit-refund-system-has-been-launched"
+  ],
+  "plWash": [
+    "Poland · Emptying containers",
+    "https://www.gov.pl/web/klimat/segregacjaodpadow-pytania-odpady"
+  ],
+  "de": [
+    "Germany · Sorting packaging",
+    "https://www.umweltbundesamt.de/themen/ohne-muelltrennung-kein-recycling"
+  ],
+  "fr": [
+    "France · Emptying plastic packaging",
+    "https://www.ecologie.gouv.fr/actualites/6-idees-recues-tri-recyclage-emballages-plastique"
+  ],
+  "epa": [
+    "US EPA · Municipal waste, 2018",
+    "https://www.epa.gov/sites/default/files/2021-01/documents/2018_tables_and_figures_dec_2020_fnl_508.pdf"
+  ],
+  "warm": [
+    "EPA WARM v16 · Process energy",
+    "https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf"
+  ],
+  "enzymatic": [
+    "Uekert et al. · Enzymatic PET, 2022",
+    "https://docs.nlr.gov/docs/fy22osti/83576.pdf"
+  ],
+  "foil": [
+    "Metal Packaging Europe · Separation, pp. 12–14",
+    "https://www.metalpackagingeurope.org/wp-content/uploads/2025/10/Design-for-Recylcability-Guidelines-for-Packaging-containing-Aluminium_2025-09_V1.0.pdf#page=12"
+  ],
+  "black": [
+    "Association of Plastic Recyclers · Optical sorting",
+    "https://plasticsrecycling.org/documents/res-sort-01/#page=5"
+  ],
+  "apr": [
+    "Association of Plastic Recyclers · Labels and adhesives",
+    "https://plasticsrecycling.org/documents/res-pet-01/#page=21"
+  ],
+  "mrf": [
+    "Recycling Partnership · US sorting study",
+    "https://recyclingpartnership.org/wp-content/uploads/dlm_uploads/2025/05/Recycling-in-America-Part-Two-MRFs.pdf#page=14"
+  ],
+  "textiles": [
+    "EEA · Used textiles and exports",
+    "https://www.eea.europa.eu/en/analysis/publications/eu-exports-of-used-textiles/"
+  ],
+  "elec": [
+    "EU · Electrical waste",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A02012L0019-20240408"
+  ],
+  "lithium": [
+    "US EPA · Batteries and devices",
+    "https://www.epa.gov/recycle/used-lithium-ion-batteries"
+  ],
+  "bio": [
+    "US EPA · Composting and methane",
+    "https://www.epa.gov/sustainable-management-food/composting"
+  ],
+  "multi": [
+    "Polymers · Solvent recycling of multilayer film",
+    "https://www.mdpi.com/2073-4360/16/12/1670"
+  ],
+  "common": [
+    "US EPA · Common recyclables",
+    "https://www.epa.gov/recycle/how-do-i-recycle-common-recyclables"
+  ],
+  "claims": [
+    "FTC · Environmental claims",
+    "https://www.ftc.gov/business-guidance/resources/environmental-claims-summary-green-guides"
+  ],
+  "euroRate": [
+    "Eurostat · Packaging recycling rates",
+    "https://ec.europa.eu/eurostat/databrowser/view/env_waspacr/default/table?lang=en"
+  ],
+  "euroMass": [
+    "Eurostat · Packaging by destination",
+    "https://ec.europa.eu/eurostat/databrowser/view/env_waspac/default/table?lang=en"
+  ],
+  "euroMSW": [
+    "Eurostat · Municipal waste",
+    "https://ec.europa.eu/eurostat/databrowser/view/env_wasmun/default/table?lang=en"
+  ],
+  "euroEE": [
+    "Eurostat · Electronics",
+    "https://ec.europa.eu/eurostat/databrowser/view/env_waseleeos/default/table?lang=en"
+  ],
+  "skyr": [
+    "Open Food Facts · 4019300170005",
+    "https://world.openfoodfacts.org/product/4019300170005"
+  ],
+  "pa": [
+    "Pennsylvania · Facility register",
+    "https://www.pa.gov/agencies/dep/programs-and-services/business/municipal-waste-permitting/mw-landfills-and-resource-recovery-facilities"
+  ],
+  "lmop": [
+    "EPA · Landfill sites, September 2024",
+    "https://www.epa.gov/lmop/landfill-technical-data"
+  ],
+  "nv": [
+    "Nevada · Apex draft permit, 2024",
+    "https://ndep.nv.gov/uploads/documents/NS0093011_Permit_Draft_2.pdf"
+  ],
+  "fresh": [
+    "NYC Parks · Freshkills",
+    "https://nycgovparks.org/parks/R017"
+  ],
+  "radiowo": [
+    "PLOS ONE · Radiowo site",
+    "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0303272"
+  ],
+  "sloan": [
+    "Nevada · Active mines, 2025",
+    "https://www.dir.nv.gov/siteassets/msats/features/Annual_Report_to_Governor_CY2025.pdf#page=34"
+  ],
+  "stadium": [
+    "MLB · Ballpark construction",
+    "https://www.mlb.com/news/athletics-get-tour-of-new-ballpark-under-construction-in-las-vegas"
+  ],
+  "optical": [
+    "Copernicus Sentinel-2 L2A · Planetary Computer",
+    "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a"
+  ],
+  "radar": [
+    "Copernicus Sentinel-1 RTC · Planetary Computer",
+    "https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc"
+  ],
+  "digestion": [
+    "US EPA · Anaerobic digestion",
+    "https://www.epa.gov/anaerobic-digestion/environmental-benefits-anaerobic-digestion-ad"
+  ],
+  "drink": [
+    "Recycling · Beverage carton processing",
+    "https://www.mdpi.com/2313-4321/6/1/20"
+  ],
+  "laminate": [
+    "Coffee cup pulping study · 2021",
+    "https://pubmed.ncbi.nlm.nih.gov/34655864/"
+  ],
+  "wMPO": [
+    "Warsaw MPO · Eight districts, 2025",
+    "https://www.mpo.com.pl/aktualnosci/709-300-tys-ton-odpadow-w-2025-roku"
+  ],
+  "frSmall": [
+    "Citeo · Small aluminum, 2023",
+    "https://www.citeo.com/le-mag/petits-emballages-en-metal-mieux-les-capter-mieux-les-recycler/"
+  ],
+  "frPrep": [
+    "Citeo · Small items, 2024",
+    "https://www.citeo.com/le-mag/petits-emballages-un-defi-pour-le-tri-et-le-recyclage/"
+  ],
+  "frYog": [
+    "Citeo · Sorted polystyrene",
+    "https://www.citeo.com/le-mag/recyclage-des-pots-de-yaourt-et-autres-emballages-en-polystyrene-ou-en-est-on/"
+  ],
+  "veg": [
+    "Satellite landfill monitoring · Sensors, 2023",
+    "https://www.mdpi.com/1424-8220/23/8/3917"
+  ],
+  "flfoil": [
+    "University of Miami · Sorting study, Table 11",
+    "https://www.hinkleycenter.org/pdfs/2016-02_celik.pdf#page=38"
+  ],
+  "orFurnace": [
+    "Oregon DEQ · Foil in can furnaces, p. 27",
+    "https://www.oregon.gov/deq/rulemaking/Documents/Recycling2023m3RC2.pdf#page=27"
+  ],
+  "pinFoil": [
+    "Pinellas market study · Foil, 2020",
+    "https://pinellas.gov/wp-content/uploads/2022/10/FITA._Pinellas_County._7.22.2020._FINAL.pdf#page=17"
+  ],
+  "usres": [
+    "The Recycling Partnership · US households, 2024, pp. 22–24",
+    "https://recyclingpartnership.org/wp-content/uploads/dlm_uploads/2024/01/Recycling-Partnership-State-of-Recycling-Report-1.12.24.pdf#page=24"
+  ],
+  "usresMethod": [
+    "Method and sorting assumptions · pp. 54–59",
+    "https://recyclingpartnership.org/wp-content/uploads/dlm_uploads/2024/05/SORR_Methodology-1-1.pdf#page=59"
+  ],
+  "poly": [
+    "Uekert et al. · Process comparison, 2023",
+    "https://doi.org/10.1021/acssuschemeng.2c05497"
+  ],
+  "polyData": [
+    "Process inputs and results · Tables S1–13, S27",
+    "https://doi.org/10.1021/acssuschemeng.2c05497.s001"
+  ],
+  "cannew": [
+    "Aluminum Association · US drink cans, 2023",
+    "https://www.aluminum.org/news/amid-recycling-rate-decline-aluminum-beverage-can-remains-most-recycled-drinks-package"
+  ],
+  "papernew": [
+    "AF&PA · US paper industry estimate, 2025",
+    "https://www.afandpa.org/news/2026/paper-industry-announces-2025-us-paper-recycling-rates"
+  ],
+  "cupnew": [
+    "Foodservice Packaging Institute · US cup access, 2026",
+    "https://fpi.org/recycling-access-reaches-20-of-u-s-population-for-paper-cups-marking-major-progress/"
+  ],
+  "petnew": [
+    "NAPCOR · US PET bottles, 2025",
+    "https://napcor.com/news/2025-pet-recycling-report-press-release/"
+  ],
+  "pizzaStudy": [
+    "WestRock · Pizza box tests",
+    "https://icap.sustainability.illinois.edu/project-update/incorporation-post-consumer-pizza-boxes-recovered-fiber-stream-study-westrock"
+  ],
+  "cartonSpec": [
+    "Carton Council · US carton layers, p. 3",
+    "https://recyclecartons.com/wp-content/uploads/2023/11/Carton-Council-Design-Guide-2023-v2.pdf#page=3"
+  ],
+  "cartonRate": [
+    "Eunomia for Zero Waste Europe · 2020, Table 1.1",
+    "https://zerowasteeurope.eu/wp-content/uploads/2020/12/zero_waste_europe_report_-beverage-carton_en.pdf#page=4"
+  ],
+  "cartonPL": [
+    "ProKarton · Ostrołęka mill, 2024",
+    "https://prokarton.org/oficjalne-otwarcie-nowej-instalacji-recyklingu-kartonow/"
+  ],
+  "cartonAccess": [
+    "RRS for Carton Council · US access, 2025",
+    "https://recyclecartons.com/wp-content/uploads/2026/03/RRS-Access-to-Carton-Recycling-Memo-2025-EOY.pdf"
+  ],
+  "cartonFAQ": [
+    "Carton Council · Mill outputs",
+    "https://recyclecartons.com/faqs/"
+  ],
+  "ldpe": [
+    "LDPE film · Product life-cycle study",
+    "https://www.sciencedirect.com/science/article/pii/S0921344924004014"
+  ],
+  "food": [
+    "EPA · Wasted food scale",
+    "https://www.epa.gov/sustainable-management-food/wasted-food-scale"
+  ],
+  "ustex": [
+    "EPA · US textiles, 2018",
+    "https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/textiles-material-specific-data?jumpid=va_kj7vifn1eq"
+  ],
+  "print": [
+    "StopWaste · Office paper purchasing",
+    "https://guides.stopwaste.org/paper-products/cost-competitiveness-and-paper-buying-tips"
+  ],
+  "mrfMoney": [
+    "Sorting plant economics · September 2022 illustration",
+    "https://dnr.wisconsin.gov/sites/default/files/topic/Recycling/council/COR20221201MRFRecap.pdf#page=14"
+  ],
+  "compModel": [
+    "US EPA WARM · Food waste, 2023",
+    "https://www.epa.gov/system/files/documents/2023-12/warm_organic_materials_v16_dec.pdf#page=32"
+  ],
+  "phoneMetal": [
+    "Apple · Environmental report, 2024",
+    "https://www.apple.com/pl/environment/pdf/Apple_Environmental_Progress_Report_2024.pdf#page=16"
+  ],
+  "wireMetal": [
+    "EPA · Wire and cable assessment",
+    "https://www.epa.gov/sites/default/files/2014-01/documents/wire_lca_full.pdf"
+  ],
+  "copperRecovery": [
+    "Cable recovery review · 2024",
+    "https://pubmed.ncbi.nlm.nih.gov/38103350/"
+  ]
+}

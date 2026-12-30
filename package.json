@@ -1,0 +1,38 @@
+{
+  "name": "byproduct",
+  "description": "Check everyday recycling claims against national waste data, processing studies and satellite observations.",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "node scripts/models.mjs && vite",
+    "build": "node scripts/models.mjs && tsc --noEmit && vite build && tsx scripts/render.tsx && node scripts/licenses.mjs",
+    "test": "tsx --test tests/*.test.ts",
+    "preview": "wrangler dev --local",
+    "start": "npm run dev",
+    "cf:check": "npm run build && wrangler deploy --dry-run",
+    "deploy": "npm test && npm run seo:check && wrangler deploy",
+    "seo:check": "npm run build && node scripts/seo.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/pol": "^1.0.0",
+    "@zxing/library": "^0.23.0",
+    "lucide-react": "^1.96.0",
+    "onnxruntime-web": "^1.31.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
+  }
+}

@@ -1,0 +1,581 @@
+import { useState, useRef, useEffect } from 'react'
+import {
+  ArrowRight,
+  ArrowLeft,
+  Check,
+  RotateCcw,
+  ChevronDown,
+  ScanBarcode,
+} from 'lucide-react'
+import { items, ids, isId, type Id } from './catalog'
+import { stories } from './stories'
+import { Comparison } from './Comparison'
+import { itemMaterial, type MaterialId } from './impact'
+import { Cross } from './Marks'
+import {
+  Modal,
+  Pic,
+  Receipts,
+  TextLink,
+  LocationButton,
+  type Here,
+} from './common'
+import { Stats, CartonParts, FoilSplit, Endpoints } from './Stats'
+import {
+  checkBody,
+  interpret,
+  suggest,
+  validCode,
+  type Scan,
+} from './recognition'
+export type Review = {
+  scan: Scan
+  notes: string
+  warnings: string[]
+  code: string
+  lookup?: Product
+}
+type Product = { name: string; parts: string[]; description: string }
+const known = '4019300170005'
+const knownProduct = {
+  name: 'Exquisa Mild Skyr',
+  parts: ['PP 05 tub', 'ALU 41 seal', 'PAP 21 sleeve'],
+  description: 'Marks on the example cup.',
+}
+const codes = ['Front', 'Foil seal', 'Tub base', 'Sleeve']
+const paths = ['front', 'lid', 'base', 'sleeve']
+const authors = [
+  'kiliweb',
+  'foodvisor',
+  'Open Food Facts contributors',
+  'elbin',
+]
+const captions = [
+  'Exquisa Mild Skyr, product 4019300170005.',
+  'ALU 41 appears near the lower edge of the seal.',
+  'PP 05 marks the plastic base.',
+  'PAP 21 appears beside the barcode on the paper sleeve.',
+]
+export function ProductPhotos() {
+  const [n, set] = useState(1)
+  return (
+    <section className="source-photos">
+      <h3>One package, three materials</h3>
+      <p>Exquisa Mild Skyr</p>
+      <a
+        className="photo-proof"
+        href={'/product/' + paths[n] + '.jpg'}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={'Open the ' + codes[n] + ' photo at full size'}
+      >
+        <img src={'/product/' + paths[n] + '.jpg'} alt={captions[n]} />
+      </a>
+      <div className="gallery" aria-label="Product photos">
+        {paths.map((path, i) => (
+          <button key={path} aria-pressed={i === n} onClick={() => set(i)}>
+            {codes[i]}
+          </button>
+        ))}
+      </div>
+      <p aria-live="polite">{captions[n]}</p>
+      <small>
+        Photo by {authors[n]} ·{' '}
+        <TextLink to="https://world.openfoodfacts.org/product/4019300170005">
+          Open Food Facts
+        </TextLink>{' '}
+        ·{' '}
+        <TextLink to="https://creativecommons.org/licenses/by-sa/3.0/">
+          CC BY-SA 3.0
+        </TextLink>
+      </small>
+    </section>
+  )
+}
+function LabelCheck({ review }: { review: Review }) {
+  const result = interpret(review.notes)
+  return (
+    <details className="photo-notes" open={!!result.claims.length}>
+      <summary>
+        Your label <ChevronDown size={16} />
+      </summary>
+      {review.lookup && (
+        <p>
+          <b>{review.lookup.name}</b>{' '}
+          {review.lookup.parts.join(', ') || 'No packaging listed.'}{' '}
+          <TextLink
+            to={'https://world.openfoodfacts.org/product/' + review.code}
+          >
+            Open Food Facts
+          </TextLink>
+        </p>
+      )}
+      <p>
+        {result.materials.length
+          ? 'Possible markings · ' + result.materials.join(', ')
+          : 'Material code unconfirmed.'}
+      </p>
+      {result.claims.map((hit) => (
+        <p key={hit.label}>
+          <b>“{hit.quote}”</b> · {hit.explanation}
+        </p>
+      ))}
+      {review.notes && (
+        <details>
+          <summary>Reviewed label text</summary>
+          <p className="transcript">{review.notes}</p>
+        </details>
+      )}
+      <Receipts ids={['claims', 'apr', 'black']} />
+    </details>
+  )
+}
+export function Verdict({
+  id,
+  review,
+  place,
+  changePlace,
+  reset,
+}: { id: Id; review?: Review; reset: () => void } & Here) {
+  const item = items[id],
+    story = stories[id]
+  const foil = id === 'yogurt' || id === 'lid'
+  const [fresh, setFresh] = useState(false)
+  const conflict = review && checkBody(id, review.notes)
+  const [confirmed, confirm] = useState(false)
+  const [component, select] = useState<MaterialId>(itemMaterial[id])
+  const m = id === 'yogurt' || id === 'tray' ? component : itemMaterial[id]
+  const eu = place.region === 'EU'
+  if (review && conflict && !confirmed)
+    return (
+      <main className="wrap sub verdict">
+        <div className="split crumbs">
+          <a href="/" className="return">
+            <ArrowLeft size={16} />
+            Item checker
+          </a>
+          <button onClick={reset}>
+            <RotateCcw size={15} /> Check another item
+          </button>
+        </div>
+        <div className="story-grid">
+          <div className="story-photo">
+            <img src={review.scan.preview} alt="Your chosen photo" />
+          </div>
+          <div className="story-copy">
+            <h1>Check the base.</h1>
+            <p className="action-line">{conflict.warning}</p>
+            <div className="cta">
+              <button className="primary" onClick={() => confirm(true)}>
+                Body is {conflict.expected}
+              </button>
+              <a className="secondary" href="/materials">
+                Other materials
+              </a>
+            </div>
+          </div>
+        </div>
+        <LabelCheck review={review} />
+      </main>
+    )
+  const words =
+    eu && foil
+      ? place.key === 'FR'
+        ? 'France sends some seals for heat treatment before melting. Ordinary can furnaces can burn them away.'
+        : 'A loose seal can slip through a screen. France rescues some. A can’s recycling rate tells you zilch about lids.'
+      : story.reality
+
+  return (
+    <main className="wrap sub verdict">
+      <div className="split crumbs">
+        <a href="/" className="return">
+          <ArrowLeft size={16} />
+          {item.name}
+        </a>
+        <button onClick={reset}>
+          <RotateCcw size={15} /> Check another item
+        </button>
+      </div>
+      <div className="story-grid">
+        <div className={'story-photo ' + id}>
+          {review?.scan.preview ? (
+            <img src={review.scan.preview} alt="Your chosen photo" />
+          ) : foil ? (
+            <img
+              src="/images/lid.webp"
+              alt="Peel-off foil with a smear of yogurt"
+            />
+          ) : id === 'carton' && fresh ? (
+            <img
+              alt="Chilled gable-top milk carton"
+              src="/images/chilled.webp"
+            />
+          ) : (
+            <Pic id={id} />
+          )}
+          {story.stamp === 'cross' && <Cross />}
+          {story.stamp === 'tick' && (
+            <Check className="tick" strokeWidth={3.5} />
+          )}
+        </div>
+        <div className="story-copy">
+          <h1>{story.title}</h1>
+          <p className="action-line">{story.move}</p>
+          <dl className="reality">
+            <div>
+              <dt>Theory</dt>
+              <dd>{story.theory}</dd>
+            </div>
+            <div>
+              <dt>Practice</dt>
+              <dd>{words}</dd>
+            </div>
+          </dl>
+          {review?.warnings.length ? (
+            <p className="warning">{review.warnings.join(' ')}</p>
+          ) : null}
+          <details className="receipts-fold">
+            <summary>
+              See the evidence <ChevronDown size={16} />
+            </summary>
+            <p>{item.practice}</p>
+            <Receipts
+              ids={[
+                ...story.evidence,
+                ...item.refs,
+                ...(eu && foil ? ['frSmall' as const] : []),
+              ]}
+            />
+          </details>
+        </div>
+      </div>
+      {review && <LabelCheck review={review} />}
+      <div className="readout">
+        <section>
+          <div className="split market">
+            <LocationButton place={place} changePlace={changePlace} />
+          </div>
+          <Stats id={id} place={place} />
+          <Endpoints id={id} place={place} />
+        </section>
+        {foil ? (
+          <FoilSplit />
+        ) : id === 'carton' ? (
+          <CartonParts fresh={fresh} set={setFresh} />
+        ) : (
+          <section className="fate">
+            <h2>Where it ends up</h2>
+            <p>{item.endpoint}</p>
+            <details>
+              <summary>
+                What trips up the sorter? <ChevronDown size={16} />
+              </summary>
+              <p>{item.trap}</p>
+              <Receipts ids={item.refs} />
+            </details>
+          </section>
+        )}
+      </div>
+      {foil && (
+        <details className="proof-details">
+          <summary>
+            Inspect a real yogurt cup <ChevronDown size={17} />
+          </summary>
+          <ProductPhotos />
+        </details>
+      )}
+      {id === 'yogurt' && (
+        <div className="chips components">
+          {(
+            [
+              ['pp', 'PP tub'],
+              ['foil', 'Foil seal'],
+            ] as const
+          ).map(([v, label]) => (
+            <button key={v} aria-pressed={m === v} onClick={() => select(v)}>
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+      {id === 'tray' && (
+        <div className="chips components">
+          {(
+            [
+              ['tray', 'Unmarked tray'],
+              ['pet', 'PET · 01'],
+              ['pp', 'PP · 05'],
+            ] as const
+          ).map(([v, label]) => (
+            <button key={v} aria-pressed={m === v} onClick={() => select(v)}>
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+      <Comparison key={m} id={m} link />
+      <a className="more-item" href={'/check/' + story.next}>
+        <Pic id={story.next} />
+        <div>
+          <span>{items[story.next].name}</span>
+          <b>{stories[story.next].title}</b>
+        </div>
+        <ArrowRight size={22} />
+      </a>
+    </main>
+  )
+}
+export function Lookup({
+  code,
+  onLookup,
+}: {
+  code: string
+  onLookup: (p?: Product) => void
+}) {
+  const [pending, setPending] = useState(false),
+    [msg, setMsg] = useState('')
+  const ref = useRef<AbortController | null>(null)
+  useEffect(() => {
+    setMsg('')
+    setPending(false)
+    return () => ref.current?.abort()
+  }, [code])
+  async function fetchCode() {
+    if (!validCode(code)) {
+      setMsg('Check the barcode digits and checksum.')
+      return
+    }
+    if (code === known) {
+      onLookup(knownProduct)
+      setMsg('Matched on device.')
+      return
+    }
+    const abort = new AbortController()
+    ref.current = abort
+    setPending(true)
+    try {
+      const res = await fetch('/api/product/' + code, { signal: abort.signal })
+      if (!res.ok) {
+        setMsg(
+          res.status === 404
+            ? 'No matching Open Food Facts entry.'
+            : 'Open Food Facts is unavailable. Check the printed label.',
+        )
+        return
+      }
+      const data = (await res.json()) as Product
+      if (!abort.signal.aborted) {
+        onLookup(data)
+        setMsg('Check against the label.')
+      }
+    } catch {
+      if (!abort.signal.aborted) setMsg('Could not reach the product database.')
+    } finally {
+      if (!abort.signal.aborted) setPending(false)
+    }
+  }
+  return (
+    <>
+      <button
+        type="button"
+        className="softbtn"
+        disabled={!code || pending}
+        onClick={fetchCode}
+      >
+        {pending ? 'Looking up…' : 'Look up'}
+      </button>
+      {msg && <small role="status">{msg}</small>}
+    </>
+  )
+}
+const warnings = {
+  dark: 'Dark pigments can fool the sorter.',
+  layers: 'Fused layers need a specialist.',
+  sleeve: 'A glued sleeve can hide the resin.',
+  grease: 'Scrape off food. A grease stain alone rarely ruins a box.',
+  coating: 'Waterproof coatings fight the pulper.',
+}
+type Trap = keyof typeof warnings
+const trapNames: Record<Trap, string> = {
+  dark: 'Dark plastic',
+  layers: 'Bonded layers',
+  sleeve: 'Sleeve or glue',
+  grease: 'Food or grease',
+  coating: 'Coating',
+}
+export function ReviewPanel({
+  scan,
+  close,
+  submit,
+}: {
+  scan: Scan
+  close: () => void
+  submit: (id: Id, review: Review) => void
+}) {
+  const [code, setCode] = useState(scan.code),
+    [notes, setNotes] = useState(scan.text),
+    [id, setId] = useState<Id | undefined>(suggest(scan))
+  const [lookup, setLookup] = useState<Product | undefined>(
+    scan.code === known ? knownProduct : undefined,
+  )
+  const [traps, setTraps] = useState<Trap[]>([])
+  const result = interpret(notes)
+  const conflict = id && checkBody(id, notes)
+  const clues = [
+    scan.dark && 'dark area',
+    result.layers && 'multiple layers',
+    result.coated && 'coating',
+    result.sleeve && 'sleeve or glue',
+  ].filter(Boolean)
+  const hints = scan.matches
+    .filter((m) => isId(m.id))
+    .map((m) => m.id as Id)
+    .slice(0, 3)
+  function accept(product?: Product) {
+    setLookup(product)
+    const guess = product
+      ? interpret([product.name, ...product.parts].join(' ')).hint
+      : undefined
+    if (guess) setId(guess)
+  }
+  return (
+    <Modal title="Is this right?" close={close} wide>
+      <div className="review-grid">
+        <div>
+          <img className="preview" alt="Selected photo" src={scan.preview} />
+          <p className="small">
+            {lookup && code === known
+              ? 'Barcode match · Yogurt cup'
+              : scan.matches.length
+                ? 'Visual matches'
+                : 'No visual match'}
+            {scan.matches[0]?.id === 'other' ? ' · unclear object' : ''}
+          </p>
+          {!(lookup && code === known) && (
+            <div className="chips">
+              {hints.map((k) => (
+                <button
+                  key={k}
+                  aria-pressed={k === id}
+                  onClick={() => setId(k)}
+                >
+                  {items[k].name}
+                </button>
+              ))}
+            </div>
+          )}
+          {scan.failures.map((t) => (
+            <p key={t} role="alert">
+              {t}
+            </p>
+          ))}
+          <label className="form">
+            Label text
+            <textarea
+              rows={3}
+              value={notes}
+              onChange={(e) => {
+                setNotes(e.target.value)
+                if (!id) setId(interpret(e.target.value).hint)
+              }}
+              placeholder="No clear print. Add a material code or claim."
+            />
+          </label>
+          {result.materials.length > 0 && (
+            <small>Possible markings · {result.materials.join(', ')}</small>
+          )}
+          {result.claims.map((hit) => (
+            <small key={hit.label}>
+              “{hit.quote}” · {hit.label}
+            </small>
+          ))}
+        </div>
+        <div>
+          <label className="form">
+            Item type
+            <select
+              value={id || ''}
+              onChange={(e) =>
+                setId(isId(e.target.value) ? e.target.value : undefined)
+              }
+            >
+              <option value="">Choose an item</option>
+              {ids.map((k) => (
+                <option key={k} value={k}>
+                  {items[k].name}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          {conflict && <p className="warning">{conflict.warning}</p>}
+          <label className="form" htmlFor="code">
+            <ScanBarcode size={17} /> Barcode
+          </label>
+          <div className="barcode">
+            <input
+              id="code"
+              inputMode="numeric"
+              placeholder="UPC or EAN"
+              maxLength={14}
+              value={code}
+              onChange={(e) => {
+                setCode(e.target.value.replace(/\D/g, ''))
+                setLookup(undefined)
+              }}
+            />
+            <Lookup code={code} onLookup={accept} />
+          </div>
+          <small>Lookup sends only the code to Open Food Facts.</small>
+          {lookup && (
+            <p className="hint">
+              <b>{lookup.name}</b>{' '}
+              {lookup.parts.join(', ') || 'Material unknown'}
+            </p>
+          )}
+          <h4>Anything else?</h4>
+          {clues.length > 0 && (
+            <small>Possible clues · {clues.join(', ')}. Confirm below.</small>
+          )}
+          <div className="chips">
+            {(Object.keys(warnings) as Trap[]).map((t) => (
+              <button
+                key={t}
+                aria-pressed={traps.includes(t)}
+                onClick={() =>
+                  setTraps((old) =>
+                    old.includes(t) ? old.filter((x) => x !== t) : [...old, t],
+                  )
+                }
+              >
+                {traps.includes(t) && <Check size={14} />}
+                {trapNames[t]}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="submitrow">
+        <button className="softbtn" onClick={close}>
+          Cancel
+        </button>
+        <button
+          disabled={!id}
+          className="primary"
+          onClick={() =>
+            id &&
+            submit(id, {
+              scan,
+              notes,
+              code,
+              lookup,
+              warnings: traps.map((k) => warnings[k]),
+            })
+          }
+        >
+          See verdict <ArrowRight size={18} />
+        </button>
+      </div>
+    </Modal>
+  )
+}
