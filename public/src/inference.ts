@@ -283,6 +283,8 @@ const knownParts: Record<Id, Component[]> = {
   clamshell: ['plastic'],
   pod: ['alu', 'food'],
   crisptube: ['board', 'plastic'],
+  foil: ['foil'],
+  cling: ['film'],
   foilpan: ['foil'],
   cereal: ['board', 'film'],
   mailer: ['paper', 'film'],
@@ -369,7 +371,17 @@ export function scanParts(
       return [resin || 'ps']
     case 'bag':
       return [resin || 'ldpe']
+    case 'cling': {
+      // Asahi Kasei's Japanese Saran Wrap is PVDC. The US Cling Plus film is LDPE.
+      if (resin) return [resin]
+      const pack = text + ' ' + (reading?.name || '')
+      if (/asahi\s*(kasei|wrap)|旭化成|サランラップ/i.test(pack))
+        return ['pvdc']
+      if (/\bcling\s*plus\b/i.test(pack)) return ['ldpe']
+      return ['film']
+    }
     case 'lid':
+    case 'foil':
     case 'foilpan':
     case 'can':
       return ['alu']
@@ -387,7 +399,15 @@ export const materialName = (id: Component) =>
       : id === 'film'
         ? 'Plastic film'
         : marks[id][1]
-export const resinIds: Component[] = ['pet', 'pp', 'ps', 'pvc', 'hdpe', 'ldpe']
+export const resinIds: Component[] = [
+  'pet',
+  'pp',
+  'ps',
+  'pvc',
+  'pvdc',
+  'hdpe',
+  'ldpe',
+]
 export function materialGroup(id: Component) {
   if (resinIds.includes(id)) return 'plastic'
   if (id === 'steel' || id === 'alu') return 'metal'

@@ -23,7 +23,13 @@ import {
   customResult,
 } from './Check'
 import { country, places, type Place } from './rules'
-import { Finder, Materials, SearchBox, matches, itemPath } from './Materials'
+import {
+  Finder,
+  Materials,
+  SearchBox,
+  matchingItems,
+  itemPath,
+} from './Materials'
 import { Landfills } from './Landfills'
 import { Periodic } from './PeriodicTable'
 import { Methods } from './Methods'
@@ -171,10 +177,8 @@ function Cards({
 function Items({ photo }: { photo: () => void }) {
   const [query, search] = useState('')
   const [category, choose] = useState('All')
-  const rows = ids.filter(
-    (id) =>
-      (category === 'All' || items[id].category === category) &&
-      matches(id, query),
+  const rows = matchingItems(query).filter(
+    (id) => category === 'All' || items[id].category === category,
   )
   return (
     <main className="wrap sub browse">

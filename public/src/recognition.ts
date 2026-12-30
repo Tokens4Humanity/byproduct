@@ -41,6 +41,7 @@ export const marks = {
     /\b(hdpe|pe[- ]?hd|high density polyethylene)\b|\b0?2\s*hdpe\b/,
     'HDPE · 02',
   ],
+  pvdc: [/\b(pvdc|polyvinylidene chloride)\b|ポリ塩化ビニリデン/, 'PVDC'],
   pvc: [/\b(pvc|polyvinyl chloride)\b/, 'PVC · 03'],
   ldpe: [/\b(ldpe|pe[- ]?ld|low density polyethylene)\b/, 'LDPE · 04'],
   pp: [/\b(pp|polypropylene)\b|\b0?5\s*pp\b/, 'PP · 05'],
@@ -63,8 +64,11 @@ export const marks = {
   wood: [/\b(wood|wooden|bamboo|drewno)\b/, 'Wood'],
   ceramic: [/\b(ceramic|porcelain|stoneware|terracotta)\b/, 'Ceramic'],
   rubber: [/\b(rubber|latex|elastomer|guma)\b/, 'Rubber'],
-  foil: [/\b(foil|tinfoil)\b/, 'Foil'],
-  film: [/\b(film|folia|plastic wrap)\b/, 'Film'],
+  foil: [/\b(foil|tinfoil|alufolie|folia aluminiowa)\b/, 'Foil'],
+  film: [
+    /\b(film|folia(?! aluminiowa)|plastic wrap|cling ?wrap|saran wrap|frischhaltefolie)\b/,
+    'Film',
+  ],
   textile: [
     /\b(fabric|textile|wool|linen|viscose|elastane|denim)\b/,
     'Textile',
@@ -137,6 +141,14 @@ const itemsInText: [RegExp, Id][] = [
   ],
   [/\b(used coffee grounds|coffee filter)\b/, 'grounds'],
   [/\b(tea ?bags?)\b/, 'tea'],
+  [
+    /\b(alumin[ui]+m foil|tin ?foil|kitchen foil|reynolds wrap|alufolie|folia aluminiowa)\b/,
+    'foil',
+  ],
+  [
+    /\b(cling ?(wrap|film)|plastic (?:food )?(?:wrap|foil)|saran( wrap)?|food wrap|frischhaltefolie|folia spo[zż]ywcza)\b|サランラップ/,
+    'cling',
+  ],
 ]
 
 export function interpret(text: string) {
@@ -144,7 +156,7 @@ export function interpret(text: string) {
   const has = (p: RegExp) => p.test(s)
   // Exclude negative claims and nutritional iron values.
   const positive = s.replace(
-    /\b(?:free (?:of|from)|without|no)\s+(?:added\s+)?(?:plastics?|metal|alumin[ui]+m|foil|rubber|latex|glass|batteries|pvc)\b|\b(?:plastics?|metal|alumin[ui]+m|foil|rubber|latex|glass|battery|pvc)[ -]free\b/g,
+    /\b(?:free (?:of|from)|without|no)\s+(?:added\s+)?(?:plastics?|metal|alumin[ui]+m|foil|rubber|latex|glass|batteries|pvc|pvdc)\b|\b(?:plastics?|metal|alumin[ui]+m|foil|rubber|latex|glass|battery|pvc|pvdc)[ -]free\b/g,
     ' ',
   )
   const codes = (Object.keys(marks) as Mark[]).filter((key) =>
@@ -217,8 +229,8 @@ export function interpret(text: string) {
 const compatible: Partial<Record<Form, Id[]>> = {
   bottle: ['bottle', 'jug', 'pump', 'spray', 'glass'],
   tub: ['tray', 'foam', 'clamshell', 'yogurt', 'eggs', 'foilpan'],
-  foilpack: ['pouch', 'lid'],
-  shrink: ['bag', 'mailer'],
+  foilpack: ['pouch', 'lid', 'foil'],
+  shrink: ['bag', 'mailer', 'cling', 'foil'],
   fruit: ['peel'],
   cloth: ['shirt', 'jeans'],
   charger: ['cable'],

@@ -7,7 +7,7 @@ import { ScanQuota, dailyCalls } from '../public/scan-api'
 import { payload, primary, backup, parseReading } from '../public/gemini'
 import { scanJpeg, uploadLimit, type Reading } from '../public/src/reading'
 import { automaticVerdict, customResult } from '../public/src/Check'
-import { suggest, type Scan } from '../public/src/recognition'
+import { interpret, suggest, type Scan } from '../public/src/recognition'
 import { estimate, scanParts } from '../public/src/inference'
 import { advice } from '../public/src/advice'
 import { ids } from '../public/src/catalog'
@@ -82,6 +82,46 @@ test('One shot to a verdict. The image identifies a pack, local rules supply lay
     assert(parts.length, id)
     assert.equal(new Set(parts).size, parts.length, id)
   }
+})
+test('Kitchen rolls, seals, trays and food wrap keep their own verdicts', () => {
+  for (const [text, id] of [
+    ['Reynolds Wrap aluminum foil', 'foil'],
+    ['aluminium foil pan', 'foilpan'],
+    ['aluminum foil lid', 'lid'],
+    ['plastic wrap', 'cling'],
+    ['plastic foil', 'cling'],
+    ['Saran Wrap', 'cling'],
+    ['folia spożywcza', 'cling'],
+    ['サランラップ', 'cling'],
+    ['aluminum can', 'can'],
+    ['snack bag with aluminium foil', 'pouch'],
+  ] as const) {
+    assert.equal(interpret(text).hint, id, text)
+    const result = automaticVerdict(
+      photo({ item: id, label: text, profile: 'standard', name: text }),
+    )
+    assert.equal(result.id, id)
+    assert.equal(customResult(result), false)
+  }
+  assert.deepEqual(scanParts('foil', ''), ['alu'])
+  assert.deepEqual(scanParts('cling', ''), ['film'])
+  assert.deepEqual(scanParts('cling', 'US Saran Cling Plus'), ['ldpe'])
+  assert.deepEqual(scanParts('cling', 'Asahi Kasei Saran Wrap'), ['pvdc'])
+  assert.deepEqual(scanParts('cling', '旭化成 サランラップ'), ['pvdc'])
+  assert.deepEqual(scanParts('cling', 'plastic wrap PVC'), ['pvc'])
+  assert.deepEqual(scanParts('cling', 'PVDC-free LDPE'), ['ldpe'])
+  assert.deepEqual(
+    scanParts('cling', 'LDPE', { ...carton, name: 'Asahi Wrap' }),
+    ['ldpe'],
+  )
+  const result = automaticVerdict(
+    photo({ item: 'cling', label: 'PVC cling film', profile: 'standard' }),
+  )
+  assert.equal(customResult(result), false)
+  result.review.pieces = [{ id: 'pvdc', source: 'You' }]
+  assert.equal(customResult(result), false)
+  result.review.pieces = [{ id: 'glass', source: 'You' }]
+  assert.equal(customResult(result), true)
 })
 test('Special handling and unlisted items skip the catalog without asking for confirmation', () => {
   const scan = photo({

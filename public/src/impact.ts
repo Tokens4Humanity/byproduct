@@ -11,6 +11,8 @@ type Observation = {
 }
 export type Report = {
   route: string
+  // Only for a specific package format. Do not mix this with resin-level studies.
+  format?: Id
   ruling: Ruling
   reason: string
   basis: string
@@ -419,7 +421,7 @@ export const materials = {
     ],
   },
   ldpe: {
-    name: 'LDPE film',
+    name: 'Plastic film',
     group: 'Plastic',
     reports: [
       {
@@ -440,6 +442,26 @@ export const materials = {
         solvent(116, 397),
         'Mixed',
         'More CO₂ even with a high yield.',
+      ),
+      gap(
+        'Used cling wrap',
+        'Loose food film can tangle in the sorting line.',
+        'No matched wash-water or additive data for used household wrap.',
+        'US Saran Cling Plus uses LDPE. Asahi Kasei’s Japanese Saran Wrap uses PVDC. Clean LDPE models exclude collection and sorting. They cannot tell us how much used wrap returns as plastic.',
+        [
+          'foodWrap',
+          'wrapJapan',
+          'wrapSorter',
+          'usres',
+          'usresMethod',
+          'filmMarket',
+          'wrapRetail',
+        ],
+        {
+          format: 'cling',
+          quality:
+            'Some retailers take clean cling wrap separately. The US residential study counts sales at the sorting plant across all flexible packaging. It does not measure new plastic output.',
+        },
       ),
     ],
   },
@@ -467,10 +489,10 @@ export const materials = {
     group: 'Metal',
     reports: [
       gap(
-        'Thin foil',
-        'Oregon found very little foil came back as metal when sold with cans.',
+        'Loose sheets and seals',
+        'Foil can reach the can furnace and still leave as oxide.',
         'Some plants use heat to strip coatings before melting.',
-        'A Florida market study valued foil scrap 60–80% below cans. Oregon modeled separate sorting and a specialist smelter. Neither gives a national lid rate.',
+        'Oregon DEQ reports little metal recovery from foil sold with cans. A Florida study valued foil scrap 60–80% below cans. A separate foil collection can supply a specialist smelter.',
         [
           'depotFoil',
           'depotModel',
@@ -479,13 +501,29 @@ export const materials = {
           'pinFoil',
           'flfoil',
           'norFoil',
+          'ashMetal',
+          'ashMix',
         ],
         {
+          format: 'foil',
           measurements: {
             cost: depotCost(240, 'Foil products'),
           },
           quality:
-            'A Norwegian lab stripped a mix of foil and multilayer scraps. It lost 84% of its weight before melting. That includes coatings and plastic. The metal yield of a yogurt lid is still unknown.',
+            'In a separate incinerator study, 27% of the aluminum in a foil mix could be recovered from ash with advanced processing. Neither the ash nor the heat counts as recycled aluminum.',
+        },
+      ),
+      gap(
+        'Formed trays',
+        'A clean tray needs a buyer who can remelt foil products.',
+        'No matched chemical inventory for remelting used trays.',
+        'A formed tray is thicker than a loose sheet. Oregon modeled separate collection for foil products. It did not measure a national tray recovery rate.',
+        ['foilTrays', 'orFurnace', 'depotFoil', 'depotModel', 'ashMetal'],
+        {
+          format: 'foilpan',
+          measurements: { cost: depotCost(240, 'Foil products') },
+          quality:
+            'One incinerator test found 51% of the aluminum in trays was recoverable from ash with advanced treatment. This is a different route from direct remelting.',
         },
       ),
     ],
@@ -983,6 +1021,10 @@ export function isMaterial(key: string): key is MaterialId {
 export function material(id: MaterialId): Material {
   return materials[id]
 }
+// The film group also covers used kitchen wraps made of other resins.
+export function reportMaterial(id: MaterialId, r: Report) {
+  return id === 'ldpe' && !r.format ? 'LDPE film' : material(id).name
+}
 export function reportPath(id: MaterialId, index: number) {
   const route = material(id).reports[index]?.route
   const query =
@@ -1020,6 +1062,8 @@ export const itemMaterial: Record<Id, MaterialId> = {
   clamshell: 'rigid',
   pod: 'capsules',
   crisptube: 'pack',
+  foil: 'foil',
+  cling: 'ldpe',
   foilpan: 'foil',
   cereal: 'boxboard',
   mailer: 'pack',

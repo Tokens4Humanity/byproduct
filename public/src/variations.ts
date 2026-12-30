@@ -12,6 +12,8 @@ export const extraIds = [
   'clamshell',
   'pod',
   'crisptube',
+  'foil',
+  'cling',
   'foilpan',
   'cereal',
   'mailer',
@@ -246,6 +248,59 @@ export const additions: Record<ExtraId, Entry> = {
     trap: 'A paper base does not turn the plastic lid into paper.',
     refs: ['chipTube', 'eggPack', 'multi'],
     next: 'pouch',
+  }),
+  foil: entry({
+    name: 'Aluminum foil',
+    category: 'Metal',
+    material: 'Thin aluminum sheet',
+    keywords:
+      'aluminium kitchen household roll tin foil tinfoil sheets crumpled ball reynolds wrap silver cooking baking alufolie folia aluminiowa',
+    hint: 'Does the furnace eat the foil?',
+    title: 'Loose foil? Trash it.',
+    move: 'Even if it gets sorted, the furnace can burn it away.',
+    stamp: 'cross',
+    theory: 'Same metal. Same second life.',
+    reality:
+      'A sorter can sell the foil with the cans. The buyer can melt the cans and lose most of the foil.',
+    practice:
+      'Oregon found that furnaces set up for cans recover little of the thin foil sold with them. A separate foil collection can send clean sheets to a different furnace.',
+    endpoint:
+      'Sorting rejects can be buried or burned. Only the metal recovered and remelted counts.',
+    trap: 'Thin foil can turn to oxide before the metal reaches the melt. Scrubbing can’t make it thicker.',
+    refs: ['orFurnace', 'depotFoil', 'flfoil', 'ashMetal', 'ashMix'],
+    eu: 'W15010401',
+    next: 'cling',
+  }),
+  cling: entry({
+    name: 'Plastic cling wrap',
+    category: 'Plastic',
+    material: 'Thin plastic food film',
+    keywords:
+      'clingfilm kitchen roll plastic wrap plastic foil food wrap saran clear stretch cling film sandwich wrap glad polyethylene LDPE PVC PVDC frischhaltefolie folia spożywcza spozywcza',
+    hint: 'Do bag drop-offs want cling film?',
+    title: 'Trash the used wrap.',
+    move: 'Keep food wrap out of mixed recycling.',
+    stamp: 'cross',
+    theory: 'It’s plastic. Toss it in with the bags.',
+    reality:
+      'Loose film winds around sorting gear. Even some bag drop-offs turn cling wrap away.',
+    practice:
+      'US Saran Cling Plus uses LDPE. Japan’s Saran Wrap uses PVDC. Some dedicated drop-offs accept clean cling wrap. Food residue can rule it out.',
+    endpoint:
+      'Food-stained film goes with the trash. It can be burned or buried. Washing it won’t give a sorting plant a buyer.',
+    trap: 'Clean pallet wrap has a market. The film you peeled off leftovers has to meet a buyer’s rules for food wrap.',
+    refs: [
+      'usres',
+      'usresMethod',
+      'filmCoalition',
+      'wrapSorter',
+      'wrapRetail',
+      'filmMarket',
+      'foodWrap',
+      'wrapJapan',
+    ],
+    eu: 'W150102',
+    next: 'foil',
   }),
   foilpan: entry({
     name: 'Aluminum food tray',

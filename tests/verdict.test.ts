@@ -35,7 +35,6 @@ test('A default is never a measured rate, impact or an instruction for batteries
       'pod',
       'brush',
       'tube',
-      'lid',
       'pouch',
       'razor',
       'crisptube',
@@ -53,14 +52,29 @@ test('A default is never a measured rate, impact or an instruction for batteries
   }
   assert.equal(
     verdict('foil', material('foil').reports[0], 'yogurt').label,
-    'Landfill',
+    'Not recyclable',
   )
-  assert.notEqual(
-    verdict('foil', material('foil').reports[0], 'foilpan').label,
-    'Landfill',
-  )
+  assert.match(first('foilpan'), />Separate</)
+  for (const id of ['foil', 'lid', 'cling'] as const) {
+    assert.match(first(id), /<b class="bad">Not recyclable<\/b>/)
+    assert.match(first(id), /In ordinary mixed recycling/)
+  }
   assert.match(first('earbuds'), /Take-back/)
   assert.match(first('battery'), /Take-back/)
+})
+test('Household wrap and loose foil do not inherit clean resin or can yields', () => {
+  assert.doesNotMatch(first('cling'), /LDPE film|Dissolution|Mechanical/)
+  assert.match(first('cling', 'pvdc'), /Not recyclable/)
+  assert.doesNotMatch(first('bag'), /Used cling wrap|jam the sorter/)
+  assert.match(first('bag'), /LDPE film/)
+  assert.doesNotMatch(first('foil'), /Formed trays/)
+  const stats = (id: Id, key = 'us') =>
+    renderToStaticMarkup(createElement(Stats, { id, place: country(key) }))
+  assert.match(stats('foil'), />63%<.*Florida sorting model/)
+  assert.match(stats('cling'), /≈1 lb.*sold per 1,000 lb/)
+  assert.match(stats('cling'), /0\.095%/)
+  assert.doesNotMatch(stats('cling', 'PL'), /1,000 lb/)
+  assert.match(stats('foil', 'DE'), /Includes cans/)
 })
 test('Returned aluminum and plastic pods have distinct source records and the same ordinary-bin call', () => {
   assert.equal(scanParts('pod', 'Nespresso')[0], 'alu')

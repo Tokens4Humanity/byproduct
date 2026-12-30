@@ -9,6 +9,7 @@ https://byproduct.io/check/can
 https://byproduct.io/check/carton
 https://byproduct.io/check/cereal
 https://byproduct.io/check/clamshell
+https://byproduct.io/check/cling
 https://byproduct.io/check/crisptube
 https://byproduct.io/check/cup
 https://byproduct.io/check/deodorant
@@ -16,6 +17,7 @@ https://byproduct.io/check/earbuds
 https://byproduct.io/check/eggs
 https://byproduct.io/check/envelope
 https://byproduct.io/check/foam
+https://byproduct.io/check/foil
 https://byproduct.io/check/foilpan
 https://byproduct.io/check/glass
 https://byproduct.io/check/grounds

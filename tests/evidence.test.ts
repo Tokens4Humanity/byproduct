@@ -16,7 +16,7 @@ import {
 import { stories } from '../public/src/stories'
 import { country, places } from '../public/src/rules'
 import { Stats, pct, usa, households } from '../public/src/Stats'
-import { matches } from '../public/src/Materials'
+import { matches, matchingItems } from '../public/src/Materials'
 import {
   intensity,
   kgPerLb,
@@ -55,6 +55,37 @@ test('Search distinguishes Tetra Pak from shipping board, foil from cans and a p
   assert(matches('pizza', 'pizza cardboard'))
   assert(matches('yogurt', 'iogurt'))
   assert(matches('pouch', 'chips'))
+  for (const [id, queries] of Object.entries({
+    foil: [
+      'aluminum foil',
+      'kitchen foil',
+      'aluminium foil',
+      'tin foil',
+      'Alufolie',
+      'folia aluminiowa',
+    ],
+    cling: [
+      'cling film',
+      'plastic wrap foil',
+      'plastic foil',
+      'Saran Wrap',
+      'Frischhaltefolie',
+      'folia spożywcza',
+      'Can I recycle used plastic wrap?',
+    ],
+    foilpan: ['aluminium foil tray', 'foil pans'],
+  })) {
+    for (const query of queries)
+      assert.deepEqual(
+        ids.filter((item) => matches(item, query)),
+        [id],
+        query,
+      )
+  }
+  assert(!matches('cling', 'battery recycling'))
+  assert.deepEqual(matchingItems('foil'), ['foil', 'lid', 'foilpan'])
+  assert.deepEqual(matchingItems('Loose foil'), ['foil'])
+  assert.deepEqual(matchingItems('roll of foil'), ['foil'])
   assert.notEqual(itemMaterial.box, itemMaterial.carton)
   assert.notEqual(itemMaterial.bag, itemMaterial.pouch)
   assert.notEqual(itemMaterial.lid, itemMaterial.can)

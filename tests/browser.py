@@ -181,6 +181,28 @@ def check_scan():
     expect(page.locator(".compare")).to_be_visible()
     expect(page.locator(".compared a")).to_have_attribute("href", "/materials/hdpe")
     click("Check another item")
+    for item, headline in [
+        ("foil", "Loose foil? Trash it."),
+        ("cling", "Trash the used wrap."),
+    ]:
+        file.set_input_files(str(root / f"public/static/images/{item}.webp"))
+        expect(page.locator(".verdict h1")).to_have_text(headline, timeout=130000)
+        expect(page.locator("dialog")).to_have_count(0)
+        expect(page.locator(".finding-label b")).to_have_text("Not recyclable")
+        if item == "cling":
+            click("Edit materials")
+            click("More materials")
+            page.locator(".choose-materials").get_by_role(
+                "button", name="PVDC", exact=True
+            ).click()
+            expect(page.locator(".scan-product")).to_contain_text("PVDC")
+            expect(page.locator(".scan-product")).not_to_contain_text("Plastic film")
+            expect(page.locator(".finding-label b")).to_have_text("Not recyclable")
+            click("Reset")
+            expect(page.locator(".scan-product")).to_contain_text("Plastic film")
+            click("Done")
+        click("Check another item")
+    assert not any("/api/scan" in u for _, u in seen)
     file.set_input_files(
         {"name": "broken.jpg", "mimeType": "image/jpeg", "buffer": b"bad image"}
     )
@@ -269,7 +291,7 @@ def check_world():
 def check_comparisons():
     link("/")
     page.locator(".all").click()
-    expect(page.locator(".item-card")).to_have_count(44)
+    expect(page.locator(".item-card")).to_have_count(46)
     click("Electronics")
     expect(page.locator(".item-card")).to_have_count(4)
     page.get_by_role("searchbox").fill("unlisted scissors")
@@ -565,7 +587,40 @@ def check_periodic():
     expect(page.locator(".finding-label b")).to_have_text("Bad trade")
     page.get_by_role("link", name="Periodic table").click()
     page.locator(".element[data-id=foil]").click()
-    expect(page.locator(".finding-label b")).to_have_text("Landfill")
+    expect(page.locator(".finding-label b")).to_have_text("Not recyclable")
+    expect(page.locator(".ash-test .meter b")).to_have_text(["80%", "51%", "27%"])
+    expect(page.locator("main")).to_contain_text("Loose foil? Trash it.")
+    expect(page.locator("main")).to_contain_text(
+        "Even if it gets sorted, the furnace can burn it away."
+    )
+    page.locator(".ash-test summary").click()
+    expect(page.locator(".ash-test details")).to_contain_text("oxidized")
+    link("/check/foilpan")
+    expect(page.locator(".finding-label b")).to_have_text("Separate")
+    link("/check/cling")
+    expect(page.locator(".finding-label b")).to_have_text("Not recyclable")
+    expect(page.locator(".stat-line")).to_contain_text("1,000 lb")
+    page.locator(".compared a").click()
+    expect(page.locator(".routes button[aria-pressed=true]")).to_contain_text(
+        "Used cling wrap"
+    )
+    expect(page.locator(".finding-label b")).to_have_text("Not recyclable")
+    link("/materials")
+    search = page.get_by_role("searchbox")
+    search.fill("foil")
+    expect(page.locator(".material-table tbody tr")).to_have_count(2)
+    expect(page.locator(".material-table tbody")).not_to_contain_text("LDPE")
+    for query, label in [
+        ("cling", "Used cling wrap"),
+        ("plastic foil", "Used cling wrap"),
+        ("foil tray", "Formed trays"),
+        ("tin foil", "Loose sheets and seals"),
+    ]:
+        search.fill(query)
+        expect(page.locator(".material-table tbody tr")).to_have_count(1)
+        expect(page.locator(".material-table tbody")).to_contain_text(label)
+    page.locator(".material-table tbody a").click()
+    expect(page.locator(".finding-label b")).to_have_text("Not recyclable")
     print(
         "Periodic table, pod and foil verdicts, paired routes and downloads passed.",
         flush=True,
@@ -675,6 +730,8 @@ with sync_playwright() as pw:
             "/",
             "/items",
             "/check/yogurt",
+            "/check/foil",
+            "/check/cling",
             "/check/pizza",
             "/check/tray",
             "/materials",

@@ -45,7 +45,7 @@ function cell(
     r,
     index,
     call: verdict(id, r, pic),
-    href: id === 'foil' ? '/check/lid#comparison' : reportPath(id, index),
+    href: id === 'foil' ? '/check/foil#comparison' : reportPath(id, index),
   }
 }
 export type Cell = ReturnType<typeof cell>
@@ -54,10 +54,10 @@ export const cells = [
   cell('glass', 'glass', 'Glass', 'Bottle remelt'),
   cell(
     'foil',
-    'lid',
+    'foil',
     'Foil',
-    'Loose yogurt lids',
-    'Thin foil can burn away in a smelter.',
+    'Loose foil · mixed bin',
+    'Thin foil can burn away during melting.',
   ),
   cell('steel', 'steel', 'Fe', 'Steel cans'),
   cell('wire', 'cable', 'Cu', 'No. 1 copper scrap', 'Wire to ingot'),

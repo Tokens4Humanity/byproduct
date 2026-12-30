@@ -10,21 +10,52 @@ import {
   axisTitle,
   itemMaterial,
   reportPath,
+  reportMaterial,
 } from './impact'
 import { mass, useUS } from './units'
 import { Relative } from './Comparison'
 import { hasPrep } from './food'
-import { verdict, landfillBasis } from './verdict'
+import { verdict, landfillBasis, isReject } from './verdict'
 
 const cleaning =
   /\b(wash(?:ed|ing)?|rins(?:e|ing|ed)|scrub(?:bing)?|residues?|dirty|clean(?:ing)?)\b/i
 const questionWords =
   /\b(a|an|are|before|do|does|for|have|how|i|in|is|it|left|me|my|need|of|on|recycling|recycle|should|the|to|what|with)\b/g
 
+// An explicit household format must not inherit a clean-resin comparison.
+// Keep broader searches like "foil" open to lids, sheets, trays and wrappers.
+export function kitchenFormat(query: string): Id | undefined {
+  const name = query
+    .toLowerCase()
+    .replace(/[?,!.]/g, ' ')
+    .replace(/^\s*can i /, '')
+    .replace(questionWords, ' ')
+    .replace(/\b(recyclable|used|clean|dirty|rolls?|sheets?|crumpled)\b/g, ' ')
+    .trim()
+    .replace(/\s+/g, ' ')
+  if (
+    /^(?:(?:aluminum|aluminium|kitchen|household|loose|tin) foil|tinfoil|reynolds wrap|alufolie|folia aluminiowa)$/.test(
+      name,
+    )
+  )
+    return 'foil'
+  if (name === 'foil' && !/^\s*foil\s*$/i.test(query)) return 'foil'
+  if (/^(?:(?:aluminum |aluminium )?foil (?:pan|tray)s?)$/.test(name))
+    return 'foilpan'
+  if (
+    /^(?:(?:plastic )?cling(?: ?film| ?wrap)?|plastic (?:food )?wrap(?: foil)?|plastic foil|wrap|saran(?: wrap| cling plus)?|(?:kitchen|food|sandwich) wrap|frischhaltefolie|folia spo[zż]ywcza)$/.test(
+      name,
+    )
+  )
+    return 'cling'
+}
+
 export function itemPath(id: Id, q = '') {
   return '/check/' + id + (hasPrep(id) && cleaning.test(q) ? '?wash=1' : '')
 }
 export function matches(id: Id, query: string) {
+  const exact = kitchenFormat(query)
+  if (exact) return id === exact
   const it = items[id]
   const text = [it.name, it.category, it.material, it.keywords]
     .join(' ')
@@ -68,9 +99,14 @@ export function SearchBox({
     </label>
   )
 }
+export function matchingItems(query: string): Id[] {
+  // A package can contain foil without being a sheet, lid or tray.
+  if (/^\s*foil\s*$/i.test(query)) return ['foil', 'lid', 'foilpan']
+  return ids.filter((id) => matches(id, query))
+}
 export function Finder({ photo }: { photo: () => void }) {
   const [q, set] = useState('')
-  const rows = ids.filter((id) => matches(id, q))
+  const rows = matchingItems(q)
   return (
     <>
       <SearchBox value={q} set={set} />
@@ -101,18 +137,29 @@ export function Materials() {
   const unit = mass(useUS())
   const [q, set] = useState(''),
     [category, choose] = useState('All')
+  const exact = kitchenFormat(q)
+  const found = matchingItems(q)
+  const query = q.trim().toLowerCase()
   const rows = materialIds.flatMap((id) => {
     const m = material(id)
     if (category !== 'All' && category !== m.group) return []
-    const query = q.trim().toLowerCase()
-    const match =
-      [m.name, m.group].some((s) => s.toLowerCase().includes(query)) ||
-      ids.some((x) => itemMaterial[x] === id && matches(x, q))
+    const examples = found.filter((x) => itemMaterial[x] === id)
     return m.reports.flatMap((r, i) => {
+      if (exact && r.format !== exact) return []
+      const name = reportMaterial(id, r)
+      const match =
+        [name, m.group].some((s) => s.toLowerCase().includes(query)) ||
+        examples.some((x) =>
+          r.format
+            ? r.format === x || (x === 'lid' && r.format === 'foil')
+            : !m.reports.some((other) => other.format === x),
+        )
       const call = verdict(id, r)
       return match ||
-        [r.route, r.ruling, call.label].join(' ').toLowerCase().includes(query)
-        ? [{ m, r, call, href: reportPath(id, i) }]
+        [r.route, r.ruling, call.label].some((text) =>
+          (' ' + text.toLowerCase()).includes(' ' + query),
+        )
+        ? [{ name, r, call, href: reportPath(id, i) }]
         : []
     })
   })
@@ -181,11 +228,11 @@ export function Materials() {
           </tr>
         </thead>
         <tbody>
-          {rows.map(({ m, r, call, href }) => (
+          {rows.map(({ name, r, call, href }) => (
             <tr key={href} onClick={() => location.assign(href)}>
               <td>
                 <a href={href} onClick={(e) => e.stopPropagation()}>
-                  {m.name}
+                  {name}
                   <ArrowUpRight size={15} />
                 </a>
                 <small>{r.route}</small>
@@ -207,9 +254,7 @@ export function Materials() {
               <td data-field="Verdict">
                 <strong
                   className={
-                    r.ruling === 'Bad trade' || call.label === 'Landfill'
-                      ? 'worse'
-                      : ''
+                    r.ruling === 'Bad trade' || isReject(call) ? 'worse' : ''
                   }
                 >
                   {call.label}

@@ -24,7 +24,13 @@ import {
   type Here,
 } from './common'
 import { CartonLedger } from './CartonLedger'
-import { Stats, CartonParts, FoilSplit, Endpoints } from './Stats'
+import {
+  Stats,
+  CartonParts,
+  FoilSplit,
+  Endpoints,
+  IncineratorYield,
+} from './Stats'
 import {
   checkBody,
   interpret,
@@ -33,7 +39,13 @@ import {
   validCode,
   type Scan,
 } from './recognition'
-import { estimate, materialName, scanParts, type Piece } from './inference'
+import {
+  estimate,
+  materialName,
+  materialGroup,
+  scanParts,
+  type Piece,
+} from './inference'
 import {
   Composition,
   MaterialEditor,
@@ -61,10 +73,18 @@ export function automaticVerdict(scan: Scan): Checked {
   }
   return { id, review }
 }
+const wrapPlastic = (p: Piece) =>
+  p.id === 'film' || materialGroup(p.id) === 'plastic'
+const sheetMetal = (p: Piece) => p.id === 'alu' || p.id === 'foil'
 export function customResult({ id, review }: Checked) {
   if (id === 'custom') return true
   if (review.pieces) {
     const parts = review.pieces.map((p) => p.id)
+    // Changing the polymer does not turn kitchen wrap into a rigid package.
+    if (id === 'cling' && parts.length && review.pieces.every(wrapPlastic))
+      return false
+    if (id === 'foil' && parts.length === 1 && review.pieces.every(sheetMetal))
+      return false
     if (
       id === 'carton' &&
       parts.includes('board') &&
@@ -192,6 +212,22 @@ export function Verdict({
     source: 'Shape' as const,
   }))
   const pieces = review?.pieces ?? defaults
+  function changeParts(next: Piece[]) {
+    // When the user names the polymer or metal in one sheet, replace its
+    // generic description. Keep distinct materials for multilayer wraps.
+    const last = next.at(-1)
+    if (last && next.length > 1) {
+      if (id === 'foil' && next.every(sheetMetal)) return update?.([last])
+      if (id === 'cling' && next.every(wrapPlastic)) {
+        return update?.(
+          last.id === 'film' || last.id === 'plastic'
+            ? [last]
+            : next.filter((p) => p.id !== 'film' && p.id !== 'plastic'),
+        )
+      }
+    }
+    update?.(next)
+  }
   const fresh =
     id === 'carton' && (review ? !pieces.some((p) => p.id === 'alu') : chilled)
   function setFresh(next: boolean) {
@@ -278,7 +314,7 @@ export function Verdict({
               .filter(Boolean)
               .join(' · ')}
             pieces={pieces}
-            change={(p) => update?.(p)}
+            change={changeParts}
             reset={() => update?.()}
           />
         ) : (
@@ -366,6 +402,8 @@ export function Verdict({
         </section>
         {foil ? (
           <FoilSplit />
+        ) : id === 'foil' || id === 'foilpan' ? (
+          <IncineratorYield />
         ) : id === 'pizza' ? (
           <PizzaSplit />
         ) : id === 'carton' ? (
@@ -409,7 +447,7 @@ export function Verdict({
         id={id}
         fresh={fresh}
         notes={review?.notes}
-        inferred={review ? defaults[0]?.id : undefined}
+        inferred={review ? pieces[0]?.id : undefined}
       />
       <a className="more-item" href={'/check/' + story.next}>
         <Pic id={story.next} />
@@ -556,7 +594,12 @@ const checks: Record<Id, Partial<Record<Trap, string>>> = {
   clamshell: { grease, sleeve, dark },
   pod: { layers },
   crisptube: { layers, coating },
-  foilpan: { grease, coating },
+  foil: {
+    grease: 'Grease can rule out a separate foil collection.',
+    layers: seal,
+  },
+  cling: { grease: 'Used food film belongs in the trash.', layers },
+  foilpan: { grease, coating: 'The coating has to come off before remelting.' },
   cereal: { layers, coating },
   mailer: { layers },
   envelope: {},

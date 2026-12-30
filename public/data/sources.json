@@ -1,4 +1,36 @@
 {
+  "ashMetal": [
+    "Biganzoli et al. · Full-scale incinerator test, 2012",
+    "https://pubmed.ncbi.nlm.nih.gov/22749723/"
+  ],
+  "ashMix": [
+    "Biganzoli & Grosso · Foil mix and ash recovery, 2013",
+    "https://journals.sagepub.com/doi/10.1177/0734242X13493956"
+  ],
+  "foodWrap": [
+    "SC Johnson · Saran Cling Plus ingredients",
+    "https://whatsinsidescjohnson.com/en-us/brands/saran/food-preservation/cling-plus-wrap"
+  ],
+  "wrapJapan": [
+    "Asahi Kasei · Japanese Saran Wrap uses PVDC",
+    "https://www.asahi-kasei.co.jp/saran/global/asahiwrap/english/"
+  ],
+  "wrapSorter": [
+    "Recycle Ann Arbor · Film sorting and cling wrap exclusions",
+    "https://www.recycleannarbor.org/index.php/a-z-recycling-guide/310-plastic-bags-2"
+  ],
+  "wrapRetail": [
+    "Walmart · What select US collection units take",
+    "https://corporate.walmart.com/purpose/sustainability/planet/waste/community-recycling-unit"
+  ],
+  "filmMarket": [
+    "NexTrex · Clean film requirements and exclusions",
+    "https://www.nextrex.com/view/educate"
+  ],
+  "filmCoalition": [
+    "The Recycling Partnership · Film at the sorting plant",
+    "https://recyclingpartnership.org/film-and-flexibles/"
+  ],
   "ny": [
     "NYC Sanitation · Metal, glass, plastic and cartons",
     "https://www.nyc.gov/site/dsny/collection/get-rid-of/metal-glass-plastic-cartons.page"
@@ -248,7 +280,7 @@
     "https://www.mdpi.com/1424-8220/23/8/3917"
   ],
   "flfoil": [
-    "University of Miami · Sorting study, Table 11",
+    "University of Miami · 2018 sorting model, Table 11",
     "https://www.hinkleycenter.org/pdfs/2016-02_celik.pdf#page=38"
   ],
   "orFurnace": [

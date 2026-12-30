@@ -21,7 +21,7 @@ import {
 } from 'lucide-react'
 import { ids, items, type Id } from './catalog'
 import { TableLink } from './PeriodicTable'
-import { verdict, landfillBasis } from './verdict'
+import { verdict, landfillBasis, isReject } from './verdict'
 import { Receipts, Pic } from './common'
 import { batchChemicals, intensity, mass, plantMass, useUS } from './units'
 import {
@@ -32,6 +32,7 @@ import {
   itemMaterial,
   material,
   reportPath,
+  reportMaterial,
   type Report,
   type Axis,
   type MaterialId,
@@ -233,13 +234,18 @@ export function Comparison({
     history.replaceState(null, '', url)
   }
   const r = m.reports[choice] ?? m.reports[0]
+  const routes = m.reports
+    .map((report, i) => ({ report, i }))
+    .filter(
+      ({ report }) => !product || !report.format || report.format === product,
+    )
   const hasMetrics = axes.some(
     (k) => r[k] || r.measurements?.[k] || r.trend?.[k],
   )
   const title = r.heading || 'Recycled vs. new'
   const call = verdict(id, r, product)
   const color =
-    call.label === 'Landfill' || r.ruling === 'Bad trade'
+    isReject(call) || r.ruling === 'Bad trade'
       ? 'bad'
       : r.ruling === 'Lower burden'
         ? 'good'
@@ -271,24 +277,25 @@ export function Comparison({
         <h2>{title}</h2>
         {link && (
           <a href={reportPath(id, choice)}>
-            {m.name}
+            {reportMaterial(id, r)}
             <ArrowUpRight size={17} />
           </a>
         )}
       </div>
       {controls}
       {context && <p className="part-note">{context}</p>}
-      {fixedRoute === undefined && m.reports.length > 1 && (
+      {fixedRoute === undefined && routes.length > 1 && (
         <div className="route-control">
           <h3>{r.heading ? 'Compare routes' : 'Recycling process'}</h3>
           <div className="chips routes" role="group" aria-label="Process">
-            {m.reports.map((o, i) => (
+            {routes.map(({ report: o, i }) => (
               <button
                 key={o.route}
                 onClick={() => chooseRoute(i)}
                 aria-pressed={i === choice}
               >
                 <ProcessIcon name={o.route} />
+                {id === 'ldpe' && !o.format ? 'LDPE · ' : ''}
                 {o.route}
                 {o.ruling === 'Bad trade' && (
                   <span className="risk-dot" aria-label="Bad trade" />

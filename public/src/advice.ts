@@ -241,9 +241,9 @@ export function advice(
     )
   if (has('foil'))
     return useRoute(
-      'Check for a foil collection route.',
-      'Light foil can miss the metal sorter. Can statistics won’t tell you the yield.',
-      ['foilTrays', 'foil'],
+      'Loose foil? Trash it.',
+      'Even if it gets sorted, the furnace can burn it away.',
+      ['orFurnace', 'depotFoil'],
     )
   if (has('glass'))
     return useRoute(
@@ -327,6 +327,10 @@ export const details: Record<Component, Detail> = {
     icon: 'hdpe',
     note: 'HDPE resin after separation. A different part may carry the mark.',
     report: 'hdpe',
+  },
+  pvdc: {
+    icon: 'liner',
+    note: 'PVDC is a barrier plastic. Clean polyethylene recycling figures do not cover it.',
   },
   pvc: {
     icon: 'pvc',

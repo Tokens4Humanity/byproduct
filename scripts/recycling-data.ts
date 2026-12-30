@@ -4,6 +4,7 @@ import {
   axes,
   percent,
   reportPath,
+  reportMaterial,
   unitFor,
   type Report,
   type Axis,
@@ -65,7 +66,7 @@ export function records() {
       return {
         family: m.group,
         material_id: id,
-        material: m.name,
+        material: reportMaterial(id, r),
         process: r.route,
         example: tile ? tile.symbol + ' · ' + tile.process : '',
         comparison: r.heading || 'Recycled vs. new',

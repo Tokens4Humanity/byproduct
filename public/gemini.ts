@@ -12,8 +12,9 @@ ITEM: Match the catalog by physical object, regardless of flavor or brand. Use o
 - Drink, plant milk, juice or broth in folded paperboard with or without a screw cap = carton. Check the folded corners for the package maker. A molded milk jug = jug.
 - Thin folding board with an inner bag = cereal. Corrugated shipping carton = box.
 - Yogurt tub = yogurt. A separate or close-up peel-off foil seal = lid, even if branded with a food. A molded plastic underside alone = other, never a foil lid.
+- A sheet, roll or crumpled ball of kitchen aluminum foil = foil. A shaped foil roasting pan = foilpan. Clear kitchen cling film or Saran wrap = cling. A silver-lined snack packet = pouch. Distinguish the wrap itself from a wrapped product.
 - Form sharps is medical needles or lancets only. Disposable shaving razors = razor, form none. Never treat a pressure can as a drink can. Distinguish a plant pot from trimmings.
-PROFILE: For a beverage carton use gable if tent-shaped with a raised ridge, brick for a sealed rectangular top with folded corners. Use seal for a close view of only foil, base for only an embossed plastic base, otherwise standard. Set cap if a plastic screw cap or spout is present.
+PROFILE: For a beverage carton use gable if tent-shaped with a raised ridge, brick for a sealed rectangular top with folded corners. Use seal for a close view of only a peel-off seal, base for only an embossed plastic base, otherwise standard. Set cap if a plastic screw cap or spout is present.
 FORM: Use the special object or hazard if applicable, otherwise none.
 MATERIALS: For catalog items leave empty. The app supplies their materials. For other, infer up to five typical materials, including hidden layers, fittings, batteries or wiring. Exclude contents and surroundings.
 Catalog: ${names}.`
