@@ -3,7 +3,7 @@
 Medians and ranges are judgement, set from the numbers in results/events.json. The reason sits beside each one.
 """
 import json
-from events import EXT, OECD, add, group, last, load, span
+from events import EXT, OECD, group, last, load, span
 from fetch import HERE
 
 T = {}

@@ -94,6 +94,21 @@ def study(s, ev, base=None):
     return out
 
 
+def trend_study(s, ev, n=12):
+    """Rerouted shares over n months if each group had kept its straight-line trend from the 24 months before the baseline ended."""
+    fit = span(add(ev['base'], -12), 24)
+    first = 24 + next(i for i in range(48) if add(add(ev['base'], 12), i) == ev['start'])
+    def gap(series):
+        y = [series.get(m, 0) for m in fit]
+        mx, my = 11.5, sum(y) / 24
+        slope = sum((i - mx) * (v - my) for i, v in enumerate(y)) / sum((i - mx) ** 2 for i in range(24))
+        return sum(series.get(add(fit[0], i), 0) - max(0, my + slope * (i - mx)) for i in range(first, first + n))
+    cut, ext, inner = group(s, ev['cut']), group(s, 'EXT'), group(s, 'INT')
+    other = {m: v - cut.get(m, 0) for m, v in ext.items()}
+    lost = -gap(cut)
+    return dict(lost=round(lost), share_other_extra_eu_pct=round(100 * gap(other) / lost), share_inside_eu_pct=round(100 * gap(inner) / lost))
+
+
 def placebo_dates(series, lo, hi, avoid=STARTS):
     """The same ratio at every start month whose baseline year and window contain no restriction."""
     months, ratios = sorted(m for m in series if series[m]), {}
@@ -158,6 +173,16 @@ def main():
     out['inside_eu_2026_months_1_4_pct'] = pct(group(s, 'INT'), '2026-06', '2025-05', 0, 4)
     out['polymers_2026_change_pct_months_1_5'] = {c: pct(group(data['EU27_2020', c], 'EXT'), '2026-06', '2025-05', 0, 5) for c in ('391510', '391520', '391530', '391590')}
     out['other_baseline'] = {k: study(s, EVENTS[k], b) for k, b in (('china_2018', '2015-07'), ('basel_2021', '2019-01'), ('turkiye_2021', '2019-07'), ('consent_2026', '2024-05'))}
+    out['straight_line_trend'] = {k: trend_study(s, EVENTS[k], n) for k, n in (('china_2018', 12), ('basel_2021', 12), ('consent_2026', 4))}
+    out['first_12_months'] = {}
+    for k in ('china_2018', 'basel_2021'):
+        for label, study_ in (('plan', out['events'][k]['windows']), ('other_baseline', out['other_baseline'][k])):
+            w = [study_[x] for x in ('1-3', '4-6', '7-12')]
+            add_up = lambda f: sum(x[f] for x in w)
+            out['first_12_months'][f'{k}_{label}'] = dict(lost=add_up('lost'), other_extra_eu_pct=round(100 * add_up('gain_other_extra_eu') / add_up('lost')),
+                                                          inside_eu_pct=round(100 * add_up('gain_inside_eu') / add_up('lost')), left_pct=round(100 * add_up('left_recorded_trade') / add_up('lost')))
+    # Second count: adding up the 27 members should give the EU row
+    out['members_vs_eu_row_largest_gap_pct'] = max(round(100 * abs(sum(data[r, '3915'][EXT].get(m, 0) for r in MEMBERS) / s[EXT][m] - 1), 2) for m in s[EXT] if s[EXT][m])
     # Ports: does trade to the Netherlands and Belgium, the big container ports, move differently from trade to other members?
     out['ports_pct_months_1_4'] = {}
     for k in ('china_2018', 'basel_2021', 'consent_2026'):

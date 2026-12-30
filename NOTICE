@@ -54,6 +54,9 @@ byproduct. No endorsement or certification is implied.
 Source for the EU statistical extract, Eurostat, 2024 observations.
 The project selected rows, retained status flags and calculated its own
 displays. See docs/SOURCES.md and public/data/sources.json.
+Monthly scrap trade in research/export-ban: Eurostat, Comext DS-045409,
+release of 16 December 2026, with the project's own sums. Importer ratios
+there are calculated from UN Comtrade, which is not redistributed.
 
 Software, fonts and model assets
 The OpenAI CLIP model is used through Xenova/clip-vit-base-patch32,

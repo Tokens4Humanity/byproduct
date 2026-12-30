@@ -797,6 +797,50 @@
    }
   }
  },
+ "straight_line_trend": {
+  "china_2018": {
+   "lost": 1594653,
+   "share_other_extra_eu_pct": 31,
+   "share_inside_eu_pct": -4
+  },
+  "basel_2021": {
+   "lost": 190601,
+   "share_other_extra_eu_pct": -102,
+   "share_inside_eu_pct": 254
+  },
+  "consent_2026": {
+   "lost": 290639,
+   "share_other_extra_eu_pct": 0,
+   "share_inside_eu_pct": 19
+  }
+ },
+ "first_12_months": {
+  "china_2018_plan": {
+   "lost": 1641636,
+   "other_extra_eu_pct": 40,
+   "inside_eu_pct": 6,
+   "left_pct": 54
+  },
+  "china_2018_other_baseline": {
+   "lost": 1582644,
+   "other_extra_eu_pct": 49,
+   "inside_eu_pct": 11,
+   "left_pct": 40
+  },
+  "basel_2021_plan": {
+   "lost": 362606,
+   "other_extra_eu_pct": 2,
+   "inside_eu_pct": 116,
+   "left_pct": -18
+  },
+  "basel_2021_other_baseline": {
+   "lost": 515163,
+   "other_extra_eu_pct": 25,
+   "inside_eu_pct": 60,
+   "left_pct": 14
+  }
+ },
+ "members_vs_eu_row_largest_gap_pct": 0.0,
  "ports_pct_months_1_4": {
   "china_2018": {
    "to_NL_and_BE": 12.1,
