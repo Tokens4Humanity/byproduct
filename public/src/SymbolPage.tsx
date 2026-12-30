@@ -238,7 +238,7 @@ export function SymbolPage({
             <Steps shares={promise} theory />
           </div>
         </section>
-        <section className="practice" key={place.region + run}>
+        <section className="practice">
           <h2>
             Practice
             <button
@@ -250,7 +250,7 @@ export function SymbolPage({
               <RotateCcw size={19} />
             </button>
           </h2>
-          <Practice shares={shares} />
+          <Practice key={place.region + run} shares={shares} />
         </section>
       </div>
       <div className="split symbol-market">

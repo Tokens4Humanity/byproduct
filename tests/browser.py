@@ -668,7 +668,9 @@ def check_symbol():
     # A number only appears once its arrow has drained to it. The clock of every
     # animation is moved by hand, so a slow machine sees the same frames.
     settle()
-    page.get_by_role("button", name="Replay from theory to practice").click()
+    replay = page.get_by_role("button", name="Replay from theory to practice")
+    replay.press("Enter")
+    expect(replay).to_be_focused()
     page.mouse.move(0, 0)
     frames = []
     for moment in range(0, 4000, 100):
