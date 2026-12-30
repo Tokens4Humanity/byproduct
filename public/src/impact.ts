@@ -574,7 +574,7 @@ export const materials = {
           'CE Delft (2021), Tables 8 and 10. The Dutch model sends 30.2% paper, 23.6% plastic and 2.4% aluminum to rejects. It credits the recovered pulp and coal displaced by burning rejects. A regular incinerator earns much less credit.',
         quality:
           'The model mixes chilled and shelf-stable cartons. The pulp yield is an average across both.',
-        refs: ['nlClimate', 'nlPilot', 'depotModel', 'drink'],
+        refs: ['nlClimate', 'nlPilot', 'depotModel', 'orCupCost', 'drink'],
       },
       asepticMarket(true),
       asepticMarket(false),
@@ -604,7 +604,7 @@ export const materials = {
         'Extra refining frees the paper. A fifth still misses the cut.',
         'The refiner separates layers mechanically.',
         'Bilek et al. (2021). A lab refiner recovered 79.6% of the input mass as fiber from shredded cups at 4% solids. The electricity shown covers a single pass. Recovery was 72.3% at 2% solids.',
-        ['laminate', 'cupnew', 'fiberLab', 'depotModel'],
+        ['laminate', 'cupnew', 'fiberLab', 'depotModel', 'orCupCost'],
         {
           loss: 20.4,
           lossBasis: 'of cup stock',

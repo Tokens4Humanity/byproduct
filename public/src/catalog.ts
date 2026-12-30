@@ -66,12 +66,12 @@ export const items: Record<Id, Item> = {
     material: 'Plastic tub + peel-off seal',
     keywords: 'yoghurt skyr dairy pot greek yogurt iogurt jogurt PP 5 PS 6',
     practice:
-      'A rigid tub and a flexible lid sort differently. Pull off the seal and any paper sleeve. The plastic may be PP, PS or another resin.',
+      'Peel off the foil and paper sleeve. France’s Citeo found that aluminum left with PP costs more to process and can leave metal specks in the recycled plastic. Check the tub for PP or PS.',
     endpoint:
       'Sorted PP can become pellets for new products. A lost lid can join the sorting residue even if the tub is recovered.',
     trap: 'No need to lick the lid. Scrape the cup empty. A shiny seal can be foil or metallized plastic. Look for ALU 41 and the code on the base.',
     eu: 'W150102',
-    refs: ['foil', 'de', 'mrf'],
+    refs: ['ppSeal', 'foil', 'de', 'mrf'],
   },
   lid: {
     name: 'Yogurt lid',
@@ -79,12 +79,12 @@ export const items: Record<Id, Item> = {
     material: 'Aluminum foil if marked ALU 41',
     keywords: 'aluminium metal foil seal peel off iogurt wieczko',
     practice:
-      'A loose, thin seal can slip through a screen. Attached to a tub, it may follow the plastic. Metal separators also respond to size and shape.',
+      'Loose foil can slip through a screen. Leave it stuck to a PP tub and metal can end up in the recycled plastic.',
     endpoint:
       'Captured foil can be remelted. A can recovery figure cannot tell us how much foil survives sorting and melting.',
     trap: 'Peel the seal off. Check for ALU 41. Silver plastic film and bonded layers need separate guidance.',
     eu: 'W15010401',
-    refs: ['foil', 'de', 'epa'],
+    refs: ['ppSeal', 'foil', 'de', 'epa'],
   },
   can: {
     name: 'Aluminum can',

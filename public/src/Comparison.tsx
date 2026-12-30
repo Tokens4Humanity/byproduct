@@ -12,7 +12,7 @@ import {
 } from 'lucide-react'
 import { ids, items } from './catalog'
 import { Receipts, Pic } from './common'
-import { batchChemicals, intensity, mass, useUS } from './units'
+import { batchChemicals, intensity, mass, plantMass, useUS } from './units'
 import {
   axes,
   axisTitle,
@@ -250,8 +250,23 @@ export function Comparison({
         {r.measurements?.cost?.kind === 'depot' && (
           <p>
             Oregon modeled depot operations separately using 2022 Canadian
-            compensation rates. This covers one step. The full cost comparison
-            is unknown.
+            compensation rates. The full processing cost is unknown.
+          </p>
+        )}
+        {r.refs.includes('depotFoil') && (
+          <p>
+            Switch foil from drop-off to curbside? Oregon modeled about{' '}
+            {plantMass(50, us)} more metal reaching a suitable buyer per year.
+            Both routes need a specialist smelter. The cost difference was
+            smaller than the uncertainty in the model.
+          </p>
+        )}
+        {r.refs.includes('orCupCost') && (
+          <p>
+            Oregon modeled about {plantMass(1500, us)} more paper sold per year
+            with curbside collection of coated cartons and cups. Direct spending
+            rose. The estimated benefits of replacing virgin fiber outweighed
+            it, but the cost difference was within the model’s uncertainty.
           </p>
         )}
         {(!hasMetrics ||

@@ -17,6 +17,8 @@ The [register](../public/data/sources.json) contains the public reports, table l
 
 ## Recycling versus production
 
+The [Oregon scenario model](https://www.oregon.gov/deq/recycling/Documents/RMAModeling.pdf#page=6) combines direct spending and revenue with monetized impacts, in 2021 dollars per year of full operation. S23 vs. S21 (pp. 52–53) adds about 50 US short tons of properly marketed metal through curbside foil collection instead of depots. Both scenarios assume specialized processing. S03 vs. S02 (pp. 34–35) adds about 1,500 short tons of paper by collecting coated cartons and cups. Both modeled changes in net cost are smaller than the uncertainty. For the reason to separate foil from a tub, see Citeo's account of losses, added costs and metal inclusions in PP (`ppSeal`).
+
 | Data | Boundary |
 | --- | --- |
 | Uekert et al. (2023), supporting information tables S1–13 and S27 (`polyData`) | Modeled resin production. Each row uses energy, GHG, minimum selling price, potential human toxicity and yield. Chemical inputs are separate from toxicity. The boundary excludes collection and sorting. |
