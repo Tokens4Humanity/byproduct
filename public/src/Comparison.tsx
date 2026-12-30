@@ -460,7 +460,7 @@ export function MaterialPage({ id }: { id: MaterialId }) {
           <ArrowLeft size={17} />
           All materials
         </a>
-        <TableLink />
+        <TableLink compact />
       </div>
       <h1>{m.name}</h1>
       <Comparison id={id} />

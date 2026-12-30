@@ -495,12 +495,17 @@ article a,
 .item-card svg {
   color: #727d8a;
 }
-.further {
+.discover {
   padding: 38px 0 58px;
   border-top: 1px solid var(--line);
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 38px;
+  grid-template-columns: 48% 1fr;
+  align-items: center;
+  gap: 5%;
+}
+.further {
+  display: grid;
+  gap: 20px;
 }
 .further > a {
   display: flex;
@@ -508,8 +513,9 @@ article a,
   gap: 22px;
 }
 .further img {
-  width: 30%;
-  height: 144px;
+  width: 24%;
+  max-width: 137px;
+  height: 91px;
   border-radius: 13px;
   object-fit: cover;
 }
@@ -1504,9 +1510,6 @@ td .loss {
     grid-template-columns: 1.6fr 1fr;
     gap: 4%;
   }
-  .further img {
-    height: 126px;
-  }
   .further > a {
     gap: 16px;
   }
@@ -1579,16 +1582,11 @@ td .loss {
   .item-card img {
     height: 100px;
   }
-  .further {
-    gap: 25px;
-  }
-  .further > a {
-    align-items: flex-start;
-    flex-direction: column;
+  .discover {
+    gap: 3%;
   }
   .further img {
-    width: 100%;
-    height: 180px;
+    height: 74px;
     object-position: 50% 62%;
   }
   .watch-grid {
@@ -1899,11 +1897,14 @@ td .loss {
   .preview {
     height: 160px;
   }
-  .further {
+  .discover {
+    grid-template-columns: 1fr;
+    gap: 24px;
     padding: 26px 0 36px;
   }
   .further img {
-    height: 145px;
+    height: 91px;
+    width: 30%;
   }
   .watch-details {
     margin-top: 32px;
@@ -1999,18 +2000,6 @@ td .loss {
   }
   .item-card > div {
     font-size: 14px;
-  }
-  .further {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-  .further > a {
-    flex-direction: row;
-    align-items: center;
-  }
-  .further img {
-    height: 110px;
-    width: 30%;
   }
   .further h3 {
     font-size: 17px;

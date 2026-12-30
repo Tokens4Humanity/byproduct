@@ -635,7 +635,11 @@ def check_periodic():
     click("Capsule")
     expect(page.locator(".finding-label b")).to_have_text("Landfill")
     link("/materials")
-    press(page.get_by_role("link", name="Periodic table"))
+    preview = page.get_by_role("link", name="Periodic table")
+    expect(preview).to_be_in_viewport(ratio=1)
+    expect(preview).to_contain_text("Open table")
+    # The preview itself should open the full chart in a single click.
+    press(preview.locator(".periodic-preview"))
     expect(page.locator(".element")).to_have_count(36)
     expect(page.locator(".element[data-id=hdpe]").first).to_contain_text("−78%")
     expect(page.locator(".element[data-id=hdpe]").last).to_contain_text("+89%")
@@ -656,7 +660,8 @@ def check_periodic():
         "Dissolution"
     )
     expect(page.locator(".finding-label b")).to_have_text("Bad trade")
-    press(page.get_by_role("link", name="Periodic table"))
+    expect(preview).to_be_in_viewport(ratio=1)
+    press(preview)
     press(page.locator(".element[data-id=foil]"))
     expect(page.locator(".finding-label b")).to_have_text("Not recyclable")
     expect(page.locator(".ash-test .meter b")).to_have_text(["80%", "51%", "27%"])
@@ -853,10 +858,22 @@ with sync_playwright() as pw:
             "/materials",
             "/materials/paper",
             "/materials/periodic",
+            "/methods",
             "/landfills",
             "/check/carton",
         ]:
             link(path)
+            if path in ("/", "/materials", "/materials/paper", "/methods"):
+                card = page.get_by_role("link", name="Periodic table")
+                expect(card).to_have_attribute("href", "/materials/periodic")
+                expect(card.locator(".periodic-preview > span")).to_have_count(36)
+                assert card.evaluate("""link => {
+                    const box = link.getBoundingClientRect()
+                    const grid = link.querySelector('.periodic-preview').getBoundingClientRect()
+                    return box.height >= 48 && grid.width >= 48 && grid.height >= 32 &&
+                        grid.left >= box.left && grid.right <= box.right &&
+                        grid.top >= box.top && grid.bottom <= box.bottom
+                }"""), path
             shot(str(w) + "-" + (path[1:].replace("/", "-") or "home"))
         print("Width passed", w, flush=True)
     assert not problems, problems

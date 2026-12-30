@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { ArrowLeft, Download, FileSpreadsheet, Table2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Download, FileSpreadsheet } from 'lucide-react'
 import { Pic, Receipts } from './common'
 import { cells, colors, delta, compactOrder, type Cell } from './periodic'
 import { materialIds, material } from './impact'
@@ -7,11 +7,31 @@ import { landfillBasis, isReject } from './verdict'
 
 const path = '/materials/periodic'
 export const tableImage = '/images/periodic-table.png'
-export function TableLink() {
+export function TableLink({ compact = false }: { compact?: boolean }) {
   return (
-    <a className="periodic-link" href={path}>
-      <Table2 size={19} />
-      Periodic table
+    <a
+      className={compact ? 'periodic-link compact' : 'periodic-link'}
+      href={path}
+    >
+      <span className="periodic-preview" aria-hidden="true">
+        {cells.map(({ href, symbol, r }) => (
+          <span key={href} className={colors[r.ruling]}>
+            {!compact && symbol}
+          </span>
+        ))}
+      </span>
+      {compact ? (
+        <>
+          Periodic table <ArrowRight size={18} />
+        </>
+      ) : (
+        <span className="periodic-invite">
+          The Periodic Table <b>of Recycling</b>
+          <span>
+            Open table <ArrowRight size={20} />
+          </span>
+        </span>
+      )}
     </a>
   )
 }

@@ -31,7 +31,7 @@ import {
   itemPath,
 } from './Materials'
 import { Landfills } from './Landfills'
-import { Periodic } from './PeriodicTable'
+import { Periodic, TableLink } from './PeriodicTable'
 import { Methods } from './Methods'
 import { normalize, REPO } from './routes'
 import type { Scan } from './recognition'
@@ -355,33 +355,36 @@ function Home({
         </div>
         <Cards rows={examples} home />
       </section>
-      <section className="further">
-        <a href="/materials/pet?route=enzymatic">
-          <img
-            src="/images/bottle.webp"
-            loading="lazy"
-            alt="Crushed PET water bottle"
-          />
-          <div>
-            <h3>More CO₂ than new plastic?</h3>
-            <span>
-              Compare processes <ArrowRight size={16} />
-            </span>
-          </div>
-        </a>
-        <a href="/landfills">
-          <img
-            src="/watch/fairless-1.png"
-            loading="lazy"
-            alt="Satellite image of Fairless Landfill"
-          />
-          <div>
-            <h3>Where did the rejects go?</h3>
-            <span>
-              Watch the landfills <ArrowRight size={16} />
-            </span>
-          </div>
-        </a>
+      <section className="discover">
+        <TableLink />
+        <div className="further">
+          <a href="/materials/pet?route=enzymatic">
+            <img
+              src="/images/bottle.webp"
+              loading="lazy"
+              alt="Crushed PET water bottle"
+            />
+            <div>
+              <h3>More CO₂ than new plastic?</h3>
+              <span>
+                Compare processes <ArrowRight size={16} />
+              </span>
+            </div>
+          </a>
+          <a href="/landfills">
+            <img
+              src="/watch/fairless-1.png"
+              loading="lazy"
+              alt="Satellite image of Fairless Landfill"
+            />
+            <div>
+              <h3>Where did the rejects go?</h3>
+              <span>
+                Watch the landfills <ArrowRight size={16} />
+              </span>
+            </div>
+          </a>
+        </div>
       </section>
     </main>
   )

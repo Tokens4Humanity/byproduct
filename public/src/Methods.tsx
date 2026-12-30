@@ -1,19 +1,20 @@
 import { useUS, plantMass } from './units'
 import { Receipts, TextLink } from './common'
 import { REPO } from './routes'
+import { TableLink } from './PeriodicTable'
 export function Methods() {
   const us = useUS()
   return (
     <main className="wrap sub methods">
-      <h1>Show me the receipts.</h1>
-      <p className="lead">
-        What we count, what gets lost and who paid for the study.
-      </p>
-      <p>
-        <a className="textlink" href="/materials/periodic">
-          The Periodic Table of Recycling
-        </a>
-      </p>
+      <div className="guide-call">
+        <div>
+          <h1>Show me the receipts.</h1>
+          <p className="lead">
+            What we count, what gets lost and who paid for the study.
+          </p>
+        </div>
+        <TableLink />
+      </div>
       <div className="evidence-list">
         <details>
           <summary>What counts as recycled?</summary>
