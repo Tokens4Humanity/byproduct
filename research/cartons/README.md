@@ -2,13 +2,13 @@
 
 **In the nine countries we could work out, between 4 and 64 g of every 100 g of used long-life carton comes back as usable material. Japan returns about 2 g of its foil-lined packs. The middle estimate is about half to three quarters of the reported rate, and a quarter of it in Italy.**
 
-Two inputs were corrected after an independent review. [The old and new figures](#corrected-after-an-independent-review) are below.
+Two inputs were corrected after a second check. [The old and new figures](#corrected-after-a-second-check) are below.
 
 Who can use this:
 
 - **Someone at the bin.** Empty the carton and use the local carton route. Collection is where most is lost in most countries.
 - **A maker choosing a package.** Only Japan reports packs with foil apart: 2 g back, against 19 g without. Elsewhere one rate covers both types, so we cannot tell which does better.
-- **A regulator.** Getting more cartons to a mill has the most to give in eight of nine countries. Italy is the closest, at 15 g against 12 g for losing less fiber. In Belgium fiber yield comes first. A plant for the leftover plastic and aluminum never comes first. Before setting a target, ask for one number: what a delivered bale really contains.
+- **A regulator.** Getting more cartons to a mill has the most to give in eight of nine countries. Italy is the closest, at 15 g against 12 g for losing less fiber. In Belgium fiber yield comes first. A plant for the leftover plastic and aluminum never comes first. In five of the nine countries the number to ask for before setting a target is what a delivered bale really contains.
 
 ![Reported recycling rate against the grams that come back from 100 g of carton in nine countries](countries.svg)
 
@@ -22,7 +22,7 @@ Grams back from 100 g of clean, dry carton sold. Middle, with the 5th to 95th pe
 
 | Country | Reported | Chilled | Long-life | Fiber | Plastic | Aluminum | Number worth asking for |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Belgium | 80% | 57 (50–66) | 56 (49–64) | 43 (37–51) | 10 (8–13) | 2.2 (1.7–2.7) | Fiber lost at the mill |
+| Belgium | 80% | 57 (50–66) | 56 (49–64) | 43 (37–51) | 10 (8–13) | 2.2 (1.7–2.7) | A tie: fiber lost at the mill, or cartons sold outside the scheme |
 | Germany | 70% | 39 (33–45) | 38 (32–44) | 30 (26–35) | 6.5 (3.5–10.2) | 1.4 (0.7–2.2) | Plastic and aluminum recycled |
 | Netherlands | 51% | 39 (34–45) | 37 (32–43) | 31 (26–38) | 5.0 (0.5–9.1) | 1.0 (0.1–1.9) | Dirt in the bales |
 | France | 57% | 36 (29–45) | 35 (28–43) | 30 (23–37) | 4.5 (3.3–5.9) | 0.9 (0.7–1.3) | Dirt in the bales |
@@ -34,7 +34,7 @@ Grams back from 100 g of clean, dry carton sold. Middle, with the 5th to 95th pe
 
 Fiber, plastic and aluminum are for the long-life carton. The Japanese rate covers packs without foil only. For foil packs it was 3.4% in FY2022.
 
-The last column holds one input at its middle and asks how much narrower the range gets. Bale dirt wins in five countries. Fiber loss at the mill wins in Belgium, Japan and Italy, and in Italy that means ordinary paper mills. In Germany it is the plastic and aluminum left after the mill. Belgium is the close call: fiber yield cuts the range by 22%, the share of cartons sold outside the packaging scheme by 21%.
+The last column holds one input at its middle and asks how much narrower the range gets. Bale dirt wins in five countries. Fiber loss at the mill wins in Japan and Italy, and in Italy that means ordinary paper mills. In Germany it is the plastic and aluminum left after the mill. In Belgium two inputs tie at about 20%: fiber yield, and the share of cartons sold outside the packaging scheme.
 
 [countries-results.json](countries-results.json) holds every segment.
 
@@ -86,9 +86,9 @@ The test has limits. It is one mill, in 2013, with batches of 3 to 5 t. Its auth
 
 We did not tune the headline to any of these tests. With Vienna's dirt, the German middle would move from 34.5 to 37 g.
 
-## Corrected after an independent review
+## Corrected after a second check
 
-The first version misread two sources. An independent review found both, and we checked them in the originals. **The corrections came after we had opened all three tests above, the mill test included.** They do not come from its numbers, but we knew them.
+The first version misread two sources. A second check found both, and we confirmed them in the originals. **The corrections came after we had opened all three tests above, the mill test included.** They do not come from its numbers, but we knew them.
 
 1. **Fiber yield, low end.** We used 59% from CE Delft (table 10, p. 28). That figure is a 73.5% sorting yield times an 81% pulping yield. Our ledger starts from delivered cartons, so it counted the sorting loss twice in every country. The low end is now 72.6%, untreated board in the 2026 laboratory study. The middle and high end did not change.
 2. **Belgian deduction.** We called it unknown. The same page gives 16,793 t before corrections and 11,924 t after, so 29% was taken off. We had allowed up to 31% more to come off. We now allow up to 13%, which brings the total to 38%, the worst Dutch figure. This also raises the best delivery level in the table of gains from 66 to 73%.

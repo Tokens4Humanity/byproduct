@@ -224,11 +224,18 @@ def levers():
 
 ASK = {
     "yield": "fiber lost at the mill",
+    "members": "cartons sold outside the packaging scheme",
     "yield_ordinary": "fiber lost in ordinary paper mills",
     "dirt": "dirt and moisture in the bales",
     "residue": "plastic and aluminum recycled after the mill",
     "treated_kt": "plastic and aluminum recycled after the mill",
 }
+
+
+def ask(narrowing):
+    """The input that narrows the range most. Two within two points are a tie: the draw decides."""
+    (first, a), (second, b) = list(narrowing.items())[:2]
+    return ASK[first] + (f", tied with {ASK[second]}" if a - b < 2 else "")
 
 
 def rerun(codes, n, fiber=None, belgium=None, dirt=None):
@@ -270,7 +277,7 @@ def extract(results):
         gain = {k: results["levers"]["gain"][code][k] for k in ("delivery", "yield", "residue")}
         lever = max(gain, key=gain.get)
         out[code] = {k: r[k] for k in ("name", "period", "reported", "counts", "refs")} | {
-            "ask": ASK[next(iter(r["long"]["narrowing"]))],
+            "ask": ask(r["long"]["narrowing"]),
             "lever": [lever, gain[lever]],
             "note": DATA["countries"][code].get("note", ""),
             "milltest": round(results["with_pilot_yield"][code][1] - r["long"]["back"][1], 1),

@@ -53,7 +53,7 @@
     }
   },
   "before_correction": {
-    "note": "The two inputs as they stood until an independent review found them misread.",
+    "note": "The two inputs as they stood until a second check found them misread.",
     "yield": [0.59, 0.8, 0.97],
     "BE_extra_dirt": [0.69, 1.0]
   },
