@@ -70,11 +70,11 @@ We wrote [predictions](PREDICTIONS.md) before opening each source.
 | Citeo, 37 French bale checks, 2025 | Items that are not drink cartons | 10% (5–15) | 13.1% | Hit |
 | TU Wien, Vienna, 2025 | Moisture and dirt in separately collected cartons | 28% (19–35) | 23.0% and 22.7% | Hit |
 | Citeo | Moisture, food and stray items together | 21% (6–36) | Not reported | No test |
-| Wageningen and Aachen, six batches at one German mill, 2013 | Fiber out per fiber in | 79% (65–91) | 77, 85, 85, 86, 87 and 99.5% | **Miss** |
+| Wageningen and Aachen, five batches at one German mill, 2013 | Fiber out per fiber in | 79% (65–91) | 77, 85, 86, 87 and 99.5% | **Miss** |
 | TU Wien | Fiber share by carton type | 72% and 78% | Not reported | No test |
 | Berlin case study, 2025 | Material returned in Germany | 37% (30–44) | Not opened | No test |
 
-Both hits test the dirt. **The mill test is a miss, and it matters.** We asked for nine in ten batches inside our range and got five of six. Five of the six also beat our middle. So our fiber yield is probably too low.
+Both hits test the dirt. **The mill test is a miss, and it matters.** We asked for nine in ten batches inside our range and got four of five. Four of the five also beat our middle. So our fiber yield is probably too low.
 
 With the mill test's yields instead of ours, the middle rises from 36 to 39 g in Germany, 35 to 39 g in the Netherlands, 48 to 52 g in Belgium and 33 to 37 g in France. It rises by less than 3 g elsewhere. Every new middle stays inside the published range and below the reported rate. The website says so too. The code keeps this as `with_pilot_yield`.
 
@@ -128,7 +128,7 @@ The French, Canadian and Brazilian figures come from industry groups or a carton
 
 ## Limits
 
-- **The mill is borrowed.** Fiber yield comes from Dutch studies and a laboratory for every country. This is the biggest weakness. The one mill test we found suggests it is too low by about 6 points. We found no mill that publishes pulp out per tonne of cartons in.
+- **The mill is borrowed.** Fiber yield comes from Dutch studies and a laboratory for every country. This is the biggest weakness. The one mill test we found suggests it is too low by about 7 points. We found no mill that publishes pulp out per tonne of cartons in.
 - Most countries publish one rate for all cartons. We apply it to chilled and long-life alike. Only Japan reports them apart.
 - Inputs are drawn independently. If dirty bales also give less fiber, the low end is too high.
 - Aluminum is counted as back when it leaves inside a plastic product. Very little returns as metal.

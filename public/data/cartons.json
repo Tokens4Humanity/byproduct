@@ -204,7 +204,7 @@
     "yield",
     8.1
    ],
-   "milltest": 4.3,
+   "milltest": 4.4,
    "fresh": {
     "back": [
      38.3,
@@ -769,7 +769,7 @@
     "delivery",
     24.5
    ],
-   "milltest": 1.9,
+   "milltest": 2.0,
    "fresh": {
     "back": [
      16.0,
