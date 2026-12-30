@@ -21,6 +21,31 @@ Product database © Open Food Facts contributors, Open Database License 1.0.
 Individual contents are available under the Database Contents License.
 https://world.openfoodfacts.org/data
 
+Open example photograph
+public/static/product/scissors.jpg is an unchanged copy of "Plastic handle
+Scissors" by Srini297, December 10, 2021. CC BY-SA 4.0.
+https://commons.wikimedia.org/wiki/File:Plastic_handle_Scissors.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Waste generation
+World Bank, What a Waste Global Database, 2022 country estimates in the
+What a Waste 3.0 workbook, CC BY 4.0. Selected fields, rounded weights,
+unit conversions and rankings by byproduct.
+https://datacatalog.worldbank.org/search/dataset/0039597/what-a-waste-global-database
+https://creativecommons.org/licenses/by/4.0/
+
+Cook, Ed, Kremena Ionkova, Perinaz Bhada-Tata, Sonakshi Yadav, and Frank
+van Woerden. 2026. What a Waste 3.0: Global Snapshot of Solid Waste Management
+Toward Circularity until 2050. Urban Development Series. Washington, DC:
+World Bank. DOI 10.1596/978-1-4648-2309-1. CC BY 3.0 IGO.
+https://creativecommons.org/licenses/by/3.0/igo/
+The global counter adapts the World Bank's global estimate. The views and
+interpretations in this adaptation are solely those of the authors and are
+not endorsed by the World Bank.
+
+Globe sample geometry derived from Natural Earth, 1:50m Admin 0 countries.
+Public domain. https://www.naturalearthdata.com/
+
 Earth observation and statistics
 Contains modified Copernicus Sentinel data (2023, 2026).
 Sentinel-2 L2A and Sentinel-1 RTC via Microsoft Planetary Computer.

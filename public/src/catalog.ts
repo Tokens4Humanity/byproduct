@@ -1,3 +1,4 @@
+import { additions, extraIds } from './variations'
 import type sources from '../data/sources.json'
 export type Source = keyof typeof sources
 export const categories = [
@@ -32,10 +33,11 @@ export const ids = [
   'foam',
   'paper',
   'steel',
+  ...extraIds,
 ] as const
 export type Id = (typeof ids)[number]
 export const isId = (s: unknown): s is Id => ids.some((k) => k === s)
-type Item = {
+export type Item = {
   name: string
   category: Category
   material: string
@@ -47,6 +49,7 @@ type Item = {
   keywords?: string
 }
 export const items: Record<Id, Item> = {
+  ...additions,
   bottle: {
     name: 'Plastic bottle',
     category: 'Plastic',
@@ -103,7 +106,7 @@ export const items: Record<Id, Item> = {
     name: 'Glass bottle',
     category: 'Glass',
     material: 'Container glass',
-    keywords: 'jar food wine beer',
+    keywords: 'food wine beer milk',
     practice:
       'Bottle glass is crushed and cleaned. Ceramics and heat-resistant cookware can spoil a furnace batch.',
     endpoint:
@@ -216,14 +219,14 @@ export const items: Record<Id, Item> = {
     name: 'Milk jug',
     category: 'Plastic',
     material: 'Natural HDPE if marked 02',
-    keywords: 'detergent jug bottle gallon milk white plastic 2',
+    keywords: 'bottle jug gallon milk white plastic dairy 2 leche mleko',
     practice:
-      'Natural HDPE bottles are a distinct grade. Color and other resins can lower the value of recovered plastic.',
+      'Natural HDPE sells separately from colored jugs. Poly-Wood’s supplier describes a line that shreds, friction-washes and dries used milk jugs.',
     endpoint:
       'Clean pellets can go into new containers or pipe. Food contact needs an appropriate process.',
-    trap: 'Check for 02 HDPE on a translucent, unpigmented bottle.',
+    trap: 'Check for 02 HDPE. White pigment can bump a jug into the lower grade for colored bottles.',
     eu: 'W150102',
-    refs: ['mrf', 'warm'],
+    refs: ['baleWater', 'jugWash', 'warm'],
   },
   bag: {
     name: 'Plastic bag',

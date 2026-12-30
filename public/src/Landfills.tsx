@@ -6,6 +6,7 @@ import {
   ArrowDownRight,
   MoveRight,
 } from 'lucide-react'
+import { WorldWaste } from './WorldWaste'
 import observations from '../data/observations.json'
 import { area, useUS, plantMass } from './units'
 import { Receipts, TextLink } from './common'
@@ -55,10 +56,18 @@ export function Landfills() {
   const [key, setKey] = useState('fairless'),
     [radar, sensor] = useState(false),
     [split, move] = useState(48),
-    [overlay, show] = useState<'change' | 'surface' | 'off'>('change')
+    [overlay, show] = useState<'change' | 'surface' | 'off'>('surface')
   useEffect(() => {
     const id = new URLSearchParams(location.search).get('site')
-    if (id && observations.some((x) => x.id === id)) setKey(id)
+    if (id && observations.some((x) => x.id === id)) {
+      setKey(id)
+      const frame = requestAnimationFrame(() =>
+        document
+          .querySelector('#satellites')
+          ?.scrollIntoView({ behavior: 'instant' }),
+      )
+      return () => cancelAnimationFrame(frame)
+    }
   }, [])
   const site = observations.find((s) => s.id === key)!
   const s = site.stats,
@@ -72,7 +81,7 @@ export function Landfills() {
     url.searchParams.set('site', k)
     history.replaceState(null, '', url)
     if (scroll)
-      document.querySelector('.watch')?.scrollIntoView({
+      document.querySelector('#satellites')?.scrollIntoView({
         behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
           ? 'instant'
           : 'smooth',
@@ -117,7 +126,8 @@ export function Landfills() {
         : 'Original views with change overlays off.'
   return (
     <main className="wrap sub watch">
-      <h1>Landfill watch</h1>
+      <WorldWaste />
+      <h2 id="satellites">What changed on the ground?</h2>
       <p className="lead">Drag to compare. {explanation}</p>
       <div className="watch-grid">
         <div>
@@ -226,14 +236,14 @@ export function Landfills() {
           <div className="map-options">
             {a && (
               <div className="layers">
-                {(['change', 'surface', 'off'] as const).map((id, i) => (
+                {(['surface', 'change', 'off'] as const).map((id, i) => (
                   <button
                     key={id}
                     onClick={() => show(id)}
                     aria-pressed={overlay === id}
                   >
                     {i !== 2 && <i className={id} />}
-                    {['Joint change', 'Exposed ground', 'Off'][i]}
+                    {['Exposed ground', 'Joint change', 'Off'][i]}
                   </button>
                 ))}
               </div>

@@ -114,6 +114,25 @@ export function Methods() {
           />
         </details>
         <details>
+          <summary>Where the trash counter comes from</summary>
+          <p>
+            We spread the World Bank’s estimate of 2022 municipal waste evenly
+            across the year. The pile includes waste later recycled, burned or
+            buried.
+          </p>
+          <p>
+            The globe ranks 217 economies by weight or by weight per resident.
+            Its tiles show national estimates. The Bank adjusts the global total
+            separately for missing flows.
+          </p>
+          <Receipts
+            ids={['worldWaste', 'wasteData', 'wasteAdjust', 'geography']}
+          />
+          <TextLink to={REPO + '/tree/main/research/waste'}>
+            Data and calculations
+          </TextLink>
+        </details>
+        <details>
           <summary>How the satellite test works</summary>
           <p>
             We align optical and radar scenes to {us ? '33 ft' : '10 m'} cells.
@@ -137,9 +156,10 @@ export function Methods() {
         <details>
           <summary>Does my photo leave this device?</summary>
           <p>
-            No. CLIP ranks objects, Tesseract reads English and Polish, and
-            ZXing scans barcodes. You review the result. A shiny surface can
-            hide several materials.
+            No. CLIP checks the whole photo and two details. Tesseract reads
+            English and Polish, and ZXing scans barcodes. If the item is missing
+            from our list, the scanner estimates likely materials from shapes,
+            surfaces and markings. You can edit each one.
           </p>
           <p>
             Look up sends the digits through our Worker to Open Food Facts. The

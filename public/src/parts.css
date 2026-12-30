@@ -1,0 +1,471 @@
+.pizza-split > div,
+.part-buttons,
+.part,
+.route-control h3,
+.measure-icon,
+.compare-pair div div span,
+.axes-unknown > div,
+.resin-code label {
+  display: flex;
+  align-items: center;
+}
+.pizza-split > div {
+  gap: 16px;
+  padding: 12px 0;
+}
+.pizza-split > div + div {
+  border-top: 1px solid var(--line);
+}
+.pizza-split span {
+  flex: 1;
+  font-size: 16px;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: var(--gray);
+}
+.pizza-split b {
+  display: block;
+  color: var(--ink);
+  font-weight: 655;
+  font-size: 18px;
+}
+.pizza-split .yes,
+.pizza-split .no {
+  flex: none;
+  stroke-width: 3.3;
+  width: 30px;
+  height: 30px;
+}
+.pizza-split .yes {
+  color: var(--blue);
+}
+.pizza-split .no {
+  color: var(--red);
+}
+.part-drawing,
+.part-symbol {
+  width: 63px;
+  height: 47px;
+  flex: none;
+}
+.part-symbol {
+  width: 44px;
+  height: 40px;
+  color: #294065;
+  fill: #dce7ff;
+}
+.compare {
+  border-top: 2px solid #dfe3eb;
+  margin-top: 27px;
+  padding-top: 31px;
+}
+.compare .compared {
+  margin-bottom: 20px;
+}
+.compare .compared h2 {
+  margin: 0;
+  letter-spacing: -0.05em;
+}
+.part-choice {
+  margin: 0 0 17px;
+}
+.part-choice h3,
+.route-control h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  letter-spacing: -0.024em;
+  font-weight: 595;
+  line-height: 1.32;
+}
+.part-buttons {
+  gap: 11px;
+  align-items: stretch;
+}
+.part {
+  position: relative;
+  flex: 0 1 232px;
+  gap: 12px;
+  justify-content: flex-start;
+  padding: 15px 19px;
+  border-radius: 13px;
+  border: 1px solid #d7dce5;
+  min-width: 0;
+  background: #fff;
+  line-height: 1.25;
+  color: var(--ink);
+  text-align: left;
+}
+.part > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.part b {
+  letter-spacing: -0.027em;
+  font-size: 17px;
+  font-weight: 640;
+}
+.part small {
+  color: var(--gray);
+  font-size: 13px;
+  letter-spacing: -0.018em;
+  line-height: 1.25;
+}
+.part:hover,
+.resin-code select:hover {
+  border-color: var(--blue);
+}
+.part[aria-pressed='true'] {
+  border: 1px solid var(--blue);
+  box-shadow: inset 0 0 0 1px var(--blue);
+  background: #eff4ff;
+  color: #1547dc;
+}
+.part[aria-pressed='true'] small {
+  color: #375187;
+}
+.part[aria-pressed='true'] .part-symbol {
+  color: var(--blue);
+}
+.compare .part-note,
+.compare .part-verdict {
+  font-size: 16px;
+  letter-spacing: -0.015em;
+  line-height: 1.45;
+  margin: 4px 0 15px;
+  color: var(--gray);
+}
+.compare .part-verdict {
+  font-size: 18px;
+  color: var(--ink);
+  max-width: 730px;
+}
+.resin-code label {
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.resin-code select {
+  border: 1px solid #d7dce5;
+  background: #fff;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+  border-radius: 8px;
+  padding: 8px;
+}
+.route-control {
+  margin: 23px 0 12px;
+}
+.route-control h3 {
+  gap: 5px;
+}
+.route-control h3 svg {
+  display: none;
+}
+.chips.routes {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  overflow: visible;
+}
+.chips.routes button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 39px;
+  font-size: 14px;
+  font-weight: 530;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  background: #f3f5f8;
+  border-radius: 9px;
+  white-space: normal;
+  text-align: left;
+}
+.chips.routes button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.chips.routes button:hover {
+  border-color: var(--ink);
+}
+.chips.routes button svg {
+  flex: none;
+}
+.axis .measure-icon {
+  height: 33px;
+  width: 33px;
+  border-radius: 10px;
+  justify-content: center;
+  flex: none;
+  background: #dfe9ff;
+  color: #1747d9;
+}
+.axis .measure-energy {
+  background: #ffedc8;
+  color: #934d00;
+}
+.axis .measure-cost {
+  background: #dcf4e9;
+  color: #116347;
+}
+.axis .measure-chemicals {
+  background: #ebe1ff;
+  color: #6540a2;
+}
+.axis .measure-carbon {
+  background: #dee7f5;
+  color: #344a6a;
+}
+.axis h4 {
+  gap: 9px;
+}
+.compare-pair div div span {
+  gap: 5px;
+}
+.compare-pair div div span svg {
+  color: #5d687b;
+  flex-shrink: 0;
+}
+.axes-unknown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.axes-unknown > div {
+  padding: 16px;
+  gap: 7px;
+  background: var(--wash);
+  border-radius: 11px;
+  flex-wrap: wrap;
+}
+.axes-unknown span {
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  font-weight: 570;
+}
+.axes-unknown b {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--gray);
+  font-weight: 470;
+}
+.axes-unknown svg {
+  flex: none;
+}
+@media (max-width: 1100px) {
+  .axes-unknown {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .part {
+    padding: 13px;
+    gap: 9px;
+  }
+  .part-drawing {
+    width: 56px;
+  }
+  .part b {
+    font-size: 16px;
+  }
+}
+@media (max-width: 850px) {
+  .part {
+    padding: 13px 10px;
+    flex-basis: 190px;
+  }
+  .part-buttons {
+    gap: 8px;
+  }
+  .part small {
+    font-size: 12px;
+  }
+  .options-4 .part {
+    flex-direction: column;
+    justify-content: flex-start;
+    text-align: center;
+    align-items: center;
+  }
+  .part-symbol {
+    height: 40px;
+    width: 36px;
+  }
+  .part-drawing {
+    width: 52px;
+    height: 40px;
+  }
+}
+@media (max-width: 660px) {
+  .compare .compared {
+    margin-bottom: 17px;
+    gap: 7px;
+  }
+  .part {
+    flex-direction: column;
+    text-align: center;
+    min-height: 96px;
+    align-items: center;
+    gap: 6px;
+    padding: 11px 5px;
+  }
+  .part > span {
+    align-items: center;
+    gap: 3px;
+  }
+  .part b {
+    font-size: 15px;
+  }
+  .part small {
+    font-size: 12px;
+    line-height: 1.18;
+  }
+  .part-drawing {
+    width: 56px;
+    height: 39px;
+  }
+  .part-symbol {
+    height: 39px;
+  }
+  .part-choice h3,
+  .route-control h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  .compare .part-note,
+  .compare .part-verdict {
+    font-size: 15px;
+    margin: 9px 0 15px;
+  }
+  .pizza-split > div {
+    padding: 11px 0;
+    gap: 12px;
+  }
+  .pizza-split b {
+    font-size: 16px;
+  }
+  .pizza-split span {
+    font-size: 15px;
+  }
+  .pizza-split .yes,
+  .pizza-split .no {
+    height: 24px;
+    width: 24px;
+  }
+  .chips.routes {
+    gap: 6px;
+  }
+  .chips.routes button {
+    font-size: 13px;
+    padding: 8px 9px;
+    gap: 5px;
+  }
+  .axis .measure-icon {
+    height: 27px;
+    width: 27px;
+    border-radius: 8px;
+  }
+  .axis .measure-icon svg {
+    height: 17px;
+    width: 17px;
+  }
+  .axis h4 {
+    gap: 7px;
+  }
+  .axes-unknown > div {
+    padding: 12px 11px;
+    gap: 5px;
+  }
+  .axes-unknown b {
+    font-size: 13px;
+    display: block;
+    width: 100%;
+  }
+  .compare-pair div div {
+    font-size: 13px;
+  }
+  .compare-pair div div span {
+    gap: 3px;
+  }
+  .route-control {
+    margin-top: 19px;
+  }
+  .options-4 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .options-4 .part {
+    flex-direction: row;
+    text-align: left;
+    padding: 10px;
+    min-height: 76px;
+  }
+  .options-4 .part > span {
+    align-items: flex-start;
+  }
+  .options-4 .part-drawing {
+    width: 45px;
+  }
+}
+@media (max-width: 370px) {
+  .part b {
+    font-size: 14px;
+  }
+  .part small {
+    font-size: 11px;
+  }
+  .part {
+    padding: 8px 3px;
+  }
+  .part-buttons {
+    gap: 6px;
+  }
+  .compare-pair div div span svg {
+    display: none;
+  }
+  .options-4 .part {
+    padding: 9px 5px;
+  }
+}
+
+.options-5 .part {
+  flex-basis: 213px;
+  padding-inline: 12px;
+  gap: 8px;
+}
+.options-5 .part-drawing {
+  width: 53px;
+}
+@media (max-width: 1110px) {
+  .options-5 .part {
+    flex-direction: column;
+    justify-content: flex-start;
+    text-align: center;
+    padding: 11px 6px;
+  }
+}
+@media (max-width: 680px) {
+  .options-5 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .options-5 .part > span {
+    display: flex;
+    align-items: center;
+  }
+  .options-5 .part b {
+    font-size: clamp(12.5px, 3.8vw, 15px);
+  }
+  .options-5 .part small {
+    font-size: clamp(11px, 3vw, 12px);
+  }
+  .options-5 .part,
+  .options-4 .part {
+    gap: 5px;
+  }
+  .options-5 .part {
+    padding: 9px 2px;
+  }
+}

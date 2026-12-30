@@ -214,3 +214,34 @@ test('Reported US streams balance in their original units and years', () => {
   assert.equal(pct((households.carton![2] / households.carton![1]) * 100), '8%')
   assert.equal(pct(0), '0%')
 })
+
+test('Portable batteries use the published three-year sales denominator and leave missing 2024 data open', () => {
+  assert.deepEqual(data.EU27_2020.portable.PC, [50.4, 'i'])
+  assert.deepEqual(data.PL.portable.PC, [47.4, ''])
+  assert.deepEqual(data.PL.portable.T, [10621, ''])
+  assert.deepEqual(
+    Object.keys(data).filter(
+      (key) => data[key as keyof typeof data].portable.PC[0] == null,
+    ),
+    ['RO', 'SE'],
+  )
+  for (const place of places.filter((p) => p.region === 'EU')) {
+    const stat = renderToString(createElement(Stats, { id: 'battery', place }))
+    const [pc] = data[place.country as keyof typeof data].portable.PC
+    assert.match(stat, /Portable batteries collected/)
+    if (pc == null) assert.match(stat, /2024 collection rate unavailable/)
+    else assert.match(stat, /three years of average sales/)
+  }
+})
+test('Keep the pizza denominator and different stock yields separate', () => {
+  assert.deepEqual(households.pizza, ['Cardboard', 7509483, 2371572])
+  assert.equal(stories.pizza.title, 'Recycle the box.')
+  assert.equal(material('board').reports[0].loss, 6.5)
+  assert.deepEqual(
+    material('boxboard').reports.map((r) => r.loss),
+    [29.6, 25.2],
+  )
+  assert.equal(material('paper').reports[0].loss, 40.3)
+  assert.equal(material('news').reports[0].loss, 10.5)
+  assert.equal(material('capsules').reports[0].loss, undefined)
+})

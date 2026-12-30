@@ -1,5 +1,6 @@
+import { additions } from './variations'
 import type { Id, Source } from './catalog'
-type Story = {
+export type Story = {
   title: string
   move: string
   theory: string
@@ -11,16 +12,17 @@ type Story = {
 }
 
 export const stories: Record<Id, Story> = {
+  ...additions,
   yogurt: {
     title: 'Don’t lick the lid.',
-    move: 'Peel it off. Scrape off the excess. A smear is fine.',
+    move: 'Peel the lid. Scrape the cup. A smear is fine.',
     theory: 'Plastic cup. Aluminum lid. Both recyclable.',
     reality:
       'In one Florida study, 63% of foil by weight went to rejects or residue. Licking won’t fix that.',
     hint: 'Peel the seal. Skip the tongue.',
     stamp: 'cross',
     next: 'can',
-    evidence: ['flfoil', 'orFurnace', 'usres', 'wipe', 'separate'],
+    evidence: ['flfoil', 'orFurnace', 'usres', 'common', 'wipe', 'separate'],
   },
   lid: {
     title: 'Same metal. Worse odds.',
@@ -41,26 +43,33 @@ export const stories: Record<Id, Story> = {
     ],
   },
   pizza: {
-    title: 'Grease gets a bad rap.',
-    move: 'Scrape off the cheese. Pull out the liner.',
+    title: 'Recycle the box.',
+    move: 'Grease stains are fine. Take out the food and liner.',
     theory: 'One oily spot ruins the box.',
     reality:
-      'WestRock found 1–2% grease by weight. At typical mill volumes, paper strength barely budged.',
+      'At typical mill volumes, a little pizza grease barely changed paper strength. The crust still isn’t cardboard.',
     hint: 'A grease stain is fine.',
     stamp: 'tick',
     next: 'box',
-    evidence: ['pizzaStudy', 'warm'],
+    evidence: ['common', 'pizzaStudy', 'pizzaBoxes', 'warm'],
   },
   carton: {
     title: 'Yes. Mostly the paper.',
-    move: 'The cap comes off. The lining doesn’t.',
+    move: 'Drain the last drops. Leave the lining alone.',
     theory: 'Mostly paper. Easy, right?',
     reality:
       'A mill can free the fibers. Without a second buyer the liner can get burned or buried.',
     hint: 'The plastic is inside, too.',
     stamp: 'split',
     next: 'jug',
-    evidence: ['drink', 'cartonSpec', 'cartonRate', 'cartonFAQ'],
+    evidence: [
+      'drink',
+      'cartonSpec',
+      'cartonRate',
+      'cartonFAQ',
+      'heavyCarton',
+      'cleanCarton',
+    ],
   },
   pouch: {
     title: 'That shine is a decoy.',
@@ -184,15 +193,15 @@ export const stories: Record<Id, Story> = {
     evidence: ['bio', 'digestion', 'food'],
   },
   jug: {
-    title: 'Plain plastic has an edge.',
-    move: 'Empty it. Look for HDPE or 02.',
-    theory: 'White and clear jugs are interchangeable.',
+    title: 'Skip the scrub.',
+    move: 'Empty it. A quick rinse is enough.',
+    theory: 'No rinse? Straight to the dump.',
     reality:
-      'Pigments limit resale options. A new milk jug also needs food-grade processing.',
-    hint: 'Uncolored plastic has options.',
+      'A US factory takes empty, unwashed jugs. It washes the shredded plastic and makes patio furniture.',
+    hint: 'Do you need to wash it?',
     stamp: 'tick',
     next: 'carton',
-    evidence: ['usres', 'warm', 'poly'],
+    evidence: ['jugWash', 'baleWater', 'common'],
   },
   phone: {
     title: 'Keep the screen alive.',

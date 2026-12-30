@@ -47,7 +47,7 @@ def check_scan():
     link("/")
     seen.clear()
     click("Check a photo")
-    page.locator(".try-scan").click()
+    page.get_by_role("button", name="Try a real barcode photo").click()
     expect(page.locator("#code")).to_have_value("4019300170005", timeout=140000)
     assert page.locator("select").input_value() == "yogurt"
     assert page.locator("dialog [role=alert]").count() == 0
@@ -115,9 +115,219 @@ def check_scan():
     )
 
 
+def check_world():
+    link("/landfills")
+    canvas = page.locator(".planet canvas")
+    expect(canvas).to_be_visible()
+    count = page.locator(".waste-number b")
+    expect(count).not_to_have_text("0")
+    first = page.locator(".trash-stage canvas").evaluate("c=>c.toDataURL()")
+    page.wait_for_timeout(475)
+    assert page.locator(".trash-stage canvas").evaluate("c=>c.toDataURL()") != first
+    click("Pause waste counter")
+    paused = count.inner_text()
+    page.wait_for_timeout(380)
+    expect(count).to_have_text(paused)
+    click("Resume waste counter")
+    expect(count).not_to_have_text(paused)
+    shot("landfill-estimates")
+
+    def angles():
+        return [
+            float(canvas.get_attribute("data-" + k)) for k in ("azimuth", "elevation")
+        ]
+
+    box = canvas.bounding_box()
+    x, y = box["x"] + box["width"] * 0.5, box["y"] + box["height"] * 0.5
+    for dx, dy, key in [
+        (59, 0, "Right"),
+        (-59, 0, "Left"),
+        (0, -54, "Up"),
+        (0, 54, "Down"),
+    ]:
+        axis = 0 if dx else 1
+        before = angles()
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x + dx, y + dy, steps=9)
+        page.mouse.up()
+        page.wait_for_timeout(120)
+        after = angles()
+        assert (after[axis] - before[axis]) * (dx + dy) > 0
+        canvas.press("Arrow" + key)
+        page.wait_for_timeout(120)
+        assert (angles()[axis] - after[axis]) * (dx + dy) > 0
+    page.mouse.move(20, 20)
+    country = page.get_by_role("combobox", name="Waste by country or economy")
+    country.select_option("USA")
+    expect(page.locator(".country-stat b")).to_have_text("19,201 lb/sec")
+    click("Per person")
+    expect(page.locator(".country-stat b")).to_contain_text("lb/day")
+    click("All 217")
+    expect(page.locator(".waste-list button")).to_have_count(217)
+    expect(page.locator(".waste-list button").first).to_contain_text(
+        "British Virgin Islands"
+    )
+    page.get_by_role("searchbox").fill("Poland")
+    page.locator(".waste-list button").click()
+    expect(country).to_have_value("POL")
+    expect(page.locator(".country-stat b")).to_have_text("2.14 lb/day")
+    click("Total")
+    market("Poland")
+    expect(page.locator(".country-stat b")).to_have_text("427 kg/sec")
+    expect(page.locator(".waste-flow")).to_contain_text("81,177 kg")
+    market("United States")
+    link("/landfills?site=stadium")
+    expect(page.get_by_role("combobox", name="Watch site")).to_have_value("stadium")
+    expect(page.locator("#satellites")).to_be_in_viewport()
+    print(
+        "Counter, pause, real drags in four directions, arrow keys, rankings and site links passed.",
+        flush=True,
+    )
+
+
+def check_comparisons():
+    link("/")
+    page.locator(".all").click()
+    expect(page.locator(".item-card")).to_have_count(44)
+    click("Electronics")
+    expect(page.locator(".item-card")).to_have_count(4)
+    page.get_by_role("searchbox").fill("unlisted scissors")
+    click("Scan this item")
+    click("Close dialog")
+    link("/check/pizza")
+    expect(page.locator("h1")).to_have_text("Recycle the box.")
+    expect(page.locator(".pizza-split")).to_contain_text("loose cheese")
+    expect(page.locator(".stat-line")).to_contain_text("32%")
+    expect(page.locator(".stat-context")).to_contain_text("Pizza boxes alone? Unknown.")
+    click("Food scraps")
+    expect(page.locator(".compared a")).to_have_attribute("href", "/materials/food")
+    click("Liner")
+    expect(page.locator(".axes-unknown > div")).to_have_count(4)
+    click("Box")
+    expect(page.locator(".loss-strip")).to_contain_text("6.5 lb")
+    link("/check/tray")
+    expect(page.locator(".part svg")).to_have_count(3)
+    click("PET · 01")
+    click("Enzymatic Bad trade")
+    expect(page.locator(".finding")).to_contain_text("Bad trade")
+    expect(page.locator(".axes")).to_contain_text("16% more")
+    click("PP · 05")
+    expect(page.locator(".compared a")).to_have_attribute("href", "/materials/pp")
+    expect(page.locator(".routes button").first).to_have_attribute(
+        "aria-pressed", "true"
+    )
+    click("No code")
+    expect(page.locator(".compare .axes-unknown")).to_be_visible()
+    print(
+        "All items, no search match, pizza, part switching and process reset passed.",
+        flush=True,
+    )
+
+
+def check_unlisted():
+    link("/?scan=1")
+    seen.clear()
+    page.get_by_role("button", name="Try an unlisted item").click()
+    expect(page.locator(".detected")).to_contain_text("scissors", timeout=140000)
+    expect(page.locator("dialog select")).to_have_value("")
+    expect(page.locator(".detected")).to_contain_text("Metal")
+    expect(page.locator(".detected")).to_contain_text("Plastic")
+    assert all(
+        method == "GET"
+        and urlsplit(u).netloc == urlsplit(base).netloc
+        and "/api/" not in u
+        for method, u in seen
+        if u.startswith("http")
+    )
+    shot("unlisted-review")
+    click("See verdict")
+    expect(page.locator("h1")).to_have_text("Likely metal + plastic")
+    expect(page.locator(".action-line")).to_contain_text("blades attached")
+    expect(page.locator(".part")).to_have_count(2)
+    shot("unlisted-verdict")
+    click("Edit materials")
+    page.locator(".choose-materials").get_by_role("button", name="PP · 05").click()
+    click("Done")
+    click("PP · 05")
+    expect(page.locator(".compared a")).to_have_attribute("href", "/materials/pp")
+    click("Correct scan")
+    expect(page.locator(".detected")).to_contain_text("PP · 05")
+    click("See verdict")
+    expect(page.locator("h1")).to_contain_text("PP · 05")
+    click("Check another item")
+    expect(page.locator(".hero")).to_be_visible()
+    print(
+        "Unlisted example, offline inference, material correction and navigation passed.",
+        flush=True,
+    )
+
+
+def check_unknown_barcode():
+    link("/")
+    # Blank input still supports reviewed print and correction. Build the fixture in
+    # the browser so that the test does not send an image to a server.
+    empty = page.evaluate("""async()=>{
+      const c=document.createElement('canvas')
+      c.width=128
+      c.height=80
+      const blob=await new Promise(r=>c.toBlob(r))
+      return Array.from(new Uint8Array(await blob.arrayBuffer()))
+    }""")
+    seen.clear()
+    page.locator("input[type=file]").first.set_input_files(
+        {"name": "blank.png", "mimeType": "image/png", "buffer": bytes(empty)}
+    )
+    expect(page.locator("dialog select")).to_have_value("")
+    expect(page.locator(".inferred")).to_have_count(0)
+    page.locator("#code").fill("96385074")
+    assert not any("/api/product" in path for _, path in seen)
+    # A missing entry should keep the editable material path, including real marks.
+    path = "**/api/product/96385074"
+    page.route(
+        path,
+        lambda route: route.fulfill(
+            status=200, json={"name": "Test entry", "parts": [], "description": ""}
+        ),
+    )
+    click("Look up")
+    expect(page.locator(".review-grid .hint")).to_contain_text("Material unknown")
+    expect(page.locator("dialog select")).to_have_value("")
+    assert [urlsplit(url).path for _, url in seen if "/api/" in url] == [
+        "/api/product/96385074"
+    ]
+    page.unroute(path)
+    page.locator(".edit-print summary").click()
+    label = page.get_by_role("textbox", name="Label text")
+    label.fill("Polypropylene shell. Steel spring. 100% recyclable.")
+    click("See verdict")
+    expect(page.locator(".photo-notes")).to_contain_text("100% recyclable")
+    expect(page.locator("h1")).to_contain_text("PP · 05")
+    expect(page.locator(".part")).to_have_count(2)
+    click("Already apart")
+    expect(page.locator(".action-line")).to_contain_text("separately")
+    click("Correct scan")
+    page.locator(".edit-print summary").click()
+    label.fill("ALU 41. Pressurized aerosol. Flammable.")
+    expect(page.locator("dialog select")).to_be_disabled()
+    click("See verdict")
+    expect(page.locator(".action-line")).to_contain_text("puncture")
+    expect(page.locator(".attachment")).to_have_count(0)
+    click("Check another item")
+    print(
+        "Blank image, optional barcode, incomplete record, editable mix and protective advice passed.",
+        flush=True,
+    )
+
+
 def check_watch():
     link("/landfills")
     observations = json.loads((root / "public/data/observations.json").read_text())
+    layers = page.locator(".layers button")
+    expect(layers.first).to_have_text("Exposed ground")
+    expect(layers.first).to_have_attribute("aria-pressed", "true")
+    expect(layers.nth(1)).to_have_text("Joint change")
+    click("Joint change")
     for site in observations:
         key = site["id"]
         page.get_by_role("combobox", name="Watch site").select_option(key)
@@ -176,6 +386,63 @@ def check_watch():
         if key in ["fairless", "stadium", "chisholm"]:
             shot("watch-" + key)
     print("Checked satellite controls at", len(observations), "sites.", flush=True)
+
+
+def check_food():
+    link("/")
+    click("Find an item")
+    page.get_by_role("searchbox").fill("Do I need to wash a yogurt cup?")
+    page.locator(".optionList a").click()
+    answer = page.locator(".wash-answer")
+    expect(answer).to_contain_text("0.38%")
+    expect(answer).to_contain_text("sludge")
+    expect(answer.locator("figure")).to_have_count(2)
+    shot("wash-yogurt")
+    answer.locator("summary").click()
+    expect(answer).to_contain_text("11.7 lb per 100 lb")
+    expect(answer).not_to_contain_text("kg")
+    page.keyboard.press("Escape")
+    assert "wash=" not in page.url
+    click("Do I need to wash it?")
+    assert "wash=1" in page.url
+    click("Close dialog")
+    market("Germany")
+    click("Do I need to wash it?")
+    answer.locator("summary").click()
+    expect(answer).to_contain_text("11.7 kg per 100 kg")
+    expect(answer).to_contain_text("Germany · Dual systems")
+    click("Close dialog")
+
+    link("/items")
+    page.get_by_role("searchbox").fill("wash a plastic milk bottle")
+    page.locator(".cards .item-card").click()
+    expect(page.locator("dialog h2")).to_have_text("Just drain the jug.")
+    click("Close dialog")
+    market("United States")
+    expect(page.locator(".action-line")).to_contain_text("quick rinse")
+    page.set_viewport_size({"width": 320, "height": 725})
+    click("Do I need to wash it?")
+    shot("wash-jug-320")
+    answer.locator("summary").click()
+    expect(answer).to_contain_text("2% of the weight of an entire bale")
+    answer.locator(".receipts a").last.scroll_into_view_if_needed()
+    expect(page.get_by_role("button", name="Close dialog")).to_be_in_viewport(ratio=1)
+    assert page.locator("dialog").evaluate("el => el.scrollWidth <= el.clientWidth")
+    click("Close dialog")
+    link("/check/carton?wash=1&place=PL")
+    expect(answer).to_contain_text("incinerator")
+    answer.locator("summary").click()
+    expect(answer).to_contain_text("Poland")
+    click("Close dialog")
+    assert "place=PL" in page.url and "wash=" not in page.url
+    page.set_viewport_size({"width": 1440, "height": 1000})
+    market("United States")
+    link("/check/spray?wash=1")
+    expect(page.locator(".wash-question, dialog")).to_have_count(0)
+    print(
+        "Food residue pictures, units, search, market guidance and share links passed.",
+        flush=True,
+    )
 
 
 def check_flow():
@@ -250,13 +517,21 @@ with sync_playwright() as pw:
     if screens:
         Path(screens).mkdir(parents=True, exist_ok=True)
     check_flow()
+    check_food()
+    check_comparisons()
+    check_world()
     check_watch()
     check_scan()
+    check_unlisted()
+    check_unknown_barcode()
     for w, h in [(1440, 1000), (390, 844), (320, 725), (768, 975)]:
         page.set_viewport_size({"width": w, "height": h})
         for path in [
             "/",
+            "/items",
             "/check/yogurt",
+            "/check/pizza",
+            "/check/tray",
             "/materials",
             "/materials/paper",
             "/landfills",

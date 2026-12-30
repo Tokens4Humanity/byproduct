@@ -3,14 +3,17 @@ import {
   ArrowRight,
   ArrowLeft,
   Check,
+  Pencil,
+  Layers3,
   RotateCcw,
   ChevronDown,
   ScanBarcode,
 } from 'lucide-react'
 import { items, ids, isId, type Id } from './catalog'
 import { stories } from './stories'
-import { Comparison } from './Comparison'
-import { itemMaterial, type MaterialId } from './impact'
+import { ItemComparison, PizzaSplit } from './Parts'
+import { Residue } from './Residue'
+import { skipRinse, hasPrep } from './food'
 import { Cross } from './Marks'
 import {
   Modal,
@@ -25,15 +28,20 @@ import {
   checkBody,
   interpret,
   suggest,
+  specialHandling,
   validCode,
   type Scan,
 } from './recognition'
+import { estimate, materialName, type Piece } from './inference'
+import { Composition, MaterialEditor, SampleCredit } from './Composition'
 export type Review = {
   scan: Scan
   notes: string
   warnings: string[]
   code: string
   lookup?: Product
+  pieces?: Piece[]
+  traps?: Trap[]
 }
 type Product = { name: string; parts: string[]; description: string }
 const known = '4019300170005'
@@ -92,7 +100,7 @@ export function ProductPhotos() {
     </section>
   )
 }
-function LabelCheck({
+export function LabelCheck({
   review,
   showPhoto = false,
 }: {
@@ -113,6 +121,7 @@ function LabelCheck({
           alt="Your chosen photo"
         />
       )}
+      <SampleCredit example={review.scan.example} />
       {review.lookup && (
         <p>
           <b>{review.lookup.name}</b>{' '}
@@ -150,15 +159,21 @@ export function Verdict({
   place,
   changePlace,
   reset,
-}: { id: Id; review?: Review; reset: () => void } & Here) {
+  edit,
+  byMaterial,
+}: {
+  id: Id
+  review?: Review
+  reset: () => void
+  edit?: () => void
+  byMaterial?: () => void
+} & Here) {
   const item = items[id],
     story = stories[id]
   const foil = id === 'yogurt' || id === 'lid'
   const [fresh, setFresh] = useState(false)
   const conflict = review && checkBody(id, review.notes)
   const [confirmed, confirm] = useState(false)
-  const [component, select] = useState<MaterialId>(itemMaterial[id])
-  const m = id === 'yogurt' || id === 'tray' ? component : itemMaterial[id]
   const eu = place.region === 'EU'
   if (review && conflict && !confirmed)
     return (
@@ -183,9 +198,9 @@ export function Verdict({
               <button className="primary" onClick={() => confirm(true)}>
                 Body is {conflict.expected}
               </button>
-              <a className="secondary" href="/materials">
-                Other materials
-              </a>
+              <button className="secondary" onClick={byMaterial}>
+                Check by material
+              </button>
             </div>
           </div>
         </div>
@@ -202,10 +217,17 @@ export function Verdict({
   return (
     <main className="wrap sub verdict">
       <div className="split crumbs">
-        <a href="/" className="return">
-          <ArrowLeft size={16} />
-          {item.name}
-        </a>
+        {review ? (
+          <button className="return" onClick={edit}>
+            <Pencil size={15} />
+            Correct scan
+          </button>
+        ) : (
+          <a href="/" className="return">
+            <ArrowLeft size={16} />
+            {item.name}
+          </a>
+        )}
         <button onClick={reset}>
           <RotateCcw size={15} /> Check another item
         </button>
@@ -234,7 +256,13 @@ export function Verdict({
         </div>
         <div className="story-copy">
           <h1>{story.title}</h1>
-          <p className="action-line">{story.move}</p>
+          <p className="action-line">
+            {id === 'jug' && skipRinse(id, place)
+              ? 'Drain the last drops. A thin film is fine.'
+              : id === 'jar' && skipRinse(id, place)
+                ? 'Scrape out the food. Leave the last streak.'
+                : story.move}
+          </p>
           <dl className="reality">
             <div>
               <dt>Theory</dt>
@@ -248,22 +276,38 @@ export function Verdict({
           {review?.warnings.length ? (
             <p className="warning">{review.warnings.join(' ')}</p>
           ) : null}
-          <details className="receipts-fold">
-            <summary>
-              See the evidence <ChevronDown size={16} />
-            </summary>
-            <p>{item.practice}</p>
-            <Receipts
-              ids={[
-                ...story.evidence,
-                ...item.refs,
-                ...(eu && foil ? ['frSmall' as const] : []),
-              ]}
-            />
-          </details>
+          <div className={hasPrep(id) ? 'story-help' : undefined}>
+            <Residue key={id} id={id} place={place} />
+            <details className="receipts-fold">
+              <summary>
+                See the evidence <ChevronDown size={16} />
+              </summary>
+              <p>{item.practice}</p>
+              <Receipts
+                ids={[
+                  ...story.evidence,
+                  ...item.refs,
+                  ...(eu && foil ? ['frSmall' as const] : []),
+                ]}
+              />
+            </details>
+          </div>
         </div>
       </div>
-      {review && <LabelCheck review={review} showPhoto={id === 'yogurt'} />}
+      {review && (
+        <>
+          <div className="switch-route">
+            <span>
+              Checked as <strong>{item.name}</strong>
+            </span>
+            <button onClick={byMaterial}>
+              <Layers3 size={17} />
+              Check by material
+            </button>
+          </div>
+          <LabelCheck review={review} showPhoto={id === 'yogurt'} />
+        </>
+      )}
       <div className="readout">
         <section>
           <div className="split market">
@@ -274,6 +318,8 @@ export function Verdict({
         </section>
         {foil ? (
           <FoilSplit />
+        ) : id === 'pizza' ? (
+          <PizzaSplit />
         ) : id === 'carton' ? (
           <CartonParts fresh={fresh} set={setFresh} />
         ) : (
@@ -298,42 +344,11 @@ export function Verdict({
           <ProductPhotos />
         </details>
       )}
-      {id === 'yogurt' && (
-        <div className="chips components">
-          {(
-            [
-              ['pp', 'PP tub'],
-              ['foil', 'Foil seal'],
-            ] as const
-          ).map(([v, label]) => (
-            <button key={v} aria-pressed={m === v} onClick={() => select(v)}>
-              {label}
-            </button>
-          ))}
-        </div>
-      )}
-      {id === 'tray' && (
-        <div className="chips components">
-          {(
-            [
-              ['tray', 'Unmarked tray'],
-              ['pet', 'PET · 01'],
-              ['pp', 'PP · 05'],
-            ] as const
-          ).map(([v, label]) => (
-            <button key={v} aria-pressed={m === v} onClick={() => select(v)}>
-              {label}
-            </button>
-          ))}
-        </div>
-      )}
-      {/* The other carton routes study aseptic packs. Clear industrial film
-          studies cannot establish an outcome for a metallized snack bag. */}
-      <Comparison
-        key={m}
-        id={m}
-        link
-        firstRouteOnly={fresh || id === 'pouch'}
+      <ItemComparison
+        key={id + ':' + fresh}
+        id={id}
+        fresh={fresh}
+        notes={review?.notes}
       />
       <a className="more-item" href={'/check/' + story.next}>
         <Pic id={story.next} />
@@ -444,7 +459,7 @@ const checks: Record<Id, Partial<Record<Trap, string>>> = {
     layers,
   },
   cup: { grease, coating: '', layers },
-  carton: { grease: 'Empty the carton first.', coating: '', layers: '' },
+  carton: { grease: '', coating: '', layers: '' },
   pouch: {
     grease,
     layers: '',
@@ -452,7 +467,7 @@ const checks: Record<Id, Partial<Record<Trap, string>>> = {
       'That silver coating can be a very thin layer of metal on plastic.',
   },
   bottle: { dark, sleeve, grease, layers },
-  jug: { dark, sleeve, grease, layers },
+  jug: { dark, sleeve, grease: '', layers },
   tray: { dark, sleeve, grease, layers },
   bag: { grease: 'Food residue can spoil a clean film batch.', layers },
   foam: {
@@ -470,6 +485,30 @@ const checks: Record<Id, Partial<Record<Trap, string>>> = {
   },
   can: { grease, sleeve: 'Peel off any loose plastic sleeve.' },
   steel: { grease },
+  pump: { dark, sleeve },
+  spray: { dark, sleeve },
+  tube: { layers, coating },
+  brush: {},
+  razor: {},
+  deodorant: { dark, sleeve },
+  jar: { grease, sleeve },
+  clamshell: { grease, sleeve, dark },
+  pod: { layers },
+  crisptube: { layers, coating },
+  foilpan: { grease, coating },
+  cereal: { layers, coating },
+  mailer: { layers },
+  envelope: {},
+  eggs: { grease: 'Tear away the wet section.', coating },
+  receipt: { coating: '' },
+  paperbag: { grease, coating, layers },
+  news: { sleeve },
+  earbuds: {},
+  battery: {},
+  shoe: {},
+  jeans: {},
+  tea: { layers },
+  grounds: {},
   shirt: {},
   cable: {},
   phone: {},
@@ -477,20 +516,36 @@ const checks: Record<Id, Partial<Record<Trap, string>>> = {
 }
 export function ReviewPanel({
   scan,
+  initial,
   close,
   submit,
 }: {
   scan: Scan
+  initial?: { id: Id | 'custom'; review: Review }
   close: () => void
-  submit: (id: Id, review: Review) => void
+  submit: (id: Id | 'custom', review: Review) => void
 }) {
-  const [code, setCode] = useState(scan.code),
-    [notes, setNotes] = useState(scan.text),
-    [id, setId] = useState<Id | undefined>(suggest(scan))
+  const previous = initial?.review
+  const [code, setCode] = useState(previous?.code ?? scan.code),
+    [notes, setNotes] = useState(previous?.notes ?? scan.text),
+    [manual, setManual] = useState<Id | '' | undefined>(
+      initial?.id === 'custom' ? '' : initial?.id,
+    )
   const [lookup, setLookup] = useState<Product | undefined>(
-    scan.code === known ? knownProduct : undefined,
+    previous?.lookup ?? (code === known ? knownProduct : undefined),
   )
-  const [traps, setTraps] = useState<Trap[]>([])
+  const [traps, setTraps] = useState<Trap[]>(previous?.traps ?? [])
+  const [pieces, setPieces] = useState<Piece[] | undefined>(previous?.pieces)
+  const read = { ...scan, code }
+  const auto = suggest({ ...read, text: notes })
+  const protective = specialHandling(notes)
+  const id = protective ? '' : (manual ?? auto)
+  const guess = estimate(read, notes, lookup)
+  const inferred = pieces ?? guess.pieces
+  function select(next: Id | '') {
+    setManual(next)
+    // Keep observations for this photo. Only relevant traps reach a verdict.
+  }
   const relevant = id ? (Object.keys(checks[id]) as Trap[]) : []
   const result = interpret(notes)
   const conflict = id && checkBody(id, notes)
@@ -500,42 +555,57 @@ export function ReviewPanel({
     result.coated && relevant.includes('coating') && 'coating',
     result.sleeve && relevant.includes('sleeve') && 'sleeve or glue',
   ].filter(Boolean)
-  const hints = scan.matches
-    .filter((m) => isId(m.id))
-    .map((m) => m.id as Id)
-    .slice(0, 3)
   function accept(product?: Product) {
     setLookup(product)
-    const guess = product
-      ? interpret([product.name, ...product.parts].join(' ')).hint
-      : undefined
-    if (guess) setId(guess)
+    setPieces(undefined)
+    if (product && manual === undefined) {
+      const match = interpret([product.name, ...product.parts].join(' ')).hint
+      if (match) select(match)
+    }
   }
   return (
     <Modal title="Is this right?" close={close} wide>
       <div className="review-grid">
         <div>
           <img className="preview" alt="Selected photo" src={scan.preview} />
-          <p className="small">
-            {lookup && code === known
-              ? 'Barcode match · Yogurt cup'
-              : scan.matches.length
-                ? 'Visual matches'
-                : 'No visual match'}
-            {scan.matches[0]?.id === 'other' ? ' · unclear object' : ''}
-          </p>
-          {!(lookup && code === known) && (
-            <div className="chips">
-              {hints.map((k) => (
-                <button
-                  key={k}
-                  aria-pressed={k === id}
-                  onClick={() => setId(k)}
-                >
-                  {items[k].name}
-                </button>
-              ))}
+          {id ? (
+            <>
+              {lookup && code === known && id === 'yogurt' && (
+                <small>Barcode match · Yogurt cup</small>
+              )}
+              <button className="photo-switch" onClick={() => select('')}>
+                <Layers3 size={17} />
+                Check by material
+              </button>
+            </>
+          ) : (
+            <div className="detected">
+              <Composition
+                pieces={inferred}
+                name={pieces ? undefined : guess.name}
+              />
+              {guess.warning && !pieces && (
+                <p className="warning">{guess.warning}</p>
+              )}
+              {!inferred.length && guess.alternatives?.length === 2 && (
+                <small>
+                  Could be{' '}
+                  {guess.alternatives
+                    .map((id) => materialName(id).toLowerCase())
+                    .join(' or ')}
+                  .
+                </small>
+              )}
+              <MaterialEditor
+                alternatives={guess.alternatives}
+                value={inferred}
+                change={setPieces}
+                reset={() => setPieces(undefined)}
+              />
             </div>
+          )}
+          {scan.example === 'scissors' && (
+            <SampleCredit example={scan.example} />
           )}
           {scan.failures.map((t) => (
             <p key={t} role="alert">
@@ -554,7 +624,7 @@ export function ReviewPanel({
                 value={notes}
                 onChange={(e) => {
                   setNotes(e.target.value)
-                  if (!id) setId(interpret(e.target.value).hint)
+                  setPieces(undefined)
                 }}
                 placeholder="No clear print. Add a material code or claim."
               />
@@ -573,20 +643,28 @@ export function ReviewPanel({
           <label className="form">
             Item type
             <select
+              disabled={!!protective}
               value={id || ''}
               onChange={(e) =>
-                setId(isId(e.target.value) ? e.target.value : undefined)
+                select(isId(e.target.value) ? e.target.value : '')
               }
             >
-              <option value="">Choose an item</option>
-              {ids.map((k) => (
-                <option key={k} value={k}>
-                  {items[k].name}
-                </option>
-              ))}
+              <option value="">By material · Unlisted item</option>
+              {[...ids]
+                .sort((a, b) => items[a].name.localeCompare(items[b].name))
+                .map((k) => (
+                  <option key={k} value={k}>
+                    {items[k].name}
+                  </option>
+                ))}
             </select>
           </label>
 
+          {protective && (
+            <small>
+              Special handling flagged. Check the label text if that’s wrong.
+            </small>
+          )}
           {conflict && <p className="warning">{conflict.warning}</p>}
           <label className="form" htmlFor="code">
             <ScanBarcode size={17} /> Barcode
@@ -601,6 +679,7 @@ export function ReviewPanel({
               onChange={(e) => {
                 setCode(e.target.value.replace(/\D/g, ''))
                 setLookup(undefined)
+                setPieces(undefined)
               }}
             />
             <Lookup code={code} onLookup={accept} />
@@ -651,18 +730,20 @@ export function ReviewPanel({
           Cancel
         </button>
         <button
-          disabled={!id}
           className="primary"
           onClick={() =>
-            id &&
-            submit(id, {
+            submit(id || 'custom', {
               scan,
               notes,
               code,
               lookup,
-              warnings: relevant
-                .filter((k) => traps.includes(k) && checks[id][k])
-                .map((k) => checks[id][k]!),
+              pieces,
+              traps,
+              warnings: id
+                ? relevant
+                    .filter((k) => traps.includes(k) && checks[id][k])
+                    .map((k) => checks[id][k]!)
+                : [],
             })
           }
         >

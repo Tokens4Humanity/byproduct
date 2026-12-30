@@ -1,0 +1,17 @@
+{
+  "plastic": ["a colored hard plastic product", "a solid object made of molded synthetic plastic", "molded rigid plastic packaging", "a smooth glossy plastic surface", "a translucent plastic tool or kitchen utensil", "an article made of clear rigid plastic"],
+  "film": ["a flexible sheet of plastic film", "thin crinkly plastic packaging material", "a piece of clear plastic wrapping"],
+  "metal": ["a solid metal object", "a steel or aluminum surface", "a shiny silver metallic part", "shiny objects made of stainless steel", "items made of brushed silver metal", "an object made from cast or wrought metal", "a metal spring, wire or metal fittings"],
+  "glass": ["a transparent glass container", "a solid object made of thick clear glass", "a transparent tinted glass object", "a collection of colored glass bottles and jars"],
+  "paper": ["a piece of paper", "printed paper packaging", "thin white or brown paper wrapping material"],
+  "board": ["a sheet of corrugated cardboard", "stiff brown cardboard packaging", "a cardboard product with a folded edge"],
+  "textile": ["a soft fabric object", "cotton wool or soft synthetic fiber", "an object made of woven fabric or cloth", "textile material with threads and stitching"],
+  "wood": ["a solid wooden object", "wooden material with wood grain", "a wooden handle", "natural wood objects", "small wooden blocks"],
+  "rubber": ["a piece of flexible rubber", "a rubber grip or rubber handle", "a black rubber tire"],
+  "ceramic": ["a glazed pottery object", "a solid object made of ceramic or porcelain", "a porcelain dish"],
+  "food": ["organic food waste", "a pile of food scraps", "leftover fruit or vegetables"],
+  "electronics": ["an electronic device with a circuit board", "a broken electrical appliance", "an electronic product with a power button or plug"],
+  "battery": ["a lithium ion battery pack", "a loose disposable battery"],
+  "foil": ["aluminium foil", "a sheet of very thin crumpled tinfoil", "a shiny roll of kitchen foil"],
+  "none": ["an empty background", "a blurry indistinct photo", "a landscape or sky", "a human or animal", "an unreadable blank surface"]
+}

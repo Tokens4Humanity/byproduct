@@ -7,3 +7,7 @@ const tree = <App path={location.pathname} />
 if (node.childElementCount) hydrateRoot(node, tree)
 else createRoot(node).render(tree)
 import './consumer.css'
+import './world.css'
+import './parts.css'
+import './scan.css'
+import './food.css'

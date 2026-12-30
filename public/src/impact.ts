@@ -748,6 +748,165 @@ export const materials = {
       ),
     ],
   },
+  rigid: {
+    name: 'Unmarked rigid plastic',
+    group: 'Plastic',
+    reports: [
+      gap(
+        'Sorting by resin',
+        'Look for a number on the body. The cap can be a different resin.',
+        'Additives and attached parts can change the washing process.',
+        'PET, HDPE and PP go through different processes. A single plastic average cannot compare them with new resin.',
+        ['apr', 'cosmetics', 'polyData'],
+      ),
+    ],
+  },
+  mechanism: {
+    name: 'Mixed hardware',
+    group: 'Composites',
+    reports: [
+      gap(
+        'Dismantling',
+        'Fused plastic and metal need their own separation step.',
+        'Coatings and grips can stay with the metal.',
+        'Pumps, small mechanical parts and blades require different handling. No matched comparison for the assembled product and new replacement parts.',
+        ['cosmetics', 'trigger', 'razorReturn'],
+      ),
+    ],
+  },
+  pack: {
+    name: 'Bonded packaging',
+    group: 'Composites',
+    reports: [
+      gap(
+        'Separating the layers',
+        'A paper mill buys the fiber. There may be no buyer for the rest.',
+        'Coatings can require extra treatment.',
+        'Window films, foils, plastic bubbles and waterproof layers differ. No paired model for the same mix made from new materials.',
+        ['eggPack', 'padded', 'multi'],
+      ),
+    ],
+  },
+  capsules: {
+    name: 'Aluminum coffee pods',
+    group: 'Composites',
+    reports: [
+      gap(
+        'Specialist remelt',
+        'Lab melting recovered 50–95% by weight of pretreated capsule scrap.',
+        'The trial used a salt flux. Some batches also needed heat treatment.',
+        'Wibner et al. (2025), pp. 1–3. Melting yield after preparation, excluding used grounds. The range is for different treatments. No matched comparison with new capsule metal.',
+        ['capsuleYield', 'capsule'],
+        {
+          measurements: {
+            energy: {
+              value: 'More steps',
+              caption: 'Drying and remelting. Heat treatment improved yield.',
+            },
+            chemicals: {
+              value: 'Salt flux',
+              caption: 'Sodium and potassium chlorides plus calcium fluoride',
+            },
+          },
+        },
+      ),
+    ],
+  },
+  boxboard: {
+    name: 'Printed boxboard',
+    group: 'Paper & cardboard',
+    reports: [
+      gap(
+        'Bleached board',
+        'The pulper recovered about seven tenths as fiber.',
+        'Filler, ink and additives can leave with the water.',
+        'Brito et al. (2026), Table 1. Four printed bleached boards averaged 70.4% fiber yield in a lab repulper. Loss here includes screen rejects. No matched production study for this mix.',
+        ['fiberLab', 'cerealBox'],
+        { loss: 29.6, output: 'fiber', lossBasis: 'in the lab' },
+      ),
+      gap(
+        'Unbleached board',
+        'A brown core still loses fiber.',
+        'The process separates contaminants and fillers.',
+        'Brito et al. (2026), Table 1. Seven printed unbleached boards averaged 74.8% fiber yield. The rest includes screen rejects. These are sample means, not national rates.',
+        ['fiberLab', 'cerealBox'],
+        { loss: 25.2, output: 'fiber', lossBasis: 'in the lab' },
+      ),
+    ],
+  },
+  fiber: {
+    name: 'Other paper and pulp',
+    group: 'Paper & cardboard',
+    reports: [
+      gap(
+        'Paper mill',
+        'An additive or window can leave the line as residue.',
+        'Wet-strength resins can make pulping harder.',
+        'Sacks, envelopes, molded pulp and sleeves use different stocks. An office paper or corrugated box yield would misstate their losses.',
+        ['paperBags', 'envelopes', 'eggPack'],
+      ),
+    ],
+  },
+  thermal: {
+    name: 'Thermal paper',
+    group: 'Paper & cardboard',
+    reports: [
+      gap(
+        'Thermal receipts',
+        'A tiny slip can put the color developer into the next sheet.',
+        'BPA or replacement developers can enter recovered pulp.',
+        'The German Environment Agency and Minnesota Pollution Control Agency flag contamination. No matched emissions or cost comparison with new receipt stock.',
+        ['receiptDE', 'thermalUS'],
+        {
+          measurements: {
+            chemicals: {
+              value: 'BPA or BPS',
+              caption: 'Possible color developers. Dose unknown.',
+            },
+          },
+        },
+      ),
+    ],
+  },
+  footwear: {
+    name: 'Mixed footwear',
+    group: 'Textiles',
+    reports: [
+      gap(
+        'Separating the sole',
+        'A wearable pair already has a second use. A glued sole needs a separation line.',
+        'Rubber, foam and adhesives differ by shoe.',
+        'The Re_SHOES pilot separates shoe components. No pair of like-for-like results for a recovered sole and a new one used for the same distance.',
+        ['shoeLine', 'shoeMake', 'eeaTextile'],
+      ),
+    ],
+  },
+  devices: {
+    name: 'Small electronics',
+    group: 'Electronics',
+    reports: [
+      gap(
+        'Device take-back',
+        'Circuit boards, cells and housings go to different processes.',
+        'Battery chemistry and board treatment matter.',
+        'A small device is not interchangeable with a phone. A matched comparison needs a material inventory, recovery measurements and an equivalent new product.',
+        ['eReturn', 'lithium', 'elec'],
+      ),
+    ],
+  },
+  cells: {
+    name: 'Portable batteries',
+    group: 'Electronics',
+    reports: [
+      gap(
+        'Battery recycling',
+        'Chemistry decides the process. A collection rate cannot tell you the metal yield.',
+        'Alkaline, nickel and lithium cells have different electrolytes.',
+        'A comparison with a new cell needs matched chemistry, energy capacity and useful cycle life. Keep lithium cells out of household waste.',
+        ['batteries', 'batteryEU', 'batteryRates', 'lithium'],
+      ),
+    ],
+  },
   food: {
     name: 'Food scraps',
     group: 'Organics',
@@ -844,6 +1003,30 @@ export const itemMaterial: Record<Id, MaterialId> = {
   foam: 'ps',
   paper: 'paper',
   steel: 'steel',
+  pump: 'rigid',
+  spray: 'rigid',
+  tube: 'pack',
+  brush: 'mechanism',
+  razor: 'mechanism',
+  deodorant: 'rigid',
+  jar: 'glass',
+  clamshell: 'rigid',
+  pod: 'capsules',
+  crisptube: 'pack',
+  foilpan: 'foil',
+  cereal: 'boxboard',
+  mailer: 'pack',
+  envelope: 'fiber',
+  eggs: 'fiber',
+  receipt: 'thermal',
+  paperbag: 'fiber',
+  news: 'news',
+  earbuds: 'devices',
+  battery: 'cells',
+  shoe: 'footwear',
+  jeans: 'cotton',
+  tea: 'food',
+  grounds: 'food',
 }
 export const axes = ['energy', 'cost', 'chemicals', 'carbon'] as const
 export type Axis = (typeof axes)[number]

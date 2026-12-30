@@ -1,0 +1,219 @@
+import { useState } from 'react'
+import { ChevronDown, Pencil, RotateCcw } from 'lucide-react'
+import { type Here, LocationButton, Receipts } from './common'
+import { LabelCheck, type Review } from './Check'
+import { estimate, materialName, type Piece, type Component } from './inference'
+import { advice, details } from './advice'
+import { MaterialEditor, summary, SampleCredit } from './Composition'
+import { Stats } from './Stats'
+import { Comparison } from './Comparison'
+import { PartOptions } from './Parts'
+
+export function MaterialVerdict({
+  review,
+  edit,
+  reset,
+  update,
+  place,
+  changePlace,
+}: Here & {
+  review: Review
+  edit: () => void
+  reset: () => void
+  update: (pieces?: Piece[]) => void
+}) {
+  const guess = estimate(
+    { ...review.scan, code: review.code },
+    review.notes,
+    review.lookup,
+  )
+  const pieces = review.pieces ?? guess.pieces
+  const matches =
+    !review.pieces ||
+    guess.pieces.every((m) => pieces.some((p) => m.id === p.id))
+  const safeForm = matches ? guess.form : undefined
+  const [apart, split] = useState(false)
+  const [which, pick] = useState<Component | undefined>()
+  const eu = place.region === 'EU'
+  const call = advice(
+    {
+      ...guess,
+      form: safeForm,
+      pieces,
+      aerosolRisk: !review.pieces && guess.aerosolRisk,
+    },
+    review.notes,
+    eu,
+    apart,
+  )
+  const choices = pieces.map((p) => ({
+    label: materialName(p.id),
+    hint:
+      p.source === 'Shape'
+        ? 'By shape'
+        : p.source === 'You'
+          ? 'Your pick'
+          : p.source,
+    icon: details[p.id].icon,
+  }))
+  const index = Math.max(
+    0,
+    pieces.findIndex((t) => t.id === which),
+  )
+  const part = pieces[index]?.id
+  const info = part ? details[part] : undefined
+  const report = safeForm === 'plant' ? undefined : info?.report
+  const group =
+    eu && safeForm === 'pack'
+      ? 'battery'
+      : safeForm === 'fruit'
+        ? 'peel'
+        : safeForm === 'cloth'
+          ? 'shirt'
+          : safeForm === 'sachet' ||
+              safeForm === 'refill' ||
+              safeForm === 'foilpack'
+            ? 'pouch'
+            : undefined
+  const guessTitle =
+    pieces.length === 0
+      ? (guess.name ??
+        (guess.alternatives?.length === 2
+          ? materialName(guess.alternatives[0]) +
+            ' or ' +
+            materialName(guess.alternatives[1]).toLowerCase() +
+            '?'
+          : 'Material unclear'))
+      : summary(pieces)
+  const revise = (pieces?: Piece[]) => {
+    pick(undefined)
+    split(false)
+    update(pieces)
+  }
+  return (
+    <main className="wrap sub verdict custom-verdict">
+      <div className="split crumbs">
+        <button className="return" onClick={edit}>
+          <Pencil size={15} />
+          Correct scan
+        </button>
+        <button onClick={reset}>
+          <RotateCcw size={15} />
+          Check another item
+        </button>
+      </div>
+      <div className="story-grid">
+        <div className="story-photo">
+          <img src={review.scan.preview} alt="Your chosen photo" />
+        </div>
+        <div className="story-copy">
+          <h1
+            className={
+              pieces.length > 2 || guessTitle.length > 29 ? 'long' : ''
+            }
+          >
+            {pieces.length && !review.pieces
+              ? 'Likely ' +
+                guessTitle.replace(/\b[A-Z][a-z]+/g, (word) =>
+                  word.toLowerCase(),
+                )
+              : guessTitle}
+          </h1>
+          <p className="action-line">{call.action}</p>
+          <dl className="reality">
+            {pieces.length > 0 && (
+              <div>
+                <dt>{review.pieces ? 'Parts' : 'Photo'}</dt>
+                <dd>
+                  {!review.pieces && guess.name ? (
+                    <>
+                      <b>{guess.name}.</b>{' '}
+                      {guess.why ?? 'Check the parts below.'}
+                    </>
+                  ) : review.pieces ? (
+                    'Based on your edits.'
+                  ) : pieces.some(
+                      (p) => p.source === 'Barcode' || p.source === 'Label',
+                    ) ? (
+                    'From the marks and packaging details.'
+                  ) : (
+                    'Based on the photo. Check the parts below.'
+                  )}
+                </dd>
+              </div>
+            )}
+            <div>
+              <dt>Practice</dt>
+              <dd aria-live="polite">{call.reason}</dd>
+            </div>
+          </dl>
+          {call.separate && (
+            <div
+              className="chips attachment"
+              role="group"
+              aria-label="Are the parts attached?"
+            >
+              <button aria-pressed={!apart} onClick={() => split(false)}>
+                Stuck together
+              </button>
+              <button aria-pressed={apart} onClick={() => split(true)}>
+                Already apart
+              </button>
+            </div>
+          )}
+          {guess.warning && !review.pieces && (
+            <p className="warning">{guess.warning}</p>
+          )}
+          <MaterialEditor
+            alternatives={guess.alternatives}
+            value={pieces}
+            change={revise}
+            reset={() => revise()}
+          />
+        </div>
+      </div>
+      <div className="inferred-rate">
+        <LocationButton place={place} changePlace={changePlace} />
+        {!group && (
+          <span>
+            Recovery of this item <b>Unknown</b>
+          </span>
+        )}
+      </div>
+      {group && (
+        <div className="scan-stat">
+          <Stats id={group} place={place} />
+        </div>
+      )}
+      <details className="receipts-fold">
+        <summary>
+          See the evidence <ChevronDown size={16} />
+        </summary>
+        <Receipts ids={call.references} />
+        <SampleCredit example={review.scan.example} />
+      </details>
+      {(review.notes || review.lookup) && <LabelCheck review={review} />}
+      {part && info && (
+        <Comparison
+          id={report ?? 'rigid'}
+          link
+          comparisonKey={'custom:' + part}
+          unavailable={!report}
+          context={
+            safeForm === 'plant'
+              ? 'Garden waste needs its own comparison.'
+              : info.note
+          }
+          controls={
+            <PartOptions
+              prompt={pieces.length === 1 ? 'Material' : 'Which part?'}
+              choices={choices}
+              index={index}
+              choose={(i) => pick(pieces[i].id)}
+            />
+          }
+        />
+      )}
+    </main>
+  )
+}

@@ -1,16 +1,24 @@
 # byproduct
 
-**Does a yogurt lid really get recycled like a can?** [Check an item](https://byproduct.io/) · [Compare materials](https://byproduct.io/materials) · [Watch landfills](https://byproduct.io/landfills)
+**Does a yogurt lid really get recycled like a can?** [Check a photo](https://byproduct.io/?scan=1) · [Browse 44 items](https://byproduct.io/items) · [Compare materials](https://byproduct.io/materials) · [Watch landfills](https://byproduct.io/landfills)
 
 [![byproduct showing the yogurt lid check, photo scanner and common packaging questions](docs/byproduct.png)](https://byproduct.io/)
 
 A recycling symbol can survive a lot longer than the material. We follow everyday packaging past the bin, through sorting, resale, reprocessing and disposal.
 
-- [Yogurt](https://byproduct.io/check/yogurt) separates the cup, sleeve and seal. [Liquid cartons](https://byproduct.io/check/carton) show the layers a paper mill has to separate.
-- [Office paper](https://byproduct.io/materials/paper) shows the fiber lost for every 100 pounds collected. [Enzymatic PET](https://byproduct.io/materials/pet?route=enzymatic) shows how a process can save energy and produce more CO₂.
-- [Fairless](https://byproduct.io/landfills?site=fairless) pairs radar and optical imagery. Try the same detector on [a construction site](https://byproduct.io/landfills?site=stadium).
+- **How clean is clean?** Compare a smear with a spoonful in a [yogurt cup](https://byproduct.io/check/yogurt?wash=1). See how a recycler handles [unwashed milk jugs](https://byproduct.io/check/jug?wash=1) and why leftover liquid can send a [carton](https://byproduct.io/check/carton?wash=1) to an incinerator.
+- **Which bit gets recycled?** Separate the [pizza box](https://byproduct.io/check/pizza) from its scraps and liner. Pick a [carton layer](https://byproduct.io/check/carton) or [tray marking](https://byproduct.io/check/tray) for its own [illustrated comparison](docs/comparison.png).
+- **Is it worth it?** [Office paper](https://byproduct.io/materials/paper) shows the fiber lost for every 100 pounds collected. [Enzymatic PET](https://byproduct.io/materials/pet?route=enzymatic) shows how a process can save energy and produce more CO₂.
 
 Select the US, the EU or one of its 27 members. A national table can group several formats. Each measurement identifies its scope, and unreported values stay unknown. [Read the evidence](docs/SOURCES.md).
+
+## Landfill watch
+
+[![A growing trash pile and a 3D globe of estimated municipal waste generation](docs/landfills.png)](https://byproduct.io/landfills)
+
+The pile illustrates global municipal waste generation using the World Bank’s 2022 estimate. Turn the globe to compare totals and per-person rates across 217 economies. [Reproduce the calculation](research/waste/).
+
+The satellite viewer measures surface change separately. Start with exposed ground at [Fairless](https://byproduct.io/landfills?site=fairless), switch to change seen by both sensors, then try the same detector on [a construction site](https://byproduct.io/landfills?site=stadium).
 
 ## Run locally
 
@@ -23,7 +31,7 @@ npm start
 
 Open [the local app](http://localhost:5173/). The first start fetches an 89 MB pinned CLIP vision model and verifies its checksum. To supply it locally set `CLIP_DIR` to a directory containing `vision_model_quantized.onnx`. See [model details](research/vision/).
 
-Try **Check a photo → Try a real barcode photo**. CLIP, OCR and barcode decoding run in the browser. The on-device models load only for a scan. The optional lookup sends the barcode digits through the Worker to Open Food Facts. No account or API key is needed. The site stores the selected market locally.
+Try **Check a photo → Try an unlisted item**. The scanner can suggest a mix of materials even when the object has no catalog entry. Edit the parts before comparing them. CLIP, OCR and barcode decoding run in the browser. The on-device models load only for a scan. The optional lookup sends the barcode digits through the Worker to Open Food Facts. No account or API key is needed. The site stores the selected market locally.
 
 ## Check the result
 
@@ -49,7 +57,7 @@ For cross-browser testing, install the matching Playwright binaries and set `BRO
 
 [wrangler.jsonc](wrangler.jsonc) configures a Cloudflare Worker with static assets on [byproduct.io](https://byproduct.io/). The Worker handles `/api/product/<GTIN>`. With deployment access to the project, `npm run deploy` runs tests and the build before publishing. Use a separate Worker name and domain for forks. Never commit credentials.
 
-The [release script](scripts/deploy.ts) saves the last successful build under `.cache/published`. When its entry point matches the live site, it stages new hashed assets with the previous pages, waits for propagation and verifies the files byte for byte before switching pages. Previously opened tabs can request chunks from the last build. First deployments and machines without a matching snapshot use a single upload. `npm run cf:check` exercises the upload plan without publishing.
+The [release script](scripts/deploy.ts) saves the last successful build under `.cache/published`. When its entry point matches the live site, it stages new hashed assets, image paths and vision files with the previous pages, waits for propagation and verifies the new files byte for byte before switching pages. Previously opened tabs can request chunks from the last build. First deployments and machines without a matching snapshot use a single upload. `npm run cf:check` exercises the upload plan without publishing.
 
 ## Investigate a different question
 

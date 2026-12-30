@@ -12,11 +12,11 @@ import {
   Menu,
   X,
 } from 'lucide-react'
-import { items, isId, type Id } from './catalog'
+import { items, isId, type Id, ids, categories } from './catalog'
 import { type Here, LocationButton, Modal, Pic, TextLink } from './common'
 import { type Review, ReviewPanel, Verdict } from './Check'
 import { country, places, type Place } from './rules'
-import { Finder, Materials, SearchBox } from './Materials'
+import { Finder, Materials, SearchBox, matches, itemPath } from './Materials'
 import { Landfills } from './Landfills'
 import { Methods } from './Methods'
 import { normalize, REPO } from './routes'
@@ -25,6 +25,8 @@ import { stories } from './stories'
 import { Strike } from './Marks'
 import { UsUnits } from './units'
 import { MaterialPage } from './Comparison'
+import { MaterialVerdict } from './MaterialVerdict'
+import { SampleCredit } from './Composition'
 import { isMaterial } from './impact'
 const examples: Id[] = [
   'pizza',
@@ -34,7 +36,11 @@ const examples: Id[] = [
   'cup',
   'tray',
   'bag',
-  'cable',
+  'jug',
+  'pump',
+  'mailer',
+  'pod',
+  'earbuds',
 ]
 const links = [
   ['/', 'Item checker'],
@@ -58,7 +64,8 @@ function Header({ path, place, changePlace }: Here & { path: string }) {
               aria-current={
                 path === href ||
                 (href === '/materials' && path.startsWith('/materials/')) ||
-                (href === '/' && path.startsWith('/check/'))
+                (href === '/' &&
+                  (path === '/items' || path.startsWith('/check/')))
                   ? 'page'
                   : undefined
               }
@@ -126,6 +133,96 @@ function LocationModal({
         {!hits.length && <p>No match. Try the US or an EU country.</p>}
       </div>
     </Modal>
+  )
+}
+function Cards({
+  rows,
+  home = false,
+  query = '',
+}: {
+  rows: Id[]
+  home?: boolean
+  query?: string
+}) {
+  return (
+    <div className="cards">
+      {rows.map((id) => (
+        <a className="item-card" key={id} href={itemPath(id, query)}>
+          <Pic id={id} />
+          <div>
+            <span>{items[id].name}</span>
+            <ArrowUpRight size={18} />
+          </div>
+          <p>{home ? stories[id].hint : stories[id].title}</p>
+        </a>
+      ))}
+    </div>
+  )
+}
+function Items({ photo }: { photo: () => void }) {
+  const [query, search] = useState('')
+  const [category, choose] = useState('All')
+  const rows = ids.filter(
+    (id) =>
+      (category === 'All' || items[id].category === category) &&
+      matches(id, query),
+  )
+  return (
+    <main className="wrap sub browse">
+      <div className="split">
+        <h1>Everyday items</h1>
+        <button className="primary" onClick={photo}>
+          <Camera size={19} />
+          Check a photo
+        </button>
+      </div>
+      <SearchBox
+        value={query}
+        set={search}
+        placeholder="Find an item or material"
+      />
+      <div
+        className="chips category"
+        role="group"
+        aria-label="Filter by material"
+      >
+        {['All', ...categories].map((option) => (
+          <button
+            key={option}
+            aria-pressed={category === option}
+            onClick={() => choose(option)}
+          >
+            {option}
+          </button>
+        ))}
+      </div>
+      {rows.length ? (
+        <Cards rows={rows} query={query} />
+      ) : (
+        <div className="miss">
+          <h2>
+            No match in{' '}
+            {category === 'All' ? 'the list' : category.toLowerCase()}.
+          </h2>
+          <p>Try a photo. We can still check the parts.</p>
+          <button className="secondary" onClick={photo}>
+            <Camera size={20} />
+            Scan this item
+          </button>
+          {(category !== 'All' || query) && (
+            <button
+              className="photo-switch"
+              onClick={() => {
+                choose('All')
+                search('')
+              }}
+            >
+              Clear filters
+            </button>
+          )}
+        </div>
+      )}
+    </main>
   )
 }
 function Home({
@@ -226,22 +323,11 @@ function Home({
       <section className="examples">
         <div className="split">
           <h2>Everyday items</h2>
-          <button onClick={find} className="all">
-            See all <ArrowRight size={17} />
-          </button>
+          <a href="/items" className="all">
+            See all {ids.length} <ArrowRight size={17} />
+          </a>
         </div>
-        <div className="cards">
-          {examples.map((id) => (
-            <a className="item-card" key={id} href={'/check/' + id}>
-              <Pic id={id} />
-              <div>
-                <span>{items[id].name}</span>
-                <ArrowUpRight size={18} />
-              </div>
-              <p>{stories[id].hint}</p>
-            </a>
-          ))}
-        </div>
+        <Cards rows={examples} home />
       </section>
       <section className="further">
         <a href="/materials/pet?route=enzymatic">
@@ -302,12 +388,14 @@ export default function App({ path }: { path: string }) {
   const [scan, setScan] = useState<Scan>(),
     [busy, update] = useState(''),
     [error, fail] = useState('')
-  const [result, setResult] = useState<{ id: Id; review: Review }>()
+  const [result, setResult] = useState<{ id: Id | 'custom'; review: Review }>()
   const input = useRef<HTMLInputElement>(null),
     camera = useRef<HTMLInputElement>(null)
   const ctrl = useRef<AbortController | null>(null)
   useEffect(() => {
-    const linked = new URLSearchParams(location.search).get('place')
+    const params = new URLSearchParams(location.search)
+    const linked = params.get('place')
+    if (path === '/' && params.get('scan') === '1') toggle('photo')
     try {
       const p = country(linked || localStorage.getItem('byproduct.place'))
       if (p) {
@@ -331,18 +419,21 @@ export default function App({ path }: { path: string }) {
       }
     } catch {}
   }
-  async function sample() {
+  async function sample(example: 'scissors' | 'sleeve') {
     try {
       const abort = new AbortController()
       ctrl.current = abort
       update('Opening the example…')
-      const response = await fetch('/product/sleeve.jpg', {
+      const response = await fetch('/product/' + example + '.jpg', {
         signal: abort.signal,
       })
       if (!response.ok) throw Error()
       const blob = await response.blob()
       if (!abort.signal.aborted)
-        await enqueue(new File([blob], 'sleeve.jpg', { type: 'image/jpeg' }))
+        await enqueue(
+          new File([blob], example + '.jpg', { type: 'image/jpeg' }),
+          example,
+        )
     } catch {
       if (ctrl.current && !ctrl.current.signal.aborted) {
         fail('Could not load the example. Choose your own file.')
@@ -358,7 +449,7 @@ export default function App({ path }: { path: string }) {
     update('')
     fail('')
   }
-  async function enqueue(file?: File) {
+  async function enqueue(file?: File, example?: Scan['example']) {
     if (!file) return
     close()
     const abort = new AbortController()
@@ -375,7 +466,7 @@ export default function App({ path }: { path: string }) {
         },
         abort.signal,
       )
-      if (active()) setScan(read)
+      if (active()) setScan({ ...read, example })
     } catch (e) {
       if (active())
         fail(
@@ -389,38 +480,64 @@ export default function App({ path }: { path: string }) {
   }
   const key = result?.id ?? (path.startsWith('/check/') ? path.slice(7) : '')
   const material = path.startsWith('/materials/') ? path.slice(11) : ''
-  const page = isMaterial(material) ? (
-    <MaterialPage id={material} />
-  ) : isId(key) ? (
-    <Verdict
-      id={key}
-      review={result?.review}
-      reset={() => {
-        if (result) {
-          setResult(undefined)
-          window.scrollTo(0, 0)
-        } else location.assign('/')
-      }}
-      {...here}
-    />
-  ) : path === '/' ? (
-    <Home
-      drop={enqueue}
-      photo={() => toggle('photo')}
-      find={() => toggle('find')}
-    />
-  ) : path === '/materials' ? (
-    <Materials />
-  ) : path === '/landfills' ? (
-    <Landfills />
-  ) : path === '/methods' ? (
-    <Methods />
-  ) : (
-    <main className="wrap sub">
-      <h1>Page not found</h1>
-      <a href="/">Return to the item checker</a>
-    </main>
-  )
+  function edit() {
+    if (!result) return
+    setScan(result.review.scan)
+    toggle('photo')
+  }
+  function reset() {
+    if (result) {
+      setResult(undefined)
+      window.scrollTo(0, 0)
+    } else location.assign('/')
+  }
+  const page =
+    result?.id === 'custom' ? (
+      <MaterialVerdict
+        review={result.review}
+        edit={edit}
+        reset={reset}
+        update={(pieces) =>
+          setResult({ ...result, review: { ...result.review, pieces } })
+        }
+        {...here}
+      />
+    ) : isMaterial(material) ? (
+      <MaterialPage id={material} />
+    ) : isId(key) ? (
+      <Verdict
+        id={key}
+        review={result?.review}
+        reset={reset}
+        edit={edit}
+        byMaterial={() => {
+          if (result) {
+            setResult({ id: 'custom', review: result.review })
+            window.scrollTo(0, 0)
+          }
+        }}
+        {...here}
+      />
+    ) : path === '/' ? (
+      <Home
+        drop={enqueue}
+        photo={() => toggle('photo')}
+        find={() => toggle('find')}
+      />
+    ) : path === '/items' ? (
+      <Items photo={() => toggle('photo')} />
+    ) : path === '/materials' ? (
+      <Materials />
+    ) : path === '/landfills' ? (
+      <Landfills />
+    ) : path === '/methods' ? (
+      <Methods />
+    ) : (
+      <main className="wrap sub">
+        <h1>Page not found</h1>
+        <a href="/">Return to the item checker</a>
+      </main>
+    )
   return (
     <UsUnits.Provider value={place.region === 'US'}>
       <Header {...here} path={path} />
@@ -452,13 +569,14 @@ export default function App({ path }: { path: string }) {
       )}
       {modal === 'find' && (
         <Modal title="Find an item" close={close}>
-          <Finder />
+          <Finder photo={() => toggle('photo')} />
         </Modal>
       )}
       {modal === 'photo' &&
         (scan ? (
           <ReviewPanel
             scan={scan}
+            initial={result?.review.scan === scan ? result : undefined}
             close={close}
             submit={(id, review) => {
               setResult({ id, review })
@@ -509,9 +627,9 @@ export default function App({ path }: { path: string }) {
                   <Camera size={19} />
                   Take a photo
                 </button>
-                <p>Include the label or barcode.</p>
+                <p>No listing needed. Include the label if you can.</p>
                 <small>On-device scan · ~110 MB on first use.</small>
-                <button className="try-scan" onClick={sample}>
+                <button className="try-scan" onClick={() => sample('sleeve')}>
                   <img src="/product/sleeve.jpg" alt="" />
                   <span>
                     Try a real barcode photo
@@ -519,6 +637,18 @@ export default function App({ path }: { path: string }) {
                   </span>
                   <ArrowRight size={17} />
                 </button>
+                <button
+                  className="try-scan unlisted"
+                  onClick={() => sample('scissors')}
+                >
+                  <img src="/product/scissors.jpg" alt="" />
+                  <span>
+                    Try an unlisted item
+                    <small>Scissors · metal and plastic</small>
+                  </span>
+                  <ArrowRight size={17} />
+                </button>
+                <SampleCredit example="scissors" />
               </div>
             )}
           </Modal>

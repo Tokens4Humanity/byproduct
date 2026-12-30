@@ -7,6 +7,7 @@ const html = await readFile('dist/index.html', 'utf-8')
 // The home photo, tapered label and pointer are separate web layers.
 // Social previews need to show the assembled design.
 await copyFile('docs/byproduct.png', 'dist/share.png')
+await copyFile('docs/landfills.png', 'dist/watch/overview.png')
 const esc = (x: string) =>
   x.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
 for (const [url, [title, desc]] of Object.entries({
@@ -19,7 +20,7 @@ for (const [url, [title, desc]] of Object.entries({
   const picture = url.startsWith('/check/')
     ? '/images/' + url.slice(7) + '.webp'
     : url === '/landfills'
-      ? '/watch/fairless-1.png'
+      ? '/watch/overview.png'
       : url.startsWith('/materials')
         ? '/images/bottle.webp'
         : '/share.png'
@@ -44,7 +45,9 @@ for (const [url, [title, desc]] of Object.entries({
         esc(
           picture === '/share.png'
             ? 'byproduct. Don’t lick the lid. An open yogurt cup and foil seal.'
-            : title,
+            : picture === '/watch/overview.png'
+              ? 'An accumulating trash pile and a 3D globe of estimated municipal waste generation.'
+              : title,
         ) +
         '"/>',
     )

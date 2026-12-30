@@ -45,3 +45,46 @@ test('Publish assets before the new HTML and keep the prior chunks for open tabs
     ),
   )
 })
+
+test('Stage new illustration, photo and vision paths without replacing the old client or its data', async (t) => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'byproduct-'))
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const [a, b] = ['a', 'b'].map((x) => path.join(root, x))
+  for (const dir of [a, b]) {
+    await mkdir(path.join(dir, 'assets'), { recursive: true })
+    await writeFile(path.join(dir, 'assets/index.js'), 'same')
+    await writeFile(path.join(dir, 'index.html'), dir)
+    await writeFile(path.join(dir, 'labels.json'), dir)
+  }
+  for (const name of [
+    'images/pod.webp',
+    'watch/heap.webp',
+    'product/scissors.jpg',
+    'forms.json',
+    'surfaces.json',
+    'watch/not-a-photo.html',
+    'robots.txt',
+  ]) {
+    await mkdir(path.dirname(path.join(b, name)), { recursive: true })
+    await writeFile(path.join(b, name), name)
+  }
+  const { stage, media } = await plan(b, a, path.join(root, 'scratch'))
+  assert(stage)
+  assert.deepEqual(media, [
+    'forms.json',
+    'images/pod.webp',
+    'product/scissors.jpg',
+    'surfaces.json',
+    'watch/heap.webp',
+  ])
+  assert.equal(await readFile(path.join(stage, 'index.html'), 'utf8'), a)
+  assert.equal(await readFile(path.join(stage, 'labels.json'), 'utf8'), a)
+  assert(!existsSync(path.join(stage, 'watch/not-a-photo.html')))
+  assert(!existsSync(path.join(stage, 'robots.txt')))
+  await verifyAssets(
+    stage,
+    media,
+    async (input) => new Response(new URL(String(input)).pathname.slice(1)),
+    '',
+  )
+})

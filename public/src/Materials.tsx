@@ -12,16 +12,37 @@ import {
 } from './impact'
 import { mass, useUS } from './units'
 import { Relative } from './Comparison'
+import { hasPrep } from './food'
+
+const cleaning =
+  /\b(wash(?:ed|ing)?|rins(?:e|ing|ed)|scrub(?:bing)?|residues?|dirty|clean(?:ing)?)\b/i
+const questionWords =
+  /\b(a|an|are|before|do|does|for|have|how|i|in|is|it|left|me|my|need|of|on|recycling|recycle|should|the|to|what|with)\b/g
+
+export function itemPath(id: Id, q = '') {
+  return '/check/' + id + (hasPrep(id) && cleaning.test(q) ? '?wash=1' : '')
+}
 export function matches(id: Id, query: string) {
   const it = items[id]
   const text = [it.name, it.category, it.material, it.keywords]
     .join(' ')
     .toLowerCase()
-  return query
+  const q = query
     .toLowerCase()
-    .trim()
-    .split(/\s+/)
-    .every((w) => text.includes(w))
+    .replace(/[?,!.]/g, ' ')
+    .replace(/\b(bottle|jug|jar|cup|tub|carton|tray|can|lid)s\b/g, '$1')
+  const hasWords = (input: string) =>
+    input
+      .trim()
+      .split(/\s+/)
+      .every((w) => text.includes(w))
+  if (hasWords(q)) return true
+  if (!hasPrep(id) || !cleaning.test(q)) return false
+  const topic = q
+    .replace(/^\s*can i /, '')
+    .replace(questionWords, ' ')
+    .replace(cleaning, ' ')
+  return hasWords(topic)
 }
 export function SearchBox({
   value,
@@ -45,7 +66,7 @@ export function SearchBox({
     </label>
   )
 }
-export function Finder() {
+export function Finder({ photo }: { photo: () => void }) {
   const [q, set] = useState('')
   const rows = ids.filter((id) => matches(id, q))
   return (
@@ -53,7 +74,7 @@ export function Finder() {
       <SearchBox value={q} set={set} />
       <div className="optionList">
         {rows.map((k) => (
-          <a href={'/check/' + k} key={k}>
+          <a href={itemPath(k, q)} key={k}>
             <Pic id={k} />
             <span>
               {items[k].name}
@@ -62,7 +83,14 @@ export function Finder() {
             <ArrowRight size={17} />
           </a>
         ))}
-        {!rows.length && <p>No match. Try a material name.</p>}
+        {!rows.length && (
+          <div className="miss">
+            <p>No match. A photo can still tell us the likely materials.</p>
+            <button className="primary" onClick={photo}>
+              Check a photo <ArrowRight size={17} />
+            </button>
+          </div>
+        )}
       </div>
     </>
   )

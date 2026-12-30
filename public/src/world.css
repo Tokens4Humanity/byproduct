@@ -1,0 +1,491 @@
+.watch.sub {
+  padding-top: 46px;
+}
+.world-title,
+.globe-header,
+.waste-number,
+.country-stat,
+.country-stat > div,
+.world-title a,
+.globe-grab,
+.rankings,
+.waste-toggle,
+.world-note summary {
+  display: flex;
+  align-items: center;
+}
+.world-title,
+.country-stat,
+.globe-header {
+  justify-content: space-between;
+}
+.world-title a {
+  gap: 6px;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 600;
+}
+.world-title a:hover {
+  text-decoration: underline;
+}
+.waste-world {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(318px, 1fr);
+  gap: 5%;
+  align-items: center;
+  margin: 34px 0 14px;
+}
+.waste-left,
+.globe-panel {
+  min-width: 0;
+}
+.waste-left {
+  text-align: center;
+  position: relative;
+}
+.waste-left p {
+  color: var(--gray);
+  font-size: 16px;
+  line-height: 1.35;
+  max-width: none;
+  margin: 0;
+}
+.waste-left .waste-lead {
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-weight: 550;
+}
+.waste-number {
+  gap: 14px;
+  margin: 6px 0 7px;
+  justify-content: center;
+  line-height: 1.11;
+  letter-spacing: -0.064em;
+  font-size: clamp(36px, 4.6vw, 65px);
+  font-weight: 710;
+  color: #df2d21;
+}
+.waste-number span {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.waste-number b {
+  font-weight: inherit;
+}
+.waste-number button,
+.globe-reset {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d5dae2;
+  color: var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  flex: none;
+}
+.waste-number button:hover,
+.globe-reset:hover {
+  background: #f2f5fa;
+}
+.waste-flow strong {
+  color: #21252b;
+  font-weight: 600;
+}
+.trash-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.885;
+  max-height: 395px;
+  margin: auto;
+}
+.trash-stage:before {
+  content: '';
+  position: absolute;
+  inset: auto 10% 3%;
+  height: 4%;
+  background: #33231745;
+  border-radius: 100%;
+  filter: blur(10px);
+}
+.trash-stage canvas,
+.trash-stage img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  bottom: 0;
+  object-fit: contain;
+  object-position: bottom;
+}
+.trash-stage img {
+  width: 75%;
+  left: 12.5%;
+}
+.waste-world .globe-panel {
+  max-width: 390px;
+}
+.globe-panel .globe-header h2 {
+  font-size: clamp(19px, 1.55vw, 22px);
+  margin: 0;
+  letter-spacing: -0.04em;
+}
+.waste-toggle {
+  background: #f0f2f6;
+  border-radius: 24px;
+  padding: 3px;
+}
+.waste-toggle button {
+  padding: 7px 12px;
+  color: #444d5e;
+  font-weight: 540;
+  border-radius: 22px;
+  font-size: 13px;
+}
+.waste-toggle button[aria-pressed='true'] {
+  color: white;
+  background: #15191f;
+}
+.planet {
+  position: relative;
+  max-width: 348px;
+  margin: 2px auto;
+}
+.planet:before {
+  position: absolute;
+  content: '';
+  bottom: 4.5%;
+  left: 22%;
+  right: 22%;
+  height: 8%;
+  background: #1b365432;
+  filter: blur(12px);
+  border-radius: 100%;
+}
+.planet canvas {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+  outline-offset: -2px;
+  user-select: none;
+  border-radius: 50%;
+}
+.planet canvas:active {
+  cursor: grabbing;
+}
+.globe-grab,
+.globe-reset {
+  position: absolute;
+  bottom: 5%;
+  right: 0;
+}
+.globe-grab {
+  left: 0;
+  right: auto;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--gray);
+  pointer-events: none;
+}
+.country-stat {
+  gap: 8px;
+  line-height: 1.24;
+  font-size: 19px;
+  letter-spacing: -0.037em;
+}
+.country-stat > div {
+  position: relative;
+  gap: 6px;
+  color: var(--blue);
+  min-width: 0;
+}
+.country-stat > div svg {
+  flex: none;
+}
+.country-stat strong {
+  font-weight: 620;
+  overflow-wrap: anywhere;
+}
+.country-stat select {
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+}
+.country-stat > div:focus-within {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.country-stat b {
+  white-space: nowrap;
+}
+.rankings {
+  justify-content: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 10px;
+}
+.rankings button {
+  font-size: 14px;
+  font-weight: 520;
+  line-height: 1.28;
+  padding: 4px 0;
+}
+.rankings span {
+  color: var(--gray);
+  margin-right: 1px;
+}
+.rankings button[aria-pressed='true'],
+.rankings button:hover {
+  color: var(--blue);
+}
+.world-note {
+  border: 0;
+  padding: 0 0 20px;
+  margin-top: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.world-note summary {
+  font-weight: 450;
+  font-size: 14px;
+  gap: 6px;
+  color: var(--gray);
+  justify-content: flex-start;
+  padding: 8px 0;
+}
+.world-note p {
+  font-size: 15px;
+  max-width: 700px;
+}
+.watch #satellites {
+  font-size: clamp(27px, 3vw, 40px);
+  margin: 42px 0 10px;
+  letter-spacing: -0.052em;
+  scroll-margin-top: 28px;
+}
+.watch .lead {
+  margin: 0 0 24px;
+  font-size: 17px;
+}
+@media (min-width: 801px) and (max-width: 1080px) {
+  .waste-world {
+    column-gap: 3%;
+    grid-template-columns: 1.55fr minmax(298px, 1fr);
+  }
+  .planet {
+    max-width: 290px;
+  }
+  .waste-toggle button {
+    padding: 7px 9px;
+  }
+  .country-stat {
+    font-size: 17px;
+  }
+  .rankings {
+    gap: 12px;
+  }
+  .globe-panel .globe-header h2 {
+    font-size: 18px;
+  }
+}
+@media (max-width: 800px) {
+  .watch.sub {
+    padding-top: 30px;
+  }
+  .waste-world {
+    display: block;
+    margin: 32px auto 16px;
+  }
+  .waste-left {
+    max-width: 570px;
+    margin: auto;
+  }
+  .waste-number {
+    font-size: clamp(34px, 8.6vw, 52px);
+    gap: 10px;
+  }
+  .waste-left .waste-lead {
+    font-size: 18px;
+  }
+  .waste-left .waste-flow {
+    font-size: 15px;
+  }
+  .globe-panel {
+    margin: 25px auto 0;
+  }
+  .planet {
+    max-width: 280px;
+  }
+  .country-stat {
+    font-size: 18px;
+  }
+  .world-note summary {
+    font-size: 13px;
+  }
+  .watch #satellites {
+    margin-top: 32px;
+  }
+}
+@media (max-width: 555px) {
+  .world-title {
+    gap: 12px;
+  }
+  .world-title h1 {
+    font-size: clamp(26px, 7.3vw, 37px);
+  }
+  .world-title a {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .world-title a svg {
+    flex: none;
+  }
+  .waste-number button {
+    width: 30px;
+    height: 30px;
+  }
+  .rankings {
+    gap: 7px 12px;
+  }
+  .rankings button {
+    font-size: 13px;
+  }
+  .waste-toggle button {
+    padding: 6px 9px;
+  }
+  .globe-panel .globe-header h2 {
+    font-size: 18px;
+  }
+}
+@media (max-width: 375px) {
+  .waste-number {
+    font-size: 30px;
+  }
+  .globe-panel .globe-header h2 {
+    font-size: 16px;
+  }
+  .waste-toggle button {
+    font-size: 12px;
+    padding: 6px 7px;
+  }
+  .world-title a {
+    max-width: 82px;
+    line-height: 1.2;
+  }
+  .country-stat {
+    font-size: 16px;
+  }
+}
+
+.rankings .see-ranks {
+  display: inline-flex;
+  gap: 3px;
+  margin-left: auto;
+  color: var(--blue);
+}
+.rankings .see-ranks:hover {
+  text-decoration: underline;
+}
+.map-key {
+  display: flex;
+  align-items: center;
+  margin: 15px 0 11px;
+  color: var(--gray);
+  gap: 3px;
+  font-size: 12px;
+}
+.map-key i,
+.waste-list button i {
+  height: 11px;
+  width: 11px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px #0000000c;
+}
+.map-key span {
+  margin: 0 2px;
+}
+.map-key small {
+  margin: 0 0 0 auto;
+  font-size: 12px;
+}
+.waste-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: min(480px, 52vh);
+  font-variant-numeric: tabular-nums;
+}
+.waste-list button {
+  display: grid;
+  grid-template-columns: 26px 12px 1fr auto;
+  width: 100%;
+  text-align: left;
+  gap: 10px;
+  align-items: center;
+  padding: 11px 6px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  min-height: 44px;
+  line-height: 1.28;
+}
+.waste-list button span:first-child {
+  color: var(--gray);
+  text-align: right;
+  font-size: 13px;
+  font-weight: 450;
+}
+.waste-list button b {
+  font-size: 14px;
+  white-space: nowrap;
+  letter-spacing: -0.03em;
+  font-weight: 605;
+}
+.waste-list button[aria-pressed='true'],
+.waste-list button:hover {
+  background: #eff4ff;
+  color: var(--blue);
+}
+@media (max-width: 440px) {
+  .waste-list button {
+    font-size: 14px;
+    grid-template-columns: 20px 10px 1fr auto;
+    gap: 7px;
+    padding: 10px 1px;
+  }
+  .waste-list button b,
+  .waste-list button span:first-child {
+    font-size: 12px;
+  }
+  .map-key small {
+    font-size: 11px;
+  }
+  .map-key i,
+  .waste-list button i {
+    width: 9px;
+    height: 9px;
+  }
+}
+@media (max-width: 370px) {
+  .map-key {
+    gap: 2px;
+    font-size: 11px;
+  }
+  .map-key i {
+    width: 8px;
+  }
+  .rankings {
+    gap: 6px 9px;
+  }
+  .rankings button {
+    font-size: 12px;
+  }
+}

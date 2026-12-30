@@ -1,5 +1,11 @@
 import * as ort from 'onnxruntime-web/wasm'
-import { rank } from './recognition'
+import {
+  rank,
+  rankSignals,
+  type Surface,
+  type Form,
+  type Signals,
+} from './recognition'
 ort.env.wasm.numThreads = 1
 ort.env.wasm.wasmPaths = self.location.origin + '/models/'
 const bytes = async (url: string) => {
@@ -7,7 +13,7 @@ const bytes = async (url: string) => {
   if (!response.ok) throw Error('Missing model asset')
   return new Uint8Array(await response.arrayBuffer())
 }
-self.onmessage = async ({ data }: MessageEvent<Float32Array>) => {
+self.onmessage = async ({ data }: MessageEvent<Float32Array[]>) => {
   try {
     let done = 0
     const files = await Promise.all(
@@ -24,17 +30,52 @@ self.onmessage = async ({ data }: MessageEvent<Float32Array>) => {
       offset += file.length
     }
     if (offset !== model.length) throw Error('Incomplete model')
-    const labels = await (await fetch('/labels.json')).json()
+    const read = async <T extends string>(
+      file: string,
+    ): Promise<Record<T, number[][]>> => {
+      const response = await fetch('/' + file + '.json')
+      if (!response.ok) throw Error('Missing ' + file)
+      return response.json()
+    }
+    const [labels, heads] = await Promise.all([
+      read('labels').catch(() => undefined),
+      Promise.all([read<Form>('forms'), read<Surface>('surfaces')]).catch(
+        () => undefined,
+      ),
+    ])
+    if (!heads && !labels) throw Error('Image vocabulary unavailable')
     const session = await ort.InferenceSession.create(model, {
       executionProviders: ['wasm'],
       graphOptimizationLevel: 'all',
     })
-    const result = await session.run({
-      pixel_values: new ort.Tensor('float32', data, [1, 3, 224, 224]),
-    })
-    self.postMessage({
-      matches: rank(result.image_embeds.data as Float32Array, labels),
-    })
+    const embed = async (frame: Float32Array) => {
+      const result = await session.run({
+        pixel_values: new ort.Tensor('float32', frame, [1, 3, 224, 224]),
+      })
+      return result.image_embeds.data as Float32Array
+    }
+    const z = await embed(data[0])
+    const matches = labels ? rank(z, labels) : []
+    let signals: Signals | undefined
+    if (heads) {
+      const [forms, surfaces] = heads
+      signals = {
+        forms: rankSignals(z, forms),
+        surfaces: rankSignals(z, surfaces),
+        regions: [],
+      }
+      self.postMessage({ detail: true })
+      // Reuse the same model for both ends of a long object. A bad crop
+      // must not discard the whole-image result.
+      for (const frame of data.slice(1)) {
+        try {
+          signals.regions.push(rankSignals(await embed(frame), surfaces))
+        } catch {
+          break
+        }
+      }
+    }
+    self.postMessage({ matches, signals })
     await session.release()
   } catch (e) {
     self.postMessage({

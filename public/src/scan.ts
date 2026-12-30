@@ -1,4 +1,4 @@
-import { type Match, type Scan, validCode } from './recognition'
+import { type Vision, type Scan, validCode } from './recognition'
 async function load(file: File) {
   if (!file.size || file.size > 25 * 1024 * 1024)
     throw Error('Choose a photo under 25 MB.')
@@ -58,12 +58,45 @@ function pixels(canvas: HTMLCanvasElement) {
   }
   return { data, dark: dark > 5200 }
 }
+// Sample the ends where handles, closures or different finishes often sit.
+function details(image: HTMLCanvasElement) {
+  const { width: w, height: h } = image
+  const side = Math.min(w, h, Math.round(0.65 * Math.max(w, h)))
+  if (side < 48) return []
+  return [0.05, 0.95].map((edge) => {
+    const crop = document.createElement('canvas')
+    crop.width = crop.height = 224
+    const x = (w - side) * (w >= h ? edge : 0.5)
+    const y = (h - side) * (h > w ? edge : 0.5)
+    const ctx = crop.getContext('2d', { willReadFrequently: true })!
+    ctx.imageSmoothingQuality = 'high'
+    ctx.drawImage(image, x, y, side, side, 0, 0, 224, 224)
+    return pixels(crop).data
+  })
+}
+// Inspect the unpadded image. A solid color against a white letterbox
+// otherwise looks like a crisply outlined product to the classifier.
+function blank(image: HTMLCanvasElement) {
+  const { width, height } = image
+  if (Math.min(width, height) < 8) return true
+  const rgb = image.getContext('2d')!.getImageData(0, 0, width, height).data
+  let sum = 0,
+    sq = 0,
+    n = 0
+  for (let i = 0; i < rgb.length; i += 4) {
+    const y = (rgb[i] + 2 * rgb[i + 1] + rgb[i + 2]) / 4
+    sum += y
+    sq += y * y
+    n++
+  }
+  return sq / n - (sum / n) ** 2 < 9
+}
 function classify(
-  data: Float32Array,
+  data: Float32Array[],
   update: (s: string) => void,
   signal: AbortSignal,
 ) {
-  return new Promise<Match[]>((resolve, reject) => {
+  return new Promise<Vision>((resolve, reject) => {
     const w = new Worker(new URL('./vision.worker.ts', import.meta.url), {
       type: 'module',
     })
@@ -83,6 +116,10 @@ function classify(
       reject(Error(e.message))
     }
     w.onmessage = ({ data }) => {
+      if (data.detail) {
+        update('Checking the materials up close…')
+        return
+      }
       if (data.done) {
         update(
           data.done === 5
@@ -93,9 +130,12 @@ function classify(
       }
       close()
       if (data.error) reject(Error(data.error))
-      else resolve(data.matches)
+      else resolve(data)
     }
-    w.postMessage(data, [data.buffer])
+    w.postMessage(
+      data,
+      data.map((a) => a.buffer),
+    )
   })
 }
 async function ocr(canvas: HTMLCanvasElement, signal: AbortSignal) {
@@ -216,10 +256,21 @@ export async function scanPhoto(
   const failures: string[] = []
   signal.throwIfAborted()
   update('Checking shape, print and barcode on this device…')
-  const [matches, text, code] = await Promise.all([
-    classify(data, update, signal).catch(() => {
-      failures.push('Object recognition unavailable. Choose the item manually.')
-      return [] as Match[]
+  if (blank(frame(img, 160)))
+    return {
+      preview,
+      dark: false,
+      matches: [],
+      text: '',
+      code: '',
+      failures: ['Too little detail. Try another angle or pick the materials.'],
+    }
+  const [vision, text, code] = await Promise.all([
+    classify([data, ...details(canvas)], update, signal).catch((): Vision => {
+      failures.push(
+        'Photo check unavailable. Try the label or pick the materials.',
+      )
+      return { matches: [] }
     }),
     ocr(print, signal).catch(() => {
       failures.push(
@@ -233,5 +284,7 @@ export async function scanPhoto(
     }),
   ])
   signal.throwIfAborted()
-  return { preview, dark, matches, text, code, failures }
+  if (vision.matches.length && !vision.signals)
+    failures.push('Extra material check unavailable.')
+  return { preview, dark, ...vision, text, code, failures }
 }

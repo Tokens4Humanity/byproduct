@@ -1,0 +1,148 @@
+.story-help {
+  display: flow-root;
+  --gap: clamp(16px, 2.4vw, 36px);
+  margin-top: 10px;
+}
+.story-help .wash-question {
+  float: left;
+  margin-right: var(--gap);
+}
+.story-help .receipts-fold p {
+  clear: both;
+}
+.story-help .modal-title h2 {
+  margin-bottom: 0;
+}
+.story-help .modal-body {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  max-height: calc(90dvh - 2px);
+  padding-bottom: 0;
+}
+.story-help .wash-answer {
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  margin: -12px -7px 0;
+  padding: 12px 7px 22px;
+  mask-image: linear-gradient(transparent, black 12px);
+}
+.story-help .receipts-fold {
+  margin-top: 0;
+  display: block;
+}
+.story-help .receipts-fold summary,
+.wash-question {
+  min-height: 40px;
+  font-size: 15px;
+}
+.wash-question {
+  color: var(--blue);
+  font-weight: 630;
+  gap: 6px;
+}
+.wash-question:hover {
+  text-decoration: underline;
+}
+.food-pictures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.food-pictures figure {
+  text-align: center;
+  border-radius: 14px;
+  margin: 0;
+  padding: 13px 3px 14px;
+  background: #f3f6fa;
+}
+.food-pictures figure > svg {
+  max-width: 100%;
+  width: 142px;
+  margin-bottom: 6px;
+}
+.food-pictures figcaption {
+  font-size: 16px;
+  font-weight: 680;
+  letter-spacing: -0.03em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+.food-pictures figcaption svg {
+  color: var(--blue);
+}
+.food-pictures figure + figure figcaption svg {
+  color: var(--red);
+}
+.food-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.wash-answer p {
+  font-size: 16px;
+  line-height: 1.48;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.wash-answer h3 {
+  font-size: 19px;
+  margin: 19px 0 6px;
+}
+.wash-answer h3 + p {
+  color: var(--gray);
+}
+.wash-answer details {
+  margin-top: 15px;
+}
+.wash-answer .receipts a {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+  .story-help {
+    --gap: 16px;
+  }
+  .story-help .receipts-fold summary,
+  .wash-question {
+    font-size: 14px;
+    gap: 4px;
+  }
+}
+@media (max-width: 460px) {
+  .food-pictures {
+    gap: 8px;
+  }
+  .food-pictures figcaption {
+    font-size: 14px;
+    gap: 3px;
+  }
+  .food-pictures figure > svg {
+    width: 116px;
+  }
+  .wash-answer p {
+    font-size: 15px;
+  }
+  .food-pictures figcaption svg {
+    width: 17px;
+  }
+}
+@media (max-width: 359px) {
+  .food-pictures figcaption {
+    font-size: 13px;
+    gap: 2px;
+  }
+  .story-help .receipts-fold summary,
+  .wash-question {
+    font-size: 13px;
+  }
+  .story-help {
+    --gap: 12px;
+  }
+}

@@ -6,7 +6,47 @@ import { Receipts } from './common'
 import eu from '../data/europe.json'
 
 type National = [string, number, number | null, number, number, number?]
+const packaging: National = [
+  'Paper packaging except corrugated boxes',
+  8640,
+  1800,
+  1340,
+  5500,
+]
+const rigidContainer: National = [
+  'Other plastic containers, all resins',
+  1990,
+  310,
+  330,
+  1350,
+]
+const allFood: National = ['All food waste', 63130, 2590, 7550, 35280, 17710]
+const isFood = (id: Id) => ['peel', 'grounds', 'tea'].includes(id)
+const isTextile = (id: Id) => ['shirt', 'jeans', 'shoe'].includes(id)
+const isPaper = (id: Id) => ['paper', 'news', 'envelope'].includes(id)
+const isDevice = (id: Id) => ['cable', 'earbuds'].includes(id)
 export const usa: Partial<Record<Id, National>> = {
+  news: ['Newspapers and mechanical papers', 5050, 3270, 350, 1430],
+  envelope: [
+    'Paper goods except news and mechanical papers',
+    20440,
+    8810,
+    2280,
+    9350,
+  ],
+  cereal: packaging,
+  eggs: packaging,
+  paperbag: packaging,
+  jar: ['Glass packaging', 9790, 3060, 1310, 5420],
+  pump: rigidContainer,
+  spray: rigidContainer,
+  deodorant: rigidContainer,
+  clamshell: ['Other plastic packaging, including trays', 4460, 120, 850, 3490],
+  foilpan: ['Aluminum foil and closures', 510, null, 100, 410],
+  jeans: ['Clothing and footwear', 12970, 1690, 2210, 9070],
+  shoe: ['Clothing and footwear', 12970, 1690, 2210, 9070],
+  tea: allFood,
+  grounds: allFood,
   bottle: ['PET bottles and jars', 3130, 910, 440, 1780],
   jug: ['Natural HDPE bottles', 750, 220, 100, 430],
   bag: ['Plastic bags, sacks and wraps', 4200, 420, 740, 3040],
@@ -19,10 +59,11 @@ export const usa: Partial<Record<Id, National>> = {
   glass: ['Glass packaging', 9790, 3060, 1310, 5420],
   box: ['Corrugated boxes', 33260, 32090, 230, 940],
   shirt: ['All textiles', 17030, 2510, 3220, 11300],
-  peel: ['All food waste', 63130, 2590, 7550, 35280, 17710],
+  peel: allFood,
 }
 type Stream = [string, number, number]
 export const households: Partial<Record<Id, Stream>> = {
+  jar: ['Glass containers', 8000677, 2152303],
   box: ['Cardboard', 7509483, 2371572],
   pizza: ['Cardboard', 7509483, 2371572],
   paper: ['Mixed paper', 14814158, 3401524],
@@ -127,12 +168,18 @@ export function Stats({ id, place }: { id: Id; place: Place }) {
               : ''
       return (
         <Outcome
-          title={label + ' recovered'}
+          title={
+            id === 'pizza'
+              ? 'of household cardboard reached a recycling buyer'
+              : label + ' recovered'
+          }
           scope="US households · 2024 estimate"
           context={
             id === 'carton'
               ? '63% of households had collection access in 2025. The 8% above counts carton weight recovered.'
-              : undefined
+              : id === 'pizza'
+                ? 'Pizza boxes alone? Unknown.'
+                : undefined
           }
           value={x}
           detail={
@@ -203,7 +250,7 @@ export function Stats({ id, place }: { id: Id; place: Place }) {
         title="US recovery rate"
         scope={items[id].name + ' · No separate count'}
         value={null}
-        detail="Collection weights for mixed electronics cannot tell us how much of this product was used again."
+        detail="The available US data don’t track this product from discard through reprocessing."
         refs={['epa']}
       />
     )
@@ -214,6 +261,29 @@ export function Stats({ id, place }: { id: Id; place: Place }) {
     items[id].eu ??
     (id === 'pizza' ? 'W150101' : id === 'pouch' ? 'W150102' : undefined)
   const row = key ? data[key as 'W150102'] : null
+  if (id === 'battery') {
+    const [percent, status] = data.portable.PC
+    const tonnes = observed(data.portable.T)
+    return (
+      <Outcome
+        title="Portable batteries collected"
+        value={typeof percent === 'number' ? percent : null}
+        scope={country + ' · 2024' + (status ? ' · ' + status : '')}
+        context={
+          percent == null
+            ? '2024 collection rate unavailable.'
+            : 'Measured against three years of average sales. Metal yield unknown.'
+        }
+        detail={
+          (tonnes == null
+            ? 'No collection tonnage reported.'
+            : number(tonnes) + ' tonnes collected.') +
+          ' Eurostat divides collection by average sales weight in 2022–24. All portable chemistries count.'
+        }
+        refs={['batteryRates', 'batteryEU']}
+      />
+    )
+  }
   if (id === 'carton') {
     const audit: Record<string, [number, number]> = {
       DE: [75, 47.8],
@@ -271,6 +341,11 @@ export function Stats({ id, place }: { id: Id; place: Place }) {
           (row.rate[1] ? ' · ' + row.rate[1] : '')
         }
         value={n}
+        context={
+          id === 'pizza'
+            ? 'All paper packaging. Pizza boxes alone? Unknown.'
+            : undefined
+        }
         detail={
           'National statistics group all formats. They do not measure this item alone. ' +
           (row.rate[1] ? 'Eurostat status ' + row.rate[1] + ' applies. ' : '') +
@@ -315,7 +390,7 @@ export function Stats({ id, place }: { id: Id; place: Place }) {
       />
     )
   }
-  if (id === 'cable') {
+  if (isDevice(id)) {
     const ee = data.electronic
     return (
       <Outcome
@@ -330,7 +405,7 @@ export function Stats({ id, place }: { id: Id; place: Place }) {
       />
     )
   }
-  if (id === 'peel') {
+  if (isFood(id)) {
     const [food, status] = data.food
     return (
       <Outcome
@@ -344,8 +419,8 @@ export function Stats({ id, place }: { id: Id; place: Place }) {
       />
     )
   }
-  if (id === 'shirt' || id === 'paper') {
-    const textile = id === 'shirt'
+  if (isTextile(id) || isPaper(id)) {
+    const textile = isTextile(id)
     const t = textile ? data.W076 : data.W072
     const total = observed(t.TRT),
       recovered = observed(t.RCV_R)
@@ -364,7 +439,7 @@ export function Stats({ id, place }: { id: Id; place: Place }) {
         }
         detail={
           'Recycling divided by total treatment of this waste category in the country. Includes imports and excludes exports. This is a treatment share, not the share of all discarded ' +
-          (textile ? 'shirts' : 'sheets') +
+          (textile ? 'textiles' : 'paper products') +
           '.'
         }
         refs={
@@ -391,7 +466,7 @@ export function Endpoints({ id, place }: { id: Id; place: Place }) {
     if (!us) return null
     const [label, g, r, b, l, o] = us
     const entries: [string, number | null][] = [
-      [id === 'peel' ? 'Composted' : 'Recycled', r],
+      [isFood(id) ? 'Composted' : 'Recycled', r],
       ['Burned for energy', b],
       ['Landfilled', l],
     ]
@@ -420,10 +495,10 @@ export function Endpoints({ id, place }: { id: Id; place: Place }) {
   const data = eu[place.country as keyof typeof eu]
   const key = items[id].eu ?? (id === 'pouch' ? 'W150102' : undefined)
   const row = key ? data[key as 'W150102'] : null
+  if (id === 'battery') return null
   const city = data.cityWaste,
     ee = id === 'phone' ? data.smallIT : data.electronic
-  const stream =
-    id === 'shirt' ? data.W076 : id === 'paper' ? data.W072 : undefined
+  const stream = isTextile(id) ? data.W076 : isPaper(id) ? data.W072 : undefined
   const residual = ['carton', 'cup'].includes(id)
   const treated = stream || (residual ? data.W103 : undefined)
   type V = (string | number | null)[]
@@ -446,7 +521,7 @@ export function Endpoints({ id, place }: { id: Id; place: Place }) {
           ['Outside the EU', row.RCY_NEU],
           ['Energy recovery', row.RCV_E_PAC],
         ]
-      : id === 'phone' || id === 'cable'
+      : id === 'phone' || isDevice(id)
         ? [
             ['Collected', ee.COL],
             ['Recycled', ee.RCY],
@@ -480,11 +555,11 @@ export function Endpoints({ id, place }: { id: Id; place: Place }) {
   const group =
     id === 'phone'
       ? 'Small IT and telecom equipment'
-      : id === 'cable'
+      : isDevice(id)
         ? 'All electronics'
-        : id === 'shirt'
+        : isTextile(id)
           ? 'Textile waste treated'
-          : id === 'paper'
+          : isPaper(id)
             ? 'Paper and cardboard treated'
             : residual
               ? 'All sorting residues treated'
@@ -496,7 +571,7 @@ export function Endpoints({ id, place }: { id: Id; place: Place }) {
       <summary>
         {residual
           ? 'Where do sorting residues go?'
-          : id === 'peel'
+          : isFood(id)
             ? 'All municipal waste'
             : 'Where did it go?'}{' '}
         <ChevronDown size={16} />
@@ -544,7 +619,7 @@ export function Endpoints({ id, place }: { id: Id; place: Place }) {
             ? ['euroTreatment', 'euroBoundary']
             : key
               ? ['euroRate', 'euroMass']
-              : id === 'phone' || id === 'cable'
+              : id === 'phone' || isDevice(id)
                 ? ['euroEE']
                 : ['euroMSW']
         }

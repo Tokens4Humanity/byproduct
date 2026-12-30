@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -9,6 +9,15 @@ import {
   Cloud,
   Coins,
   Zap,
+  Settings2,
+  TestTubeDiagonal,
+  Factory,
+  Flame,
+  Droplets,
+  Leaf,
+  Combine,
+  Layers,
+  Recycle,
 } from 'lucide-react'
 import { ids, items } from './catalog'
 import { Receipts, Pic } from './common'
@@ -32,6 +41,40 @@ const icons = {
   chemicals: FlaskConical,
   carbon: Cloud,
 }
+function ProcessIcon({ name }: { name: string }) {
+  const Icon = /mechanical|shred/i.test(name)
+    ? Settings2
+    : /glycol|methanol|chem|enzym/i.test(name)
+      ? TestTubeDiagonal
+      : /burn|fuel|steam/i.test(name)
+        ? Flame
+        : /dissolution|wash/i.test(name)
+          ? Droplets
+          : /compost|cotton|digestion/i.test(name)
+            ? Leaf
+            : /roof|film|tissue/i.test(name)
+              ? Layers
+              : /split|shared/i.test(name)
+                ? Combine
+                : Factory
+  return <Icon size={16} aria-hidden="true" />
+}
+export function MissingAxes() {
+  return (
+    <div className="axes-unknown" aria-label="No matched data">
+      {axes.map((k) => {
+        const Icon = icons[k]
+        return (
+          <div key={k}>
+            <Icon size={18} />
+            <span>{axisTitle[k]}</span>
+            <b>Unknown</b>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
 const value = (n: number) =>
   n.toLocaleString('en-US', { maximumFractionDigits: 3 })
 function AxisGraphic({ k, r }: { k: Axis; r: Report }) {
@@ -52,21 +95,23 @@ function AxisGraphic({ k, r }: { k: Axis; r: Report }) {
   const metric = {
     energy: r.energyMetric,
     carbon: r.refs.includes('warm')
-      ? 'Process'
+      ? 'Fuel only'
       : pair && pair[0] < 0
         ? 'Net'
         : undefined,
     cost: 'Min. price',
     chemicals: r.chemicalMetric || 'Toxicity',
   }[k]
-  const labels = r.comparison ?? ['Recycled', 'Virgin']
+  const labels = r.comparison ?? ['Recycled', 'New']
   const min = Math.min(0, ...(pair || []))
   const range = Math.max(...(pair || [1])) - min
   const zero = (-100 * min) / range
   return (
     <div className="axis">
       <h4>
-        <Icon size={18} />
+        <span className={'measure-icon measure-' + k}>
+          <Icon size={20} />
+        </span>
         {axisTitle[k]}
       </h4>
       {pair ? (
@@ -85,7 +130,14 @@ function AxisGraphic({ k, r }: { k: Axis; r: Report }) {
             {pair.map((v, i) => (
               <div key={i}>
                 <div>
-                  <span>{labels[i]}</span>
+                  <span>
+                    {labels[i] === 'New' ? (
+                      <Factory size={13} aria-hidden="true" />
+                    ) : labels[i] === 'Recycled' ? (
+                      <Recycle size={14} aria-hidden="true" />
+                    ) : null}
+                    {labels[i]}
+                  </span>
                   <strong>
                     {price ? '$' : ''}
                     {value(v).replace('-', '−')}
@@ -138,16 +190,26 @@ export function Comparison({
   id,
   link = false,
   firstRouteOnly = false,
+  controls,
+  context,
+  unavailable = false,
+  comparisonKey = id,
 }: {
   id: MaterialId
   link?: boolean
   firstRouteOnly?: boolean
+  comparisonKey?: string
+  controls?: ReactNode
+  context?: string
+  unavailable?: boolean
 }) {
   const m = material(id)
   const us = useUS(),
     unit = mass(us)
-  const [selection, choose] = useState(0)
-  const choice = firstRouteOnly ? 0 : selection
+  const [active, setActive] = useState({ key: comparisonKey, index: 0 })
+  const choice =
+    firstRouteOnly || active.key !== comparisonKey ? 0 : active.index
+  const choose = (index: number) => setActive({ key: comparisonKey, index })
   useEffect(() => {
     if (link) return
     const requested = new URLSearchParams(location.search).get('route')
@@ -174,6 +236,19 @@ export function Comparison({
   const title = r.heading || 'Recycled vs. new'
   const color =
     r.ruling === 'Bad trade' ? 'bad' : r.ruling === 'Lower burden' ? 'good' : ''
+  if (unavailable)
+    return (
+      <section className="compare" aria-label="Material comparison">
+        <div className="split compared">
+          <h2>Recycled vs. new</h2>
+        </div>
+        {controls}
+        <p className="part-verdict" aria-live="polite">
+          {context}
+        </p>
+        <MissingAxes />
+      </section>
+    )
   return (
     <section className="compare" aria-label="Material comparison">
       <div className="split compared">
@@ -185,26 +260,30 @@ export function Comparison({
           </a>
         )}
       </div>
+      {controls}
+      {context && <p className="part-note">{context}</p>}
       {!firstRouteOnly && m.reports.length > 1 && (
-        <div className="chips routes" aria-label="Process">
-          {m.reports.map((o, i) => (
-            <button
-              key={o.route}
-              onClick={() => chooseRoute(i)}
-              aria-pressed={i === choice}
-            >
-              {o.route}
-              {o.ruling === 'Bad trade' && (
-                <span className="risk-dot" aria-label="Bad trade" />
-              )}
-            </button>
-          ))}
+        <div className="route-control">
+          <h3>{r.heading ? 'Compare routes' : 'Recycling process'}</h3>
+          <div className="chips routes" role="group" aria-label="Process">
+            {m.reports.map((o, i) => (
+              <button
+                key={o.route}
+                onClick={() => chooseRoute(i)}
+                aria-pressed={i === choice}
+              >
+                <ProcessIcon name={o.route} />
+                {o.route}
+                {o.ruling === 'Bad trade' && (
+                  <span className="risk-dot" aria-label="Bad trade" />
+                )}
+              </button>
+            ))}
+          </div>
         </div>
       )}
       <div className="finding" aria-live="polite">
-        <b className={color}>
-          {r.ruling === 'Unknown' ? 'No clear winner' : r.ruling}
-        </b>
+        <b className={color}>{r.ruling}</b>
         <span>{r.reason}</span>
       </div>
       {hasMetrics ? (
@@ -214,9 +293,7 @@ export function Comparison({
           ))}
         </div>
       ) : (
-        <p className="axes-unknown">
-          Energy, cost, chemicals and CO₂e remain unknown for this route.
-        </p>
+        <MissingAxes />
       )}
       {r.loss !== undefined && (
         <div className="loss-strip">

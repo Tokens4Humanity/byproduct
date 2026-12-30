@@ -1,7 +1,10 @@
 """Reproduce the published national context. Preserve missing observations and status flags."""
 
+import json
+import os
 from pathlib import Path
-import requests, json, os
+
+import requests
 
 cache = Path(os.environ.get("EURO_CACHE", ".cache/eurostat"))
 cache.mkdir(exist_ok=True, parents=True)
@@ -12,6 +15,7 @@ tables = [
     "env_waseleeos",
     "env_wasfw",
     "env_wastrt",
+    "env_waspb",
 ]
 
 
@@ -46,7 +50,36 @@ def get(name, **kwargs):
 
 
 out = {}
-for geo in "EU27_2020 AT BE BG HR CY CZ DK EE FI FR DE EL HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split():
+for geo in [
+    "EU27_2020",
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "EL",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+]:
     entry = {"name": datasets[tables[0]]["dimension"]["geo"]["category"]["label"][geo]}
     for waste in [
         "W150102",
@@ -88,6 +121,10 @@ for geo in "EU27_2020 AT BE BG HR CY CZ DK EE FI FR DE EL HU IE IT LV LT LU MT N
     entry["smallIT"]["rate"] = get(
         "env_waseleeos", waste="EE_SITTE", unit="PC", wst_oper="RCY_PRP_REU"
     )
+    entry["portable"] = {
+        unit: get("env_waspb", unit=unit, wst_oper="COL", waste="W1606B")
+        for unit in ["PC", "T"]
+    }
     entry["food"] = get(
         "env_wasfw",
         waste="W091_092_101_FD",

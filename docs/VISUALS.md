@@ -1,10 +1,12 @@
 # Visual assets
 
-[Homepage](https://byproduct.io/) · [Desktop screenshot](byproduct.png) · [Mobile screenshot](mobile.png) · [Yogurt detail](yogurt.png)
+[Homepage](https://byproduct.io/) · [Desktop screenshot](byproduct.png) · [Mobile screenshot](mobile.png) · [Yogurt detail](yogurt.png) · [Food residue](residue.png) · [Components](comparison.png) · [Landfill watch](landfills.png)
+
+The [component drawings](../public/src/PartIcon.tsx) and [food residue examples](../public/src/FoodPictures.tsx) are original SVG illustrations. They show physical differences a person can check by eye. The amount drawn in a container is illustrative. The [globe](../public/src/globe.ts) uses country estimates and sampled geographic shapes. The pile is an illustration of global generation. Only the satellite viewer uses Earth observation imagery.
 
 The three-arrow [logo](../public/static/logo.svg) and [paint marks](../public/src/Marks.tsx) are original SVG work. The product mockups are illustrations generated with OpenAI ImageGen and encoded as WebP. The [homepage print](../research/design/) uses separate vector lettering and an illustrated pasture projected around a tapered surface. Its nutrition numbers are illustrative. The detached foil photograph on the detail page stays separate from the cover.
 
-Real product evidence comes from Open Food Facts. The watch uses Copernicus data. See [NOTICE](../NOTICE) and [source records](SOURCES.md) for attribution. No synthetic image is used to establish a material or a satellite change.
+The package evidence comes from Open Food Facts. The unlisted item is an unchanged [photograph of scissors](https://commons.wikimedia.org/wiki/File:Plastic_handle_Scissors.jpg) by Srini297 ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The watch uses Copernicus data. See [NOTICE](../NOTICE) and [source records](SOURCES.md) for attribution. No synthetic image is used to establish a material or a satellite change.
 
 ## Generation record
 
@@ -80,4 +82,66 @@ research/design/pasture.webp, projected on the cover as sleeve.webp.
 
 ```text
 Asset for the lower band of a classic US supermarket dairy label. Only the flat landscape artwork, edge to edge, NO letters or words or product. Aspect 3:2 wide. A beautiful classic hand-painted illustration of a single anatomically accurate black-and-white Holstein dairy cow grazing, facing right, viewed from the side in a bright, lush, rolling, grassy pasture. The whole cow from tail to nose occupies about 38 percent of the total image width and about 42 percent of the total image height, centered at horizontal 50% and vertical 62%. It has four clearly defined legs standing on the grass and its head is lowered. Rich bright greens on foreground grassy hillside. Behind it are gentle grass hills with a few clusters of deciduous trees along the edge of a field and a distant small red wooden barn to the left on the horizon. Horizon about 52 percent up from the base. Smooth brilliant cobalt royal blue sky above, just two small puffy white clouds low on the horizon behind the cow, upper third of sky completely clean pure royal blue. Midcentury pastoral dairy packaging illustration with confident realistic rendering and gentle gouache brushwork, vivid natural color with bright morning light. Clean, charming, authentic supermarket dairy illustration designed to be small on a curved label. Very clear simple silhouettes. No writing or typography of any kind, no borders, no packaging, no container, no yogurt, no logos, no icons, no frame.
+```
+
+## More everyday items and the waste globe
+
+The illustrations below were generated with the built-in ImageGen tool. Each six-item sheet was divided on a 3 × 2 grid and exported as WebP files in [public/static/images](../public/static/images/). The individual part diagrams in [PartIcon.tsx](../public/src/PartIcon.tsx) are SVGs. They explain the parts and marks. Material claims come from the cited research.
+
+The [globe](../public/src/globe.ts) projects real geography onto a rotating sphere. Claude Opus 5.6 via OpenRouter contributed to the color, lighting and raised tile rendering. The generation rates come from [World Bank data](../research/waste/). The illustrated pile and moving pieces are separate from satellite observations.
+
+### Bathroom products
+
+`pump.webp`, `spray.webp`, `tube.webp`, `brush.webp`, `razor.webp`, `deodorant.webp`.
+
+```text
+Use case: product-mockup. Make one landscape 3:2 contact sheet made from SIX separate high fidelity editorial studio photographs of common used household objects, arranged exactly three columns and two rows on a pure clean solid #ffffff white seamless studio background. Six equal square cells, no gutters, no panel lines or shadows crossing into other cells. Only the described item in each cell. Items are precisely centered at x 1/6, 1/2, 5/6 of canvas and y 1/4 or 3/4 of canvas. Every object is completely visible, seen from slightly above in three-quarter view and individually scaled to fill roughly 75 percent of its square cell with plenty of white padding on all sides. Sharp tactile focus, real believable materials with subtle wrinkles or wear, light soft contact shadows and bright diffuse natural daylight, clean unbranded still life for a consumer investigation website. Photographic, not a vector illustration. No words, no lettering or digits, logos, decorations or captions. No hands, no people. Top row, left to right: (1) a transparent aqua liquid hand soap dispenser with white pump, pump spout pointing left and interior pickup straw clearly visible through the mostly empty bottle, (2) white sculpted household cleaning spray bottle with a blue trigger sprayer, (3) used and squeezed white toothpaste tube with a single horizontal teal stripe and a white flip-top cap, diagonal. Bottom row, left to right: (4) a single manual toothbrush with green and white handle and blue bristles lying diagonally, (5) a single orange plastic disposable shaving razor with visible silver blades, diagonal, (6) a short rounded royal blue twist-up stick deodorant, blue cap removed resting directly beside it, a little white deodorant showing.
+```
+
+### Kitchen packaging
+
+`jar.webp`, `clamshell.webp`, `pod.webp`, `crisptube.webp`, `foilpan.webp`, `cereal.webp`.
+
+```text
+Use case: product-mockup. Make one landscape 3:2 contact sheet made from SIX separate high fidelity editorial studio photographs of common used household objects, arranged exactly three columns and two rows on a pure clean solid #ffffff white seamless studio background. Six equal square cells, no gutters, no panel lines or shadows crossing into other cells. Only the described item in each cell. Items are precisely centered at x 1/6, 1/2, 5/6 of canvas and y 1/4 or 3/4 of canvas. Every object is completely visible, seen from slightly above in three-quarter view and individually scaled to fill roughly 75 percent of its square cell with plenty of white padding on all sides. Sharp tactile focus, real believable materials with subtle wrinkles or wear, light soft contact shadows and bright diffuse natural daylight, clean unbranded still life for a consumer investigation website. Photographic, not a vector illustration. No words, no lettering or digits, logos, decorations or captions. No hands, no people. Top row, left to right: (1) an empty clear glass jam jar with its red metal twist lid leaning against it, (2) a clear transparent hinged vented plastic strawberry clamshell box slightly ajar, (3) one used small dark burgundy aluminum espresso capsule, lying on its side with punctured silver foil facing the camera. Bottom row, left to right: (4) a tall red cylindrical cardboard potato chip tube with its plastic lid off, shiny silver lining visible and exposed shiny metal bottom rim, (5) an empty wrinkled disposable aluminum foil roasting pan, (6) a rectangular yellow cereal box with open tucked flaps and a translucent wrinkled inner bag sticking out of the top, no labeling.
+```
+
+### Paper and mail
+
+`mailer.webp`, `envelope.webp`, `eggs.webp`, `receipt.webp`, `paperbag.webp`, `news.webp`.
+
+```text
+Use case: product-mockup. Make one landscape 3:2 contact sheet made from SIX separate high fidelity editorial studio photographs of common used household objects, arranged exactly three columns and two rows on a pure clean solid #ffffff white seamless studio background. Six equal square cells, no gutters, no panel lines or shadows crossing into other cells. Only the described item in each cell. Items are precisely centered at x 1/6, 1/2, 5/6 of canvas and y 1/4 or 3/4 of canvas. Every object is completely visible, seen from slightly above in three-quarter view and individually scaled to fill roughly 75 percent of its square cell with plenty of white padding on all sides. Sharp tactile focus, real believable materials with subtle wrinkles or wear, light soft contact shadows and bright diffuse natural daylight, clean unbranded still life for a consumer investigation website. Photographic, not a vector illustration. No words, no lettering or digits, logos, decorations or captions. No hands, no people. Top row, left to right: (1) a kraft yellow bubble mailer with torn open end and translucent plastic bubble padding sticking out, (2) an off-white business envelope with a rectangular translucent gray plastic address window laid at an angle, (3) an empty gray-brown molded pulp egg carton open at a right angle, six empty egg wells. Bottom row, left to right: (4) one long, small, curled white thermal till receipt with indistinct gray lines of print and barcode on the end, (5) a crumpled brown paper grocery bag, standing and open at the top, (6) a small stack of casually folded newspapers with narrow gray columns of tiny illegible print and a small photographic detail.
+```
+
+### Other household items
+
+`earbuds.webp`, `battery.webp`, `shoe.webp`, `jeans.webp`, `tea.webp`, `grounds.webp`.
+
+```text
+Use case: product-mockup. Make one landscape 3:2 contact sheet made from SIX separate high fidelity editorial studio photographs of common used household objects, arranged exactly three columns and two rows on a pure clean solid #ffffff white seamless studio background. Six equal square cells, no gutters, no panel lines or shadows crossing into other cells. Only the described item in each cell. Items are precisely centered at x 1/6, 1/2, 5/6 of canvas and y 1/4 or 3/4 of canvas. Every object is completely visible, seen from slightly above in three-quarter view and individually scaled to fill roughly 75 percent of its square cell with plenty of white padding on all sides. Sharp tactile focus, real believable materials with subtle wrinkles or wear, light soft contact shadows and bright diffuse natural daylight, clean unbranded still life for a consumer investigation website. Photographic, not a vector illustration. No words, no lettering or digits, logos, decorations or captions. No hands, no people. Top row, left to right: (1) two small unbranded white wireless earbuds sitting inside an open white charging case, (2) two ordinary AA household alkaline batteries with a black wrapper and copper top lying on their sides at a slight angle, (3) a single worn white and navy running shoe with mesh uppers, gray laces and a thick rubber sole, in side view. Bottom row, left to right: (4) a worn folded pair of blue denim jeans, seams and back pocket and rivets visible, (5) a single damp brown steeped paper tea bag with a thin cotton string and small green square tag, (6) used moist dark brown ground coffee in a tan pleated paper drip coffee filter.
+```
+
+### Office paper
+
+The current `paper.webp` replaces the earlier newspaper-like image. The separate `news.webp` shows actual newsprint as an illustration.
+
+```text
+Use case: editorial product photography. A crisp photographic still life for a recycling app. One small untidy pile of about 14 loose sheets of used bright white letter-size office printer paper, top sheet is a single printed office report with a blue bar chart, a few short lines of faint dark illegible type and a simple pie chart. Several misaligned sheets are poking out with some creased corners. One more discarded partially crumpled ball of the same copy paper touching the front corner of the pile. No binder or folder, no cardboard, no newsprint, no magazines, absolutely no other objects. High angle three-quarter view. Isolated centered square composition on pure clean solid #ffffff white seamless studio background with generous white margins all the way around. The pile is entirely visible, fills 80 percent of the square, casts delicate subtle shadows. Genuine photographic textures under soft daylight, light blue shadows, no hands or labels, no large type or readable words or logos.
+```
+
+### Waste pile
+
+[public/static/watch/heap.webp](../public/static/watch/heap.webp) with transparency.
+
+```text
+Use case: editorial product photography. Create a genuine cut-out photograph of a complete sprawling chaotic HEAP OF MIXED URBAN GARBAGE to illustrate a data investigation. Landscape aspect 3:2, TRANSPARENT background. Wide low asymmetrical irregular silhouette. At ground level, eye-height camera, a slight view down into the heap. This is like a miniature landfill on a clean white seamless studio sweep, isolated, background fully removed. Horribly realistic, overwhelming messy tangle of trash. A very wide mound of household waste with a raised peak near the middle, flanked by low tails of scattered cups and paper extending left and right on the ground, some isolated litter at front. Full outline fully in frame. The mound is roughly 2.8 times as wide as it is high. Dense, mostly made of hundreds of small multicolored crushed clear PET bottles with blue and yellow caps, white plastic tubs, shattered dirty wrinkled wrappers, tatty plastic bags trailing in the air, bent blue, yellow and red cans, soggy torn brown corrugated cardboard boxes, flapping newspapers hanging off it, and some big loosely tied full shiny BLACK rubbish bags cinched at the top. One red crate. A few orange peels. The trash is distinctly identifiable, highly tactile, very detailed, and dirty. Scruffy and disordered like an illegal dump, yet beautifully photographed. Moody depth in the pile itself, crisp white studio daylight, shadows only directly under the base. Great contrast of black garbage bags with vibrant cobalt blue, lemon, fire red packages mixed in. Keep clear transparent space around all sides. Zero people, text, brands, landscapes, trucks, graphics or labels. No container, ground, horizon or walls.
+```
+
+### Falling waste
+
+[public/static/watch/debris.webp](../public/static/watch/debris.webp), a transparent sheet with six sprites.
+
+```text
+Use case: editorial product photography. Create a 3:2 landscape realistic photographic sprite sheet on a TRANSPARENT background. Exactly six separate, sharply defined small clumps of household GARBAGE. 3 columns by 2 rows, aligned to SIX equal square cells in a regular grid, no lines, no borders. One small cluster of rubbish centered per square, entirely WITHIN its own cell, generous transparent gap on all sides. Each is a small self-contained mess, realistic debris with irregular shapes to drop on a trash heap. Same size and light in every cell. Upper left one shiny tied full wrinkled BLACK garbage bag tipped on its side with tatty plastic sticking out. Upper middle a crushed cardboard parcel filled with red cans and crushed clear bottles protruding from inside. Upper right a cluster of crushed plastic household bottles, one blue detergent jug, 3 crushed transparent PET soda bottles, and a squashed white milk jug, in a loose crumpled clear bag. Bottom left a torn dirty white stuffed trash sack spilling plastic wrappers and papers. Bottom middle a crumpled yellow chips bag with a blue soda can and red disposable coffee cup sticking out. Bottom right a battered open red plastic crate full of crumpled newspaper and leaking garbage scraps. Eye level looking slightly down on each object. High contrast studio lighting from upper left, very photoreal. Seamless cutouts, no background, no cast shadows. No text logos or words. Isolated objects, NO common mound.
 ```

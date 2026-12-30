@@ -474,5 +474,273 @@
   "orCupCost": [
     "Oregon DEQ · Collecting coated cartons and cups, 2023, pp. 34–35",
     "https://www.oregon.gov/deq/recycling/Documents/RMAModeling.pdf#page=34"
+  ],
+  "worldWaste": [
+    "World Bank · What a Waste 3.0 · 2022 global estimate",
+    "https://www.worldbank.org/en/publication/what-a-waste"
+  ],
+  "wasteData": [
+    "World Bank · 217 economies · 2022 projections",
+    "https://datacatalog.worldbank.org/search/dataset/0039597/what-a-waste-global-database"
+  ],
+  "wasteAdjust": [
+    "Global adjustments · What a Waste 3.0, pp. 6–7",
+    "https://documents1.worldbank.org/curated/en/099031926140025768/pdf/P501986-ef2864e0-591b-4258-9e00-75af80be0e56.pdf#page=42"
+  ],
+  "geography": [
+    "Natural Earth · Public domain map data",
+    "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/"
+  ],
+  "pizzaBoxes": [
+    "AF&PA · Grease and small cheese spots in pizza boxes",
+    "https://www.afandpa.org/news/2026/can-i-recycle-greasy-pizza-box"
+  ],
+  "batteries": [
+    "US EPA · Used household batteries",
+    "https://www.epa.gov/recycle/used-household-batteries"
+  ],
+  "compostHome": [
+    "US EPA · Home composting, grounds and tea",
+    "https://www.epa.gov/recycle/composting-home"
+  ],
+  "envelopes": [
+    "AF&PA · What happens to envelope windows",
+    "https://www.afandpa.org/news/2025/can-you-recycle-envelopes"
+  ],
+  "paperBags": [
+    "AF&PA · Paper bags and coated packaging",
+    "https://www.afandpa.org/priorities/recycling/whats-recyclable"
+  ],
+  "toothbrush": [
+    "Mazur et al. · Toothbrush handle and bristle materials, 2024",
+    "https://link.springer.com/article/10.1007/s44274-024-00119-0"
+  ],
+  "razorReturn": [
+    "TerraCycle · Gillette razor and blade program",
+    "https://www.terracycle.com/en-US/brigades/gillette-local-recycling"
+  ],
+  "clamBales": [
+    "The Recycling Partnership · 12 PET bales, 5 US sorting plants",
+    "https://recyclingpartnership.org/wp-content/uploads/dlm_uploads/2025/11/FINAL_PETRessearch_CaseStudy.pdf#page=1"
+  ],
+  "chipTube": [
+    "Sonoco · Pringles tube in Ireland, 2024",
+    "https://sonocoeurope.com/2024/09/new-pringles-tube-now-available-in-ireland/"
+  ],
+  "trigger": [
+    "NAPCOR and APR · Metal springs in PET packaging, 2018, p. 12",
+    "https://plasticsrecycling.org/wp-content/uploads/2024/08/2018-Post-consumer-PET-Recycling-Activity.pdf#page=12"
+  ],
+  "tubeTest": [
+    "RecyClass · EcoLam SR tube compatibility test",
+    "https://recyclass.eu/news/recyclass-approves-constantia-flexibles-ecolam-sr-tube-technology/"
+  ],
+  "receiptDE": [
+    "German Environment Agency · Thermal receipts",
+    "https://www.umweltbundesamt.de/themen/bons-gehoeren-nicht-ins-altpapier"
+  ],
+  "packsUS": [
+    "US EPA · Other paper packaging and plastic containers",
+    "https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/containers-and-packaging-product-specific"
+  ],
+  "hazWaste": [
+    "US EPA · Household hazardous waste",
+    "https://www.epa.gov/hw/household-hazardous-waste-hhw"
+  ],
+  "takeDE": [
+    "German Environment Agency · Battery and device take-back",
+    "https://www.umweltbundesamt.de/en/umwelttipps-fuer-den-alltag/proper-waste-separation-to-save-resources-protect"
+  ],
+  "faqUS": [
+    "US EPA · Frequent recycling questions",
+    "https://www.epa.gov/recycle/frequent-questions-recycling"
+  ],
+  "eReturn": [
+    "European Union · Electrical product take-back",
+    "https://europa.eu/youreurope/business/product-rules-compliance/recycling-waste-management/weee-responsibilities/"
+  ],
+  "usPapers": [
+    "US EPA · Paper and paperboard in municipal waste",
+    "https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/paper-and-paperboard-material-specific-data"
+  ],
+  "deodorantStick": [
+    "APG Packaging · Twist sticks and mixed parts",
+    "https://apackaginggroup.com/blogs/news/are-stick-deodorant-containers-recyclable"
+  ],
+  "cerealBox": [
+    "AF&PA · Cereal boxes and inner bags",
+    "https://www.afandpa.org/news/2026/can-you-recycle-cereal-boxes"
+  ],
+  "padded": [
+    "AF&PA · Mixed mailers and paper padding",
+    "https://www.afandpa.org/news/2022/how-do-i-recycle-paper-padded-mailers"
+  ],
+  "vapes": [
+    "US EPA · Handling discarded e-cigarettes",
+    "https://www.epa.gov/hw/how-safely-dispose-e-cigarettes-information-individuals"
+  ],
+  "drugs": [
+    "FDA · Take-back for unused medicines",
+    "https://www.fda.gov/drugs/safe-disposal-medicines/disposal-unused-medicines-what-you-should-know"
+  ],
+  "bulbs": [
+    "US EPA · Mercury-containing lamps",
+    "https://www.epa.gov/mercury/recycling-and-disposal-cfls-and-other-bulbs-contain-mercury"
+  ],
+  "glassware": [
+    "WRAP · Drinking glasses and container glass",
+    "https://www.recyclenow.com/recycle-an-item/drinking-glasses"
+  ],
+  "jarLid": [
+    "WRAP · Container glass and lids",
+    "https://www.recyclenow.com/recycle-an-item/glass-bottles-jars"
+  ],
+  "toolMetal": [
+    "WRAP · Metal cutlery and specialist recovery",
+    "https://www.recyclenow.com/recycle-an-item/cutlery"
+  ],
+  "foilTrays": [
+    "WRAP · Foil food trays",
+    "https://www.recyclenow.com/recycle-an-item/foil"
+  ],
+  "shoeMake": [
+    "Nike · Shoe upper, midsole and outsole materials",
+    "https://about.nike.com/en/newsroom/releases/nike-interact-run-official-images"
+  ],
+  "cosmetics": [
+    "FEBEA & ELIPSO · Pumps, tubes and stick mechanisms, pp. 48–55",
+    "https://www.febea.fr/sites/default/files/2025-04/ELIPSO-FEBEA-Guide%20sur%20la%20recyclabilite%20des%20emballages%20cosmetiques%20plastiques_2025-EN.pdf#page=25"
+  ],
+  "eggPack": [
+    "AF&PA · Molded fiber and coatings, p. 18",
+    "https://www.afandpa.org/sites/default/files/2022-05/AFPADesignGuidanceforRecyclability_FINAL_051622.pdf#page=18"
+  ],
+  "teaTrial": [
+    "Courtene-Jones et al. · Seven months in soil, 2024",
+    "https://pure.plymouth.ac.uk/ws/portalfiles/portal/49380385/Courtene-Jones_2024_STOTEN_Teabags.pdf#page=2"
+  ],
+  "capsule": [
+    "Ag Choice · Separating used aluminum coffee capsules",
+    "https://www.ag-choice.com/press/solution-driven-organics-recycler/"
+  ],
+  "shoeLine": [
+    "Refashion · Re_SHOES separation pilot, p. 44",
+    "https://media-pro.refashion.fr/2026/08/state-of-the-art-of-automated-sorting-technologies-for-textiles-and-footwear-update-EN-refashion-2026-1.pdf#page=44"
+  ],
+  "batteryEU": [
+    "European Commission · Battery collection and recovery",
+    "https://environment.ec.europa.eu/topics/waste-and-recycling/batteries_en"
+  ],
+  "blisters": [
+    "Blister composition study · 45 medicines, Germany",
+    "https://doi.org/10.1007/s00228-023-03594-1"
+  ],
+  "sharps": [
+    "US EPA · Safe sharps disposal",
+    "https://www.epa.gov/household-medication-disposal/safe-needle-disposal-households"
+  ],
+  "capsuleYield": [
+    "Wibner et al. · Aluminum capsule melting tests, 2025",
+    "https://crimsonpublishers.com/amms/pdf/AMMS.000838.pdf#page=1"
+  ],
+  "batteryRates": [
+    "Eurostat · Portable batteries, collection and sales",
+    "https://ec.europa.eu/eurostat/databrowser/view/env_waspb/default/table?lang=en"
+  ],
+  "thermalUS": [
+    "Minnesota Pollution Control Agency · BPA and BPS in receipts, p. 5",
+    "https://www.pca.state.mn.us/sites/default/files/p-p2s10-14.pdf#page=5"
+  ],
+  "electronicUS": [
+    "US EPA · Electronics donation and recycling",
+    "https://www.epa.gov/recycle/electronics-donation-and-recycling"
+  ],
+  "ceramics": [
+    "WRAP · Ceramic contamination in glass",
+    "https://www.recyclenow.com/recycle-an-item/glass-bottles-jars"
+  ],
+  "construction": [
+    "US EPA · Reuse of building materials",
+    "https://www.epa.gov/smm/sustainable-management-construction-and-demolition-materials"
+  ],
+  "scissors": [
+    "Srini297 · Plastic handle scissors, CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:Plastic_handle_Scissors.jpg"
+  ],
+  "eMedical": [
+    "European Commission · Medicine take-back recommendations, p. 9",
+    "https://health.ec.europa.eu/document/download/94da7063-3b35-425d-bb19-2dcc1088aba5_en?filename=mp_20250401_bg851_en.pdf#page=9"
+  ],
+  "eVapes": [
+    "WEEE Ireland · Vape take-back",
+    "https://www.weeeireland.ie/vape-e-cigarette-device-recycling/"
+  ],
+  "aerosols": [
+    "WRAP · Safe aerosol handling",
+    "https://www.recyclenow.com/recycle-an-item/aerosols"
+  ],
+  "tangles": [
+    "The Recycling Partnership · Hoses and rotating equipment",
+    "https://recyclingpartnership.org/communitiesforrecycling/old-garden-hose-tip-dont-recycle/"
+  ],
+  "cupResidue": [
+    "Schinkel et al. · Sorted PP cups, 2023, §3.2",
+    "https://ec.europa.eu/eurostat/cache/metadata/Annexes/env_waspac_esmswap_si_an_Study_from_DE.pdf#page=6"
+  ],
+  "jugWash": [
+    "Lindner · The Poly-Wood milk jug wash line",
+    "https://www.lindner-washtech.com/news/article/new-facility-processes-400000-non-returnable-jugs-a-day"
+  ],
+  "baleWater": [
+    "ReMA · Natural HDPE bottle bales, May 2025, p. 1",
+    "https://www.recycledmaterials.org/wp-content/uploads/HDPE-Natural-Bottles.pdf#page=1"
+  ],
+  "washWater": [
+    "Kasper et al. · PP wash water and sludge, 2025, §2.1.5",
+    "https://publications.tno.nl/publication/34643453/tIU4Ehl9/kasper-2025-losses.pdf#page=3"
+  ],
+  "mrfScraps": [
+    "Eureka Recycling · Food on containers",
+    "https://eurekarecycling.org/food-containers-do-i-need-to-wash-them/"
+  ],
+  "mrfLoad": [
+    "Eureka Recycling · What can ruin a load?",
+    "https://eurekarecycling.org/sorting-smarter-the-art-of-clean-recycling/"
+  ],
+  "jetWeight": [
+    "H W Martin · Heavy PET bottles at the sorter",
+    "https://www.hwmartin.com/waste-recycling/case-studies/investment-in-plastics-sorting-at-arc/"
+  ],
+  "cleanPL": [
+    "Poland · Ministry of Climate and Environment, packaging FAQ",
+    "https://www.gov.pl/web/klimat/segregacjaodpadow-pytania-odpady"
+  ],
+  "cleanDE": [
+    "Germany · Dual systems, yogurt cups",
+    "https://www.muelltrennung-wirkt.de/de/presse/presseartikel/muelltrennung-schont-ressourcen-eine-verpackung-mehrere-stoffe-die-richtige-entsorgung-von-joghurtbecher-co/"
+  ],
+  "cleanCarton": [
+    "Carton Council · Emptying food and drink cartons, p. 2",
+    "https://recyclecartons.com/wp-content/uploads/2025/05/CCNA-Toolkit-Sample-Website-Copy-Communities-Schools-.pdf#page=2"
+  ],
+  "heavyCarton": [
+    "KIDV · Dutch carton sorting and mill water, 2024, pp. 11–12",
+    "https://kidv.nl/media/factsheets/20240725_factsheet_drankenkartons_update_juli_2024_def-vertaald-en_1.pdf#page=12"
+  ],
+  "glassClean": [
+    "Close the Glass Loop · Drying and cleaning, p. 13",
+    "https://closetheglassloop.eu/wp-content/uploads/2024/06/CGL-Closed-Loop-Roadmap.pdf#page=13"
+  ],
+  "cupFood": [
+    "Confederation of Paper Industries · Coffee cup contamination, p. 1",
+    "https://thecpi.org.uk/library/PDF/Public/Publications/Position%20Papers/PP_CoffeeCups_May2020.pdf#page=1"
+  ],
+  "canClean": [
+    "Steglich et al. · Heat treatment of drink can scrap, 2016",
+    "https://doi.org/10.17265/2161-6213/2016.3-4.003"
+  ],
+  "tinClean": [
+    "Severn Waste · Steel can sorting and reprocessing",
+    "https://www.severnwaste.com/envirosort/where-does-it-all-go/food-tins-and-drinks-cans/"
   ]
 }

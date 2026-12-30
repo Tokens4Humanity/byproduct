@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import {
   cp,
+  copyFile,
   mkdir,
   mkdtemp,
   readdir,
@@ -23,6 +24,30 @@ export async function plan(next: string, previous: string, scratch: string) {
   const added = (await readdir(assets)).filter(
     (name) => !existsSync(path.join(former, name)),
   )
+  // A new HTML page can load images or scan vectors from a different edge.
+  // Only pre-position new paths. Keep current documents and all existing
+  // public URLs intact until the final switch.
+  const media: string[] = []
+  if (hasPrevious) {
+    for (const entry of await readdir(next, {
+      recursive: true,
+      withFileTypes: true,
+    })) {
+      if (!entry.isFile()) continue
+      const name = path
+        .relative(next, path.join(entry.parentPath, entry.name))
+        .split(path.sep)
+        .join('/')
+      if (
+        !/^(?:(?:images|watch|product)\/.+\.(?:png|webp|jpg)|(?:labels|forms|surfaces)\.json)$/.test(
+          name,
+        )
+      )
+        continue
+      if (!existsSync(path.join(previous, name))) media.push(name)
+    }
+    media.sort()
+  }
   const publish = path.join(scratch, 'publish')
   await cp(next, publish, { recursive: true })
   if (hasPrevious)
@@ -30,7 +55,8 @@ export async function plan(next: string, previous: string, scratch: string) {
       recursive: true,
       force: false,
     })
-  if (!hasPrevious || !added.length) return { publish, added }
+  if (!hasPrevious || (!added.length && !media.length))
+    return { publish, added, media }
   // The first upload must still reference the old client. Otherwise an edge
   // with the new HTML may point at a chunk missing on another edge.
   const stage = path.join(scratch, 'stage')
@@ -39,18 +65,28 @@ export async function plan(next: string, previous: string, scratch: string) {
     recursive: true,
     force: false,
   })
-  return { stage, publish, added }
+  for (const name of media) {
+    const target = path.join(stage, name)
+    await mkdir(path.dirname(target), { recursive: true })
+    await copyFile(path.join(next, name), target)
+  }
+  return { stage, publish, added, media }
 }
 
-export async function verifyAssets(dir: string, files: string[], get = fetch) {
+export async function verifyAssets(
+  dir: string,
+  files: string[],
+  get = fetch,
+  prefix = 'assets/',
+) {
   for (const name of files) {
-    const res = await get(SITE + '/assets/' + name, {
+    const res = await get(SITE + '/' + prefix + name, {
       cache: 'no-store',
       signal: AbortSignal.timeout(20000),
     })
     if (
       !res.ok ||
-      !(await readFile(path.join(dir, 'assets', name))).equals(
+      !(await readFile(path.join(dir, prefix, name))).equals(
         new Uint8Array(await res.arrayBuffer()),
       )
     )
@@ -77,7 +113,11 @@ async function deploy() {
   await mkdir('.cache', { recursive: true })
   const scratch = await mkdtemp('.cache/deploy-')
   try {
-    const { stage, publish, added } = await plan('dist', previous, scratch)
+    const { stage, publish, added, media } = await plan(
+      'dist',
+      previous,
+      scratch,
+    )
     if (stage) {
       // Never restore an unrelated or stale local release in a staging step.
       // Compare the actual live page with the last published entry point.
@@ -91,6 +131,7 @@ async function deploy() {
           for (let retry = 0; ; retry++) {
             try {
               await verifyAssets(stage, added)
+              await verifyAssets(stage, media, fetch, '')
               break
             } catch (err) {
               if (retry === 5) throw err

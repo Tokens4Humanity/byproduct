@@ -8,13 +8,17 @@ export const routes: Record<string, [string, string]> = {
     'byproduct — What actually gets recycled?',
     'Check an everyday item by photo. See US and European recycling outcomes, landfill waste, energy, cost, chemicals and emissions.',
   ],
+  '/items': [
+    'Everyday recycling questions · byproduct',
+    'Search everyday items by material, from pizza boxes and milk cartons to soap pumps, razors and wireless earbuds.',
+  ],
   '/materials': [
     'Material guide · byproduct',
     'Compare common recycling claims with sorting losses, possible destinations, energy and chemical costs across eight material groups.',
   ],
   '/landfills': [
     'Landfill watch · byproduct',
-    'Compare Copernicus optical and radar observations at US and Polish landfills, and check false positives at quarries and construction sites.',
+    'Watch global trash pile up, explore waste generation in 217 economies and compare satellite images of US and Polish landfills.',
   ],
   '/methods': [
     'Methods and sources · byproduct',
