@@ -663,6 +663,8 @@ def check_symbol():
     page.get_by_role("link", name="Symbol, to scale").click()
     expect(page.locator("h1")).to_have_text("The recycling symbol, to scale.")
     expect(page.locator(".subject")).to_contain_text("Modeled estimates")
+    # The report's own words for the first loss are "lost to trash in homes".
+    expect(steps.nth(0)).to_contain_text("68 lb in the trash")
     expect(steps.nth(1)).to_contain_text("72 lb never sold")
 
     # A number only appears once its arrow has drained to it. The clock of every

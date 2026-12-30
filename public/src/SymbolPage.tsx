@@ -36,7 +36,7 @@ const steps = {
   eu: ['collected', 'fed into recycling', 'made into new things'],
 }
 const missed = {
-  us: ['never collected', 'never sold'],
+  us: ['in the trash', 'never sold'],
   eu: ['', 'never got there'],
 }
 
