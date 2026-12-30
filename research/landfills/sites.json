@@ -441,6 +441,28 @@
     ]
   },
   {
+    "id": "chisholm",
+    "name": "Chisholm Trail",
+    "location": "Wise County, Texas",
+    "type": "candidate-site",
+    "point": [
+      -97.542514,
+      33.047333
+    ],
+    "width": 300,
+    "radius": 475,
+    "orbit": 34,
+    "tile": "14SPB",
+    "s1": [
+      "S1A_IW_GRDH_1SDV_20230810T002809_20230810T002834_049806_05FD5D_rtc",
+      "S1D_IW_GRDH_1SDV_20260813T002704_20260813T002729_004100_0077BE_rtc"
+    ],
+    "s2": [
+      "S2B_MSIL2A_20230812T170859_R112_T14SPB_20241025T052904",
+      "S2A_MSIL2A_20260813T171721_R112_T14SPB_20260814T045215"
+    ]
+  },
+  {
     "id": "sloan",
     "name": "Sloan Quarry",
     "location": "Sloan, Nevada",

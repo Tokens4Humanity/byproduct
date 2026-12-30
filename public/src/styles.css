@@ -2320,8 +2320,22 @@ td .loss {
   background: var(--blue);
 }
 .sizecompare strong {
-  width: 86px;
+  width: 102px;
+  font-weight: 630;
+  white-space: nowrap;
   text-align: right;
+}
+.mobile-finding {
+  display: none;
+}
+.watch aside details summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  list-style: none;
+}
+.watch summary::-webkit-details-marker {
+  display: none;
 }
 .watch-below {
   display: grid;
@@ -2383,6 +2397,25 @@ td .loss {
   }
   .watch-grid aside {
     padding-top: 27px;
+  }
+  .mobile-finding {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding-block: 12px;
+    border-top: 1px solid var(--line);
+    letter-spacing: -0.03em;
+    font-weight: 550;
+    font-size: 15px;
+  }
+  .mobile-finding strong {
+    font-size: 20px;
+    letter-spacing: -0.045em;
+  }
+  .watch-grid aside .delta,
+  .watch-grid aside .delta + h3 {
+    display: none;
   }
   .watch-grid aside h2 {
     font-size: 28px;

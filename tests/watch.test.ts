@@ -7,6 +7,7 @@ import {
   sceneIds,
   control,
   revealedCells,
+  revealedGround,
   reviewed,
   type Confirmation,
 } from '../public/src/observation'
@@ -35,6 +36,10 @@ test('Every view uses the same scene pair and grid. The slider reveals precisely
     assert.equal(a.after - a.before, a.gained - a.lost)
     assert.equal(a.sensitivity[1], a.after - a.before)
     assert.equal(a.prefix.length, o.width + 1)
+    assert.equal(a.visibleGround.length, o.width + 1)
+    assert.equal(revealedGround(a, 0), a.after)
+    assert.equal(revealedGround(a, 100), a.before)
+    assert(a.visibleGround.every((n) => n >= 0 && n <= a.usable))
     assert.equal(revealedCells(a, 0), o.stats.cells)
     assert.equal(revealedCells(a, 100), 0)
     assert.equal(revealedCells(a, -2), o.stats.cells)

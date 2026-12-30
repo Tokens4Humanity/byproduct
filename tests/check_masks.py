@@ -27,6 +27,8 @@ for row in rows:
     for n in mask:
         count.append(count[-1] + n)
     assert count == s["prefix"] and count[-1] == row["stats"]["cells"]
-    for i, stage in enumerate(["before", "after"]):
-        assert sum(columns(file + str(i) + "-surface.png")) == s[stage]
+    early, late = [columns(file + str(i) + "-surface.png") for i in [0, 1]]
+    assert sum(early) == s["before"] and sum(late) == s["after"]
+    for i, visible in enumerate(s["visibleGround"]):
+        assert sum(early[:i]) + sum(late[i:]) == visible
 print("Matched optical/radar overlays to the exact areas for", len(rows), "sites.")

@@ -233,7 +233,9 @@ def run(site):
         status,
         stats["valid"],
         stats["joint"],
-        {k: v for k, v in area.items() if k != "prefix"} if area else None,
+        {k: v for k, v in area.items() if k not in ("prefix", "visibleGround")}
+        if area
+        else None,
         flush=True,
     )
     return dict(

@@ -137,11 +137,19 @@ def check_watch():
         expect(slider).to_have_value("50")
         click("Exposed ground")
         expect(page.locator('img[src$="-surface.png"]')).to_have_count(2)
+        click("After")
+        later = page.locator(".map-options output").inner_text()
+        click("Before")
+        earlier = page.locator(".map-options output").inner_text()
+        assert "exposed in view" in later and "exposed in view" in earlier
+        if before != after:
+            assert earlier != later
+        click("Compare")
         click("Radar")
         expect(page.locator('img[src$="-radar.png"]')).to_have_count(2)
         click("Optical")
         click("Joint change")
-        if key in ["fairless", "stadium"]:
+        if key in ["fairless", "stadium", "chisholm"]:
             shot("watch-" + key)
     print("Checked satellite controls at", len(observations), "sites.", flush=True)
 

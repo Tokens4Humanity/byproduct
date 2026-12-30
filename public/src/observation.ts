@@ -19,10 +19,18 @@ export type Confirmation = {
 export const control = (o: Observation) =>
   o.type !== 'landfill' && o.type !== 'candidate-site'
 export const sceneIds = (o: Observation) => o.dates.flatMap((d) => [d.s2, d.s1])
-export function revealedCells(surface: { prefix: number[] }, split: number) {
-  const last = surface.prefix.length - 1
-  const column = Math.max(0, Math.min(last, Math.round((last * split) / 100)))
-  return surface.prefix[last] - surface.prefix[column]
+function position(columns: number[], split: number) {
+  const last = columns.length - 1
+  return Math.max(0, Math.min(last, Math.round((last * split) / 100)))
+}
+export function revealedCells({ prefix }: { prefix: number[] }, split: number) {
+  return prefix[prefix.length - 1] - prefix[position(prefix, split)]
+}
+export function revealedGround(
+  { visibleGround }: { visibleGround: number[] },
+  split: number,
+) {
+  return visibleGround[position(visibleGround, split)]
 }
 function reviewDate(date: string) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false

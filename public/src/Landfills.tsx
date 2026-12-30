@@ -10,12 +10,18 @@ import observations from '../data/observations.json'
 import { area, useUS, plantMass } from './units'
 import { Receipts, TextLink } from './common'
 import { type Source } from './catalog'
-import { reviewed, control as isControl, revealedCells } from './observation'
+import {
+  reviewed,
+  control as isControl,
+  revealedCells,
+  revealedGround,
+} from './observation'
 
 const evidence: Record<string, Source[]> = {
   apex: ['nv', 'lmop'],
   freshkills: ['fresh'],
   radiowo: ['radiowo'],
+  chisholm: ['txSite', 'txPoint'],
   sloan: ['sloan'],
   stadium: ['stadium'],
   snow: ['optical'],
@@ -25,6 +31,8 @@ const notes: Record<string, string> = {
   fairless: 'Fresh cover or grading can expose more soil.',
   freshkills: 'This closed dump is becoming a park.',
   radiowo: 'Trees and factories edge this former dump.',
+  chisholm:
+    'Texas records describe soil mining here. Excavation alone can trigger both sensors.',
   apex: 'Desert rock also looks bare.',
   sloan: 'A working quarry fooled the detector.',
   stadium: 'That yellow patch is a stadium under construction.',
@@ -60,15 +68,15 @@ export function Landfills() {
   const switchSite = (k: string, scroll = false) => {
     setKey(k)
     move(48)
-    history.replaceState(null, '', '/landfills?site=' + k)
+    const url = new URL(location.href)
+    url.searchParams.set('site', k)
+    history.replaceState(null, '', url)
     if (scroll)
-      document
-        .querySelector('.watch')
-        ?.scrollIntoView({
-          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
-            ? 'instant'
-            : 'smooth',
-        })
+      document.querySelector('.watch')?.scrollIntoView({
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'instant'
+          : 'smooth',
+      })
   }
   const path = '/watch/' + key + '-'
   const photo = (i: number) => path + i + (radar ? '-radar' : '') + '.png'
@@ -97,13 +105,20 @@ export function Landfills() {
   const desc =
     overlay === 'change' && a
       ? size(visible) + ' of ' + size(s.cells || 0) + ' visible'
-      : split + '% before · ' + (100 - split) + '% after'
+      : overlay === 'surface' && a
+        ? size(revealedGround(a, split)) + ' exposed in view'
+        : split + '% before · ' + (100 - split) + '% after'
+  const explanation = !a
+    ? 'No reliable comparison. Too little clear ground.'
+    : overlay === 'surface'
+      ? 'Blue marks exposed ground on each date.'
+      : overlay === 'change'
+        ? 'Yellow marks change seen by both satellites.'
+        : 'Original views with change overlays off.'
   return (
     <main className="wrap sub watch">
       <h1>Landfill watch</h1>
-      <p className="lead">
-        Drag to compare. Yellow marks change seen by both satellites.
-      </p>
+      <p className="lead">Drag to compare. {explanation}</p>
       <div className="watch-grid">
         <div>
           <div className="split watch-controls">
@@ -230,6 +245,15 @@ export function Landfills() {
             <button onClick={() => move(50)}>Compare</button>
             <button onClick={() => move(0)}>After</button>
           </div>
+          <div className="mobile-finding">
+            {a && (
+              <strong className={bigger ? 'up' : smaller ? 'down' : ''}>
+                {delta > 0 ? '+' : ''}
+                {size(delta)}
+              </strong>
+            )}
+            <span>{a ? direction : status}</span>
+          </div>
           <small>
             Contains modified Copernicus Sentinel data (
             {site.dates[0].date.slice(0, 4)}, {site.dates[1].date.slice(0, 4)})
@@ -242,7 +266,10 @@ export function Landfills() {
         </div>
         <aside>
           <h2>{site.name}</h2>
-          <p>{site.location}</p>
+          <p>
+            {site.location}
+            {site.type === 'candidate-site' && ' · Proposed site'}
+          </p>
           <span className={'status ' + (control ? 'control' : '')}>
             {status}
           </span>
@@ -289,7 +316,11 @@ export function Landfills() {
               <p>{notes[key] || 'New grass can hide old trash.'}</p>
               {!control && !review && (
                 <p>
-                  <b>Landfill expansion unconfirmed.</b>
+                  <b>
+                    {site.type === 'candidate-site'
+                      ? 'No dumping confirmed.'
+                      : 'Landfill expansion unconfirmed.'}
+                  </b>
                 </p>
               )}
             </>
@@ -334,7 +365,10 @@ export function Landfills() {
                 onClick={() => switchSite(o.id, true)}
               >
                 <img src={'/watch/' + o.id + '-1.png'} alt="" loading="lazy" />
-                <span>{o.name}</span>
+                <span>
+                  {o.name}
+                  {o.type === 'candidate-site' && <small>Proposed site</small>}
+                </span>
                 <b>
                   {!area
                     ? 'No reading'
@@ -409,12 +443,19 @@ export function Landfills() {
                 {size(Math.max(...a.sensitivity))}.
               </p>
             )}
-            <p>
-              Both sensors flagged <b>{size(s.cells || 0)}</b> of change (
-              {s.joint}% of the study area). The on-screen total counts only the
-              highlighted area revealed to the right of the divider. The
-              complete comparison stays fixed.
-            </p>
+            {a ? (
+              <p>
+                Both sensors flagged <b>{size(s.cells!)}</b> of change (
+                {s.joint}% of the study area). Yellow counts the changes
+                revealed on the right. Blue counts exposed ground visible on
+                both sides. The full comparison stays fixed.
+              </p>
+            ) : (
+              <p>
+                Less than 80% of the study area passed both masks. We withhold
+                change and area estimates.
+              </p>
+            )}
             <p>
               {changes.join(', ')} all require independent evidence and human
               review. <a href="/methods">Methods</a>

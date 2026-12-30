@@ -55,6 +55,10 @@ def surface(a, b, roi, mask):
     )
     # Cumulative count to the left of each column. The viewer clips the mask to the later image.
     columns = np.r_[0, mask.sum(axis=0).cumsum()].tolist()
+    # Start with the entire later image. Each step to the right replaces
+    # one column of late cells with the same column from the early image.
+    change_by_column = early.sum(axis=0) - late.sum(axis=0)
+    visible = (late.sum() + np.r_[0, change_by_column.cumsum()]).tolist()
     return dict(
         before=int(early.sum()),
         after=int(late.sum()),
@@ -64,4 +68,5 @@ def surface(a, b, roi, mask):
         direction=status,
         sensitivity=deltas,
         prefix=columns,
+        visibleGround=visible,
     )
