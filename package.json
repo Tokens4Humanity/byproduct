@@ -10,8 +10,8 @@
     "test": "tsx --test tests/*.test.ts",
     "preview": "wrangler dev --local",
     "start": "npm run dev",
-    "cf:check": "npm run build && wrangler deploy --dry-run",
-    "deploy": "npm test && npm run seo:check && wrangler deploy",
+    "cf:check": "npm run build && tsx scripts/deploy.ts --dry-run",
+    "deploy": "npm test && npm run seo:check && tsx scripts/deploy.ts",
     "seo:check": "npm run build && node scripts/seo.mjs"
   },
   "dependencies": {

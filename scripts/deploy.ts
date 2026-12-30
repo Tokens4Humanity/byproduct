@@ -1,0 +1,136 @@
+import { execFileSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
+import {
+  cp,
+  mkdir,
+  mkdtemp,
+  readdir,
+  readFile,
+  rename,
+  rm,
+} from 'node:fs/promises'
+import path from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
+import { pathToFileURL } from 'node:url'
+import { SITE } from '../public/src/routes'
+
+// Keep a single generation of fingerprinted chunks for tabs opened before
+// publication. Do not copy previous documents into the final release.
+export async function plan(next: string, previous: string, scratch: string) {
+  const hasPrevious = existsSync(path.join(previous, 'index.html'))
+  const assets = path.join(next, 'assets')
+  const former = path.join(previous, 'assets')
+  const added = (await readdir(assets)).filter(
+    (name) => !existsSync(path.join(former, name)),
+  )
+  const publish = path.join(scratch, 'publish')
+  await cp(next, publish, { recursive: true })
+  if (hasPrevious)
+    await cp(former, path.join(publish, 'assets'), {
+      recursive: true,
+      force: false,
+    })
+  if (!hasPrevious || !added.length) return { publish, added }
+  // The first upload must still reference the old client. Otherwise an edge
+  // with the new HTML may point at a chunk missing on another edge.
+  const stage = path.join(scratch, 'stage')
+  await cp(previous, stage, { recursive: true })
+  await cp(assets, path.join(stage, 'assets'), {
+    recursive: true,
+    force: false,
+  })
+  return { stage, publish, added }
+}
+
+export async function verifyAssets(dir: string, files: string[], get = fetch) {
+  for (const name of files) {
+    const res = await get(SITE + '/assets/' + name, {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(20000),
+    })
+    if (
+      !res.ok ||
+      !(await readFile(path.join(dir, 'assets', name))).equals(
+        new Uint8Array(await res.arrayBuffer()),
+      )
+    )
+      throw new Error('Public asset unavailable or mismatched: ' + name)
+  }
+}
+
+async function deploy() {
+  const dry = process.argv.includes('--dry-run')
+  function push(dir: string) {
+    execFileSync(
+      process.execPath,
+      [
+        'node_modules/wrangler/bin/wrangler.js',
+        'deploy',
+        '--assets',
+        dir,
+        ...(dry ? ['--dry-run'] : []),
+      ],
+      { stdio: 'inherit' },
+    )
+  }
+  const previous = '.cache/published'
+  await mkdir('.cache', { recursive: true })
+  const scratch = await mkdtemp('.cache/deploy-')
+  try {
+    const { stage, publish, added } = await plan('dist', previous, scratch)
+    if (stage) {
+      // Never restore an unrelated or stale local release in a staging step.
+      // Compare the actual live page with the last published entry point.
+      const current = dry || (await matchesRelease(previous))
+      if (current) {
+        console.log('Preparing new assets while the current pages remain live.')
+        push(stage)
+        if (!dry) {
+          // A single immediate 200 can precede a temporary 404 during rollout.
+          await delay(45000)
+          for (let retry = 0; ; retry++) {
+            try {
+              await verifyAssets(stage, added)
+              break
+            } catch (err) {
+              if (retry === 5) throw err
+              await delay(5000)
+            }
+          }
+        }
+      } else
+        console.log(
+          'Local snapshot differs from the live release. Skipping staging.',
+        )
+    }
+    console.log('Publishing the checked pages.')
+    push(publish)
+    if (!dry) {
+      const snapshot = path.join(scratch, 'snapshot')
+      await cp('dist', snapshot, { recursive: true })
+      if (existsSync(previous))
+        await rename(previous, path.join(scratch, 'old'))
+      await rename(snapshot, previous)
+    }
+  } finally {
+    await rm(scratch, { force: true, recursive: true })
+  }
+}
+
+async function matchesRelease(dir: string) {
+  const ref = (html: string) =>
+    html.match(/src="(\/assets\/index-[^"]+\.js)"/)?.[1]
+  const last = ref(await readFile(path.join(dir, 'index.html'), 'utf8'))
+  try {
+    const live = await fetch(SITE, {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(12000),
+    })
+    return Boolean(live.ok && last && last === ref(await live.text()))
+  } catch {
+    return false
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  await deploy()

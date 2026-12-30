@@ -43,9 +43,13 @@ python3 tests/check_masks.py
 python3 tests/browser.py http://127.0.0.1:8787
 ```
 
+For cross-browser testing, install the matching Playwright binaries and set `BROWSER_ENGINE=webkit` or `BROWSER_ENGINE=firefox`. Set `SCREENSHOTS` to an output directory to save each layout.
+
 ## Publish
 
 [wrangler.jsonc](wrangler.jsonc) configures a Cloudflare Worker with static assets on [byproduct.io](https://byproduct.io/). The Worker handles `/api/product/<GTIN>`. With deployment access to the project, `npm run deploy` runs tests and the build before publishing. Use a separate Worker name and domain for forks. Never commit credentials.
+
+The [release script](scripts/deploy.ts) saves the last successful build under `.cache/published`. When its entry point matches the live site, it stages new hashed assets with the previous pages, waits for propagation and verifies the files byte for byte before switching pages. Previously opened tabs can request chunks from the last build. First deployments and machines without a matching snapshot use a single upload. `npm run cf:check` exercises the upload plan without publishing.
 
 ## Investigate a different question
 
