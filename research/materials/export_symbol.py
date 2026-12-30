@@ -14,7 +14,7 @@ args = parser.parse_args()
 args.out.mkdir(parents=True, exist_ok=True)
 
 PREVIEW = """
-header, .return, .symbol-market {display:none !important}
+header, .return, .pair ~ * {display:none !important}
 .symbol-page.sub {width:1200px;height:630px;padding:44px 48px 0;margin:0;overflow:hidden}
 .symbol-page h1 {font-size:68px;margin:0 0 12px}
 .symbol-page .pair {margin-top:20px}
