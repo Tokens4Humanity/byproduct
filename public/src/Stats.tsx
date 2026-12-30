@@ -165,6 +165,12 @@ const meaning: Record<string, string> = {
   u: 'low reliability',
   C: 'confidential',
 }
+export const statusText = (flags: unknown) =>
+  String(flags || '')
+    .replaceAll('|', '')
+    .split('')
+    .map((code) => meaning[code] || 'see metadata')
+    .join(', ')
 const euNames: Record<string, string> = {
   W150102: 'Plastic',
   W150101: 'Paper and cardboard',
@@ -416,11 +422,7 @@ export function Stats({
   }
   if (row && key) {
     const n = observed(row.rate)
-    const status = String(row.rate[1] || '')
-      .replaceAll('|', '')
-      .split('')
-      .map((code) => meaning[code] || 'see metadata')
-      .join(', ')
+    const status = statusText(row.rate[1])
     return (
       <Outcome
         title={euNames[key] + ' packaging recycled'}

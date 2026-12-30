@@ -1,0 +1,538 @@
+.symbol-page.sub {
+  padding-top: 32px;
+}
+.symbol-page h1 {
+  font-size: clamp(37px, 5.6vw, 74px);
+  font-weight: 770;
+  letter-spacing: -0.07em;
+  line-height: 1;
+  margin: 18px 0 14px;
+  text-wrap: balance;
+}
+.symbol-page .subject {
+  font-size: 16px;
+  line-height: 1.35;
+}
+.symbol-page .subject b {
+  font-size: clamp(20px, 1.9vw, 25px);
+  font-weight: 680;
+  letter-spacing: -0.045em;
+  margin-right: 8px;
+}
+.symbol-page .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 30px;
+}
+.symbol-page .pair section {
+  container-type: inline-size;
+}
+.symbol-page h2 {
+  font-size: clamp(23px, 2.35vw, 30px);
+  font-weight: 690;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+}
+.symbol-page .practice h2 {
+  color: var(--danger);
+}
+.replay {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  color: var(--gray);
+  display: none;
+}
+.replay:hover {
+  background: #f0f2f6;
+  color: var(--ink);
+}
+
+/* The drawing */
+.arrow-shapes {
+  position: absolute;
+}
+.arrows {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.arrows .lost {
+  fill: var(--red);
+}
+.arrows .line,
+.arrows .hairline {
+  fill: none;
+  stroke: var(--blue);
+}
+.arrows .line {
+  stroke-width: calc(9.41px * var(--share));
+}
+.arrows .hairline {
+  vector-effect: non-scaling-stroke;
+}
+.arrows .tip {
+  fill: var(--blue);
+  transform: scale(var(--tip));
+  transform-origin: 47.8px 29.6px;
+}
+.arrows .outline {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1.7;
+}
+.arrows .over .outline {
+  stroke: var(--red);
+  stroke-dasharray: 2.6 1.6;
+}
+.arrows :is(.known, .full, .none) .outline,
+.arrows :is(.unknown, .over) :is(.lost, .kept),
+.arrows .full .lost,
+.arrows .none .kept {
+  opacity: 0;
+}
+
+/* The two big symbols */
+.stage {
+  position: relative;
+  padding-bottom: 18cqw;
+}
+.stage .arrows {
+  width: 68cqw;
+  margin-left: 3cqw;
+}
+.stage .outline {
+  stroke-width: 1.3;
+}
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+.steps li {
+  position: absolute;
+}
+.steps li:nth-child(1) {
+  left: 60cqw;
+  top: 1cqw;
+}
+.steps li:nth-child(2) {
+  left: 53cqw;
+  top: 65cqw;
+}
+.steps li:nth-child(3) {
+  left: 5cqw;
+  top: 65cqw;
+}
+.steps b {
+  display: block;
+  font-size: 8.2cqw;
+  font-weight: 750;
+  letter-spacing: -0.07em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.steps small {
+  display: inline;
+  font-size: 0.55em;
+  font-weight: inherit;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: inherit;
+}
+.steps span,
+.steps i {
+  display: block;
+  font-size: clamp(14px, 3.7cqw, 16px);
+  font-style: normal;
+  font-weight: 620;
+}
+.steps span {
+  margin-top: 5px;
+}
+.steps i {
+  font-size: clamp(13.5px, 3.5cqw, 15px);
+  font-weight: 560;
+  color: var(--danger);
+}
+.steps .uncounted {
+  color: var(--gray);
+}
+.symbol-page .widened {
+  font-size: 14px;
+  line-height: 1.35;
+}
+.stage .widened {
+  position: absolute;
+  left: 76cqw;
+  top: 33cqw;
+  width: 22cqw;
+}
+
+.stage .widened:empty {
+  margin: 0;
+}
+
+/* The walls */
+.symbol-market {
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  align-items: baseline;
+}
+.symbol-market > div {
+  display: flex;
+  gap: 24px;
+}
+.symbol-market button {
+  font-size: clamp(20px, 2.2vw, 27px);
+  font-weight: 690;
+  letter-spacing: -0.045em;
+  color: #6c7685;
+}
+.symbol-market button:hover {
+  color: var(--blue);
+}
+.symbol-market button[aria-pressed='true'] {
+  color: var(--ink);
+}
+.symbol-market p {
+  font-size: 15px;
+}
+.wall {
+  border: 0;
+  margin: 14px -12px 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.wall legend,
+.tile input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.tile {
+  position: relative;
+  border-radius: 14px;
+  padding: 14px 12px 13px;
+  cursor: pointer;
+  transition: background 0.17s;
+}
+.tile:hover {
+  background: #f5f6f8;
+}
+.tile:has(:checked) {
+  background: var(--soft-blue);
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+.tile:has(:focus-visible) {
+  outline: 3px solid #759bff;
+  outline-offset: 2px;
+}
+.tile b {
+  display: block;
+  margin-top: 11px;
+  font-size: 25px;
+  font-weight: 740;
+  letter-spacing: -0.065em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.tile span {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 560;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.wall .widened {
+  grid-column: 1 / -1;
+  margin: 4px 12px 0;
+}
+.wall.groups {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.wall.nations {
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 2px;
+}
+.nations .tile {
+  padding: 9px 9px 8px;
+  border-radius: 10px;
+}
+.nations .tile:first-of-type {
+  grid-area: 1 / 1 / 4 / 3;
+  padding: 14px 12px 13px;
+}
+.nations .tile:not(:first-of-type) b {
+  font-size: 17px;
+  margin-top: 7px;
+}
+.nations .tile:not(:first-of-type) span {
+  font-size: 12px;
+}
+.symbol-page > .link {
+  float: right;
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.symbol-math {
+  font-size: 15px;
+}
+.symbol-math summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #505d74;
+}
+.symbol-math p {
+  max-width: 760px;
+  margin-top: 12px;
+}
+.symbol-math table {
+  display: table;
+  table-layout: auto;
+  width: auto;
+  min-width: 760px;
+  margin-top: 14px;
+  font-size: 14px;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+}
+.symbol-math caption {
+  text-align: left;
+  color: var(--gray);
+  padding-bottom: 8px;
+}
+.symbol-math thead {
+  display: table-header-group;
+  position: static;
+  background: none;
+}
+.symbol-math tbody {
+  display: table-row-group;
+}
+.symbol-math tr {
+  display: table-row;
+}
+.symbol-math tr :is(th, td) {
+  display: table-cell;
+  width: auto;
+  text-align: left;
+  vertical-align: baseline;
+  font-size: inherit;
+  line-height: 1.3;
+  padding: 9px 22px 9px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.symbol-math tr th {
+  color: var(--ink);
+  font-weight: 600;
+}
+.see-symbol {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Practice starts as Theory. Each arrow drains in turn, then says its number. An
+   arrow without a published weight fades to empty. It never drains to zero. */
+@media (prefers-reduced-motion: no-preference) {
+  .replay {
+    display: inline-flex;
+  }
+  .arrows :is(.line, .tip, .lost, .kept, .outline) {
+    transition:
+      stroke-width 0.6s cubic-bezier(0.2, 0, 0, 1),
+      transform 0.6s cubic-bezier(0.2, 0, 0, 1),
+      opacity 0.3s;
+  }
+  .practice :is(.arrows > g, li):nth-child(1) {
+    --wait: 0.7s;
+  }
+  .practice :is(.arrows > g, li):nth-child(2) {
+    --wait: 1.6s;
+  }
+  .practice :is(.arrows > g, li):nth-child(3) {
+    --wait: 2.5s;
+  }
+  .practice .line {
+    animation: drain-line 1.1s cubic-bezier(0.3, 0, 0.15, 1) var(--wait)
+      backwards;
+  }
+  .practice .tip {
+    animation: drain-tip 1.1s cubic-bezier(0.3, 0, 0.15, 1) var(--wait)
+      backwards;
+  }
+  .practice .lost {
+    animation: appear 0.1s var(--wait) backwards;
+  }
+  .practice :is(.unknown, .over) :is(.line, .tip) {
+    animation-timing-function: step-end;
+  }
+  .practice :is(.unknown, .over) .kept {
+    animation: vanish 0.5s var(--wait) backwards;
+  }
+  .practice :is(.unknown, .over) .outline {
+    animation: appear 0.5s var(--wait) backwards;
+  }
+  .practice li {
+    animation: appear 0.3s calc(var(--wait) + 0.75s) backwards;
+  }
+  .practice .widened {
+    animation: appear 0.3s 2.6s backwards;
+  }
+}
+@keyframes drain-line {
+  from {
+    stroke-width: 9.41px;
+  }
+}
+@keyframes drain-tip {
+  from {
+    transform: scale(1);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vanish {
+  from {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1000px) {
+  .wall.nations {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .nations .tile {
+    padding-inline: 12px;
+  }
+  .nations .tile:first-of-type {
+    grid-area: 1 / 1 / 3 / 3;
+  }
+}
+@media (max-width: 720px) {
+  .symbol-page.sub {
+    padding-top: 22px;
+  }
+  .symbol-page h1 {
+    font-size: clamp(37px, 11.4vw, 60px);
+    margin-top: 14px;
+  }
+  .symbol-page .subject b {
+    display: block;
+    margin-bottom: 4px;
+  }
+  .symbol-page .pair {
+    gap: 18px;
+    margin-top: 22px;
+    scroll-margin-top: 14px;
+  }
+  .stage {
+    padding: 8px 0 0;
+  }
+  .stage .arrows {
+    width: 100%;
+    margin: 0;
+  }
+  .steps li:nth-child(n) {
+    position: static;
+    min-height: 73px;
+    margin-top: 12px;
+  }
+  .steps b {
+    font-size: 30px;
+  }
+  .steps span,
+  .steps i {
+    font-size: 14px;
+  }
+  .steps span {
+    margin-top: 2px;
+  }
+  .stage .widened {
+    position: static;
+    width: auto;
+    font-size: 13px;
+    margin-top: 12px;
+  }
+  .symbol-market {
+    display: block;
+    margin-top: 20px;
+    padding-top: 20px;
+  }
+  .symbol-market p {
+    margin-top: 6px;
+  }
+  .wall:is(.homes, .nations) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .wall {
+    margin: 12px -8px 0;
+    gap: 2px;
+  }
+  .wall.groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .wall .tile:nth-of-type(n) {
+    padding: 8px 7px 9px;
+    border-radius: 10px;
+  }
+  .wall .tile b {
+    font-size: 19px;
+    margin-top: 7px;
+  }
+  .wall .tile span {
+    font-size: 12px;
+  }
+  .wall .widened {
+    margin: 6px 8px 0;
+    font-size: 13px;
+  }
+  .symbol-math table {
+    font-size: 12.5px;
+    letter-spacing: -0.03em;
+    min-width: 0;
+    width: 100%;
+  }
+  .symbol-math tr :is(th, td) {
+    padding-right: 7px;
+  }
+  .symbol-math tr :last-child {
+    padding-right: 0;
+  }
+}
+@media (max-width: 360px) {
+  .steps li:nth-child(n) {
+    min-height: 90px;
+  }
+  .symbol-math table {
+    font-size: 11.5px;
+    letter-spacing: -0.05em;
+  }
+  .symbol-math tr :is(th, td) {
+    padding-right: 4px;
+  }
+}

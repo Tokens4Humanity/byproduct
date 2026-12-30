@@ -20,6 +20,10 @@ export const routes: Record<string, [string, string]> = {
     'The Periodic Table of Recycling · byproduct',
     'Explore 30 material groups by process. Compare emissions, energy, minimum selling price and human toxicity estimates. Download the chart and source data.',
   ],
+  '/materials/symbol': [
+    'The recycling symbol, to scale · byproduct',
+    'Of 100 lb of plastic drink bottles thrown out by US homes, about 28 lb is sold for recycling. See 14 household items and packaging in 27 EU countries.',
+  ],
   '/landfills': [
     'Landfill watch · byproduct',
     'Watch global trash pile up, explore waste generation in 217 economies and compare satellite images of US and Polish landfills.',
