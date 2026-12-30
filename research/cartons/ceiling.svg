@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 800" width="760" height="800" font-family="Inter, Arial, sans-serif" role="img">
+<title>Reported carton recycling against a mass balance, and where cartons went</title>
+<rect width="760" height="800" fill="#fff"/>
+<text x="24.0" y="36.0" font-size="23" fill="#111111" text-anchor="start" font-weight="700">Germany counts the cartons it hands over</text>
+<text x="24.0" y="62.0" font-size="15" fill="#595959" text-anchor="start" font-weight="400">Percent of liquid carton weight used, 2014–2023</text>
+<path d="M56,470.0 H580" stroke="#d9d9d9"/>
+<text x="48.0" y="475.0" font-size="13" fill="#595959" text-anchor="end" font-weight="400">0%</text>
+<path d="M56,396.8 H580" stroke="#d9d9d9"/>
+<text x="48.0" y="401.8" font-size="13" fill="#595959" text-anchor="end" font-weight="400">20%</text>
+<path d="M56,323.6 H580" stroke="#d9d9d9"/>
+<text x="48.0" y="328.6" font-size="13" fill="#595959" text-anchor="end" font-weight="400">40%</text>
+<path d="M56,250.4 H580" stroke="#d9d9d9"/>
+<text x="48.0" y="255.4" font-size="13" fill="#595959" text-anchor="end" font-weight="400">60%</text>
+<path d="M56,177.2 H580" stroke="#d9d9d9"/>
+<text x="48.0" y="182.2" font-size="13" fill="#595959" text-anchor="end" font-weight="400">80%</text>
+<path d="M56,104.0 H580" stroke="#d9d9d9"/>
+<text x="48.0" y="109.0" font-size="13" fill="#595959" text-anchor="end" font-weight="400">100%</text>
+<path d="M56.0,294.0 L114.2,296.4 L172.4,286.6 L230.7,286.6 L288.9,291.0 L347.1,283.0 L405.3,272.0 L463.6,253.7 L521.8,277.0 L580.0,251.9 L580.0,391.7 L521.8,400.2 L463.6,386.8 L405.3,383.8 L347.1,384.8 L288.9,385.9 L230.7,383.7 L172.4,384.6 L114.2,386.9 L56.0,385.7 Z" fill="#e4e4e4"/>
+<path d="M56.0,355.4 L114.2,357.0 L172.4,353.9 L230.7,352.7 L288.9,355.7 L347.1,354.2 L405.3,352.8 L463.6,328.8 L521.8,346.0 L580.0,332.3" fill="none" stroke="#595959" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+<path d="M56.0,192.6 L114.2,196.3 L172.4,188.9 L230.7,185.9 L288.9,193.1 L347.1,189.7 L405.3,186.2 L463.6,196.1 L521.8,240.1 L580.0,212.3" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="580.0" cy="212.3" r="5" fill="#111111" stroke="#fff" stroke-width="2"/>
+<path d="M56.0,268.0 L114.2,270.7 L172.4,259.9 L230.7,259.7 L288.9,264.8 L347.1,256.0 L405.3,244.0 L463.6,229.5 L521.8,255.2 L580.0,227.0" fill="none" stroke="#d0021b" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="580.0" cy="227.0" r="5" fill="#d0021b" stroke="#fff" stroke-width="2"/>
+<text x="56.0" y="492.0" font-size="13" fill="#595959" text-anchor="middle" font-weight="400">2014</text>
+<text x="114.2" y="492.0" font-size="13" fill="#595959" text-anchor="middle" font-weight="400"></text>
+<text x="172.4" y="492.0" font-size="13" fill="#595959" text-anchor="middle" font-weight="400"></text>
+<text x="230.7" y="492.0" font-size="13" fill="#595959" text-anchor="middle" font-weight="400">2017</text>
+<text x="288.9" y="492.0" font-size="13" fill="#595959" text-anchor="middle" font-weight="400"></text>
+<text x="347.1" y="492.0" font-size="13" fill="#595959" text-anchor="middle" font-weight="400"></text>
+<text x="405.3" y="492.0" font-size="13" fill="#595959" text-anchor="middle" font-weight="400">2020</text>
+<text x="463.6" y="492.0" font-size="13" fill="#595959" text-anchor="middle" font-weight="400"></text>
+<text x="521.8" y="492.0" font-size="13" fill="#595959" text-anchor="middle" font-weight="400"></text>
+<text x="580.0" y="492.0" font-size="13" fill="#595959" text-anchor="middle" font-weight="400">2023</text>
+<text x="594.0" y="203.3" font-size="15" fill="#111111" text-anchor="start" font-weight="700">70% handed over</text>
+<text x="594.0" y="238.0" font-size="15" fill="#111111" text-anchor="start" font-weight="400">66% ceiling</text>
+<text x="594.0" y="255.0" font-size="13" fill="#595959" text-anchor="start" font-weight="400">known plants, no loss</text>
+<text x="594.0" y="337.3" font-size="15" fill="#111111" text-anchor="start" font-weight="400">38% central case</text>
+<text x="594.0" y="375.7" font-size="15" fill="#111111" text-anchor="start" font-weight="400">21% to 60%</text>
+<text x="594.0" y="392.7" font-size="13" fill="#595959" text-anchor="start" font-weight="400">range with losses</text>
+<text x="24.0" y="540.0" font-size="23" fill="#111111" text-anchor="start" font-weight="700">A mill closed. The cartons went abroad.</text>
+<text x="24.0" y="566.0" font-size="15" fill="#595959" text-anchor="start" font-weight="400">Beverage cartons sent for recycling by country, thousand tonnes</text>
+<text x="24.0" y="637.0" font-size="15" fill="#111111" text-anchor="start" font-weight="700">2023</text>
+<rect x="70.0" y="612" width="487.4" height="38" fill="#333333"/>
+<text x="79.0" y="637.0" font-size="15" fill="#ffffff" text-anchor="start" font-weight="700">85</text>
+<rect x="559.4" y="612" width="141.9" height="38" fill="#8a8a8a"/>
+<text x="568.4" y="637.0" font-size="15" fill="#111111" text-anchor="start" font-weight="700">25</text>
+<rect x="703.3" y="612" width="4.1" height="38" fill="#cfcfcf"/>
+<text x="714.3" y="637.0" font-size="15" fill="#111111" text-anchor="start" font-weight="700">1</text>
+<text x="24.0" y="703.0" font-size="15" fill="#111111" text-anchor="start" font-weight="700">2024</text>
+<rect x="70.0" y="678" width="296.7" height="38" fill="#333333"/>
+<text x="79.0" y="703.0" font-size="15" fill="#ffffff" text-anchor="start" font-weight="700">52</text>
+<rect x="368.7" y="678" width="213.2" height="38" fill="#8a8a8a"/>
+<text x="377.7" y="703.0" font-size="15" fill="#111111" text-anchor="start" font-weight="700">37</text>
+<rect x="583.9" y="678" width="117.2" height="38" fill="#cfcfcf"/>
+<text x="592.9" y="703.0" font-size="15" fill="#111111" text-anchor="start" font-weight="700">21</text>
+<rect x="70" y="742" width="14" height="14" fill="#333333"/>
+<text x="91.0" y="754.0" font-size="14" fill="#111111" text-anchor="start" font-weight="400">Germany</text>
+<rect x="200" y="742" width="14" height="14" fill="#8a8a8a"/>
+<text x="221.0" y="754.0" font-size="14" fill="#111111" text-anchor="start" font-weight="400">other EU</text>
+<rect x="330" y="742" width="14" height="14" fill="#cfcfcf"/>
+<text x="351.0" y="754.0" font-size="14" fill="#111111" text-anchor="start" font-weight="400">outside the EU</text>
+<text x="24.0" y="784.0" font-size="12" fill="#595959" text-anchor="start" font-weight="400">Sources: UBA, Destatis. Own calculation.</text>
+</svg>

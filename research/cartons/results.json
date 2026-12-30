@@ -1,0 +1,348 @@
+{
+  "years": {
+    "2014": {
+      "rejects without a documented plant, kt": 36.856,
+      "reported": 0.7579653437674678,
+      "no-loss ceiling": 0.551950810508664,
+      "no-loss ceiling, highest fiber share": 0.5655841252096143,
+      "no-loss ceiling, German PolyAl plants only": 0.5517987702627165,
+      "low": 0.23026987143655672,
+      "central": 0.3129802624930129,
+      "high": 0.48076780324203466,
+      "high, German PolyAl plants only": 0.4806258244829513,
+      "independent draws": [
+        0.25827828563089417,
+        0.33973738694249134,
+        0.4374077988206463
+      ],
+      "every carton collected clean": 0.5824
+    },
+    "2015": {
+      "rejects without a documented plant, kt": 35.4416,
+      "reported": 0.7477064220183486,
+      "no-loss ceiling": 0.5444862385321101,
+      "no-loss ceiling, highest fiber share": 0.557934633027523,
+      "no-loss ceiling, German PolyAl plants only": 0.5443302752293578,
+      "low": 0.2271532110091743,
+      "central": 0.3087441321100918,
+      "high": 0.47426628440366975,
+      "high, German PolyAl plants only": 0.4741206422018348,
+      "independent draws": [
+        0.25478632683224905,
+        0.3351431705205294,
+        0.43148835606901925
+      ],
+      "every carton collected clean": 0.5824
+    },
+    "2016": {
+      "rejects without a documented plant, kt": 35.06080000000001,
+      "reported": 0.7681239623685668,
+      "no-loss ceiling": 0.5740962921970117,
+      "no-loss ceiling, highest fiber share": 0.5869363586054235,
+      "no-loss ceiling, German PolyAl plants only": 0.5591942446043167,
+      "low": 0.23335605976757057,
+      "central": 0.3171749755395684,
+      "high": 0.5009832872163807,
+      "high, German PolyAl plants only": 0.4870674045379082,
+      "independent draws": [
+        0.26924079375755955,
+        0.3518701869374489,
+        0.4508702164290722
+      ],
+      "every carton collected clean": 0.5824
+    },
+    "2017": {
+      "rejects without a documented plant, kt": 35.496,
+      "reported": 0.7762634866553094,
+      "no-loss ceiling": 0.5746961953435548,
+      "no-loss ceiling, highest fiber share": 0.5880352072685973,
+      "no-loss ceiling, German PolyAl plants only": 0.5651198182850653,
+      "low": 0.235828847245883,
+      "central": 0.32053596093128905,
+      "high": 0.5011713231118682,
+      "high, German PolyAl plants only": 0.4922286768881317,
+      "independent draws": [
+        0.26937867532199106,
+        0.35283482297022795,
+        0.4527897056291514
+      ],
+      "every carton collected clean": 0.5824
+    },
+    "2018": {
+      "rejects without a documented plant, kt": 33.4016,
+      "reported": 0.7565982404692082,
+      "no-loss ceiling": 0.5606944281524927,
+      "no-loss ceiling, highest fiber share": 0.5736586510263929,
+      "no-loss ceiling, German PolyAl plants only": 0.5508035190615835,
+      "low": 0.22985454545454545,
+      "central": 0.3124157560117303,
+      "high": 0.4889953079178885,
+      "high, German PolyAl plants only": 0.4797589442815249,
+      "independent draws": [
+        0.26293130624941485,
+        0.34416118534476164,
+        0.4416139521516671
+      ],
+      "every carton collected clean": 0.5824
+    },
+    "2019": {
+      "rejects without a documented plant, kt": 30.9264,
+      "reported": 0.7659824046920821,
+      "no-loss ceiling": 0.5845958944281524,
+      "no-loss ceiling, highest fiber share": 0.596599413489736,
+      "no-loss ceiling, German PolyAl plants only": 0.5576351906158358,
+      "low": 0.2327054545454545,
+      "central": 0.3162906801173021,
+      "high": 0.510885982404692,
+      "high, German PolyAl plants only": 0.4857094428152492,
+      "independent draws": [
+        0.27396565436168774,
+        0.3570760214301475,
+        0.4566257309921332
+      ],
+      "every carton collected clean": 0.5824
+    },
+    "2020": {
+      "rejects without a documented plant, kt": 28.804800000000007,
+      "reported": 0.7755214050493964,
+      "no-loss ceiling": 0.6174270032930845,
+      "no-loss ceiling, highest fiber share": 0.6278891328210758,
+      "no-loss ceiling, German PolyAl plants only": 0.5645795828759606,
+      "low": 0.2356034028540066,
+      "central": 0.32022953940724486,
+      "high": 0.5411082875960483,
+      "high, German PolyAl plants only": 0.49175812294182225,
+      "independent draws": [
+        0.28529765834504467,
+        0.3746130629812482,
+        0.47825861675518444
+      ],
+      "every carton collected clean": 0.5824
+    },
+    "2021": {
+      "rejects without a documented plant, kt": 16.440000000000005,
+      "reported": 0.748469671675014,
+      "no-loss ceiling": 0.6569838619922093,
+      "no-loss ceiling, highest fiber share": 0.6747801892042293,
+      "no-loss ceiling, German PolyAl plants only": 0.6390651085141904,
+      "low": 0.2273850862548692,
+      "central": 0.3857965943238732,
+      "high": 0.5910264329437952,
+      "high, German PolyAl plants only": 0.5747715637173066,
+      "independent draws": [
+        0.28872554447916726,
+        0.3954087210629901,
+        0.5117312682670133
+      ],
+      "every carton collected clean": 0.6561335559265443
+    },
+    "2022": {
+      "rejects without a documented plant, kt": 7.410000000000004,
+      "reported": 0.628140703517588,
+      "no-loss ceiling": 0.5867671691792296,
+      "no-loss ceiling, highest fiber share": 0.5976013400335008,
+      "no-loss ceiling, German PolyAl plants only": 0.5559045226130653,
+      "low": 0.1908291457286432,
+      "central": 0.3387060301507538,
+      "high": 0.5273123953098827,
+      "high, German PolyAl plants only": 0.49880653266331654,
+      "independent draws": [
+        0.24448373110401883,
+        0.3440021639444665,
+        0.4557548992235932
+      ],
+      "every carton collected clean": 0.6604020100502513
+    },
+    "2023": {
+      "rejects without a documented plant, kt": 6.7422,
+      "reported": 0.704191616766467,
+      "no-loss ceiling": 0.6638191616766466,
+      "no-loss ceiling, highest fiber share": 0.6746335329341318,
+      "no-loss ceiling, German PolyAl plants only": 0.6190275449101795,
+      "low": 0.2139334131736526,
+      "central": 0.3762046390419162,
+      "high": 0.5958344910179642,
+      "high, German PolyAl plants only": 0.5543123353293413,
+      "independent draws": [
+        0.27408412305574564,
+        0.3862877167792425,
+        0.514751778746706
+      ],
+      "every carton collected clean": 0.6670275449101797
+    }
+  },
+  "register": {
+    "2023": {
+      "rejects without a documented plant, kt": 5.366172000000002,
+      "reported": 0.7132138284250961,
+      "no-loss ceiling": 0.6788593341869398,
+      "no-loss ceiling, highest fiber share": 0.6897784122919335,
+      "no-loss ceiling, German PolyAl plants only": 0.6330301152368758,
+      "low": 0.21667436107554416,
+      "central": 0.3858818260486556,
+      "high": 0.6062317541613317,
+      "high, German PolyAl plants only": 0.5674857644046095,
+      "independent draws": [
+        0.2775957311345716,
+        0.39166608582663115,
+        0.5243935556204038
+      ],
+      "every carton collected clean": 0.6729895006402049
+    },
+    "2024": {
+      "rejects without a documented plant, kt": 0,
+      "reported": 0.6946851385390428,
+      "no-loss ceiling": 0.6946851385390428,
+      "no-loss ceiling, highest fiber share": 0.6946851385390428,
+      "no-loss ceiling, German PolyAl plants only": 0.6946851385390428,
+      "low": 0.21104534508816117,
+      "central": 0.39402541057934515,
+      "high": 0.5904823677581864,
+      "high, German PolyAl plants only": 0.5904823677581864,
+      "independent draws": [
+        0.2703840296631596,
+        0.3816979306062035,
+        0.5121259850537422
+      ],
+      "every carton collected clean": 0.762160201511335
+    }
+  },
+  "missing": {
+    "2021": {
+      "bale_impurity": {
+        "swing": 0.09915726210350584,
+        "narrowing": 0.11136929326655537
+      },
+      "fiber_yield": {
+        "swing": 0.11462363939899839,
+        "narrowing": 0.12740450751252086
+      },
+      "fiber_share": {
+        "swing": 0.01952847189760709,
+        "narrowing": 0.021374012242626694
+      },
+      "polyal_yield": {
+        "swing": 0.10016694490818029,
+        "narrowing": 0.11877685030606555
+      }
+    },
+    "2022": {
+      "bale_impurity": {
+        "swing": 0.08379396984924625,
+        "narrowing": 0.10935385259631489
+      },
+      "fiber_yield": {
+        "swing": 0.09686400753768848,
+        "narrowing": 0.10692211055276388
+      },
+      "fiber_share": {
+        "swing": 0.016388944723618126,
+        "narrowing": 0.015670854271356727
+      },
+      "polyal_yield": {
+        "swing": 0.10050251256281406,
+        "narrowing": 0.11747755443886099
+      }
+    },
+    "2023": {
+      "bale_impurity": {
+        "swing": 0.09406873293413187,
+        "narrowing": 0.12727243113772463
+      },
+      "fiber_yield": {
+        "swing": 0.10874141029940121,
+        "narrowing": 0.11986749700598814
+      },
+      "fiber_share": {
+        "swing": 0.01837320431137729,
+        "narrowing": 0.01664789461077859
+      },
+      "polyal_yield": {
+        "swing": 0.10778443113772457,
+        "narrowing": 0.13263667544910185
+      }
+    },
+    "2024": {
+      "bale_impurity": {
+        "swing": 0.12782206549118386,
+        "narrowing": 0.12824582342569268
+      },
+      "fiber_yield": {
+        "swing": 0.10727341803022677,
+        "narrowing": 0.11281686649874062
+      },
+      "fiber_share": {
+        "swing": 0.0,
+        "narrowing": 0.007838827103274548
+      },
+      "polyal_yield": {
+        "swing": 0.1349537031234257,
+        "narrowing": 0.13138441088161212
+      }
+    }
+  },
+  "closures": {
+    "2020": {
+      "carton": -3.1,
+      "lowest control that year": -3.9,
+      "lowest control in any year": -7.2,
+      "passes": false,
+      "a listed closure": false
+    },
+    "2021": {
+      "carton": 0.2,
+      "lowest control that year": 0.3,
+      "lowest control in any year": -7.2,
+      "passes": false,
+      "a listed closure": false
+    },
+    "2022": {
+      "carton": -11.4,
+      "lowest control that year": -7.2,
+      "lowest control in any year": -7.2,
+      "passes": true,
+      "a listed closure": true
+    },
+    "2023": {
+      "carton": 6.5,
+      "lowest control that year": -0.3,
+      "lowest control in any year": -7.2,
+      "passes": false,
+      "a listed closure": false
+    },
+    "2024": {
+      "carton": -1.8,
+      "lowest control that year": -3.1,
+      "lowest control in any year": -7.2,
+      "passes": false,
+      "a listed closure": true
+    }
+  },
+  "destinations": {
+    "2023": {
+      "Germany": 85.274,
+      "other EU": 25.071,
+      "outside the EU": 1.055
+    },
+    "2024": {
+      "Germany": 52.041,
+      "other EU": 37.496,
+      "outside the EU": 20.778
+    }
+  },
+  "destination change, kt": {
+    "Germany": -33.233000000000004,
+    "other EU": 12.425,
+    "outside the EU": 19.723
+  },
+  "Dutch check": {
+    "predicted": 0.23810749637943524,
+    "Dutch fiber": 0.2355177407675597,
+    "Dutch pulp": 0.24094858797972485
+  },
+  "residual bin, kt": {
+    "all composite packaging found": 99.645,
+    "cartons if bales were clean": 41.5,
+    "cartons if bales were 29.1% other matter": 79.03899999999999
+  }
+}
