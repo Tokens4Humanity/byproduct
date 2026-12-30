@@ -13,6 +13,7 @@ import {
 import { mass, useUS } from './units'
 import { Relative } from './Comparison'
 import { hasPrep } from './food'
+import { verdict, landfillBasis } from './verdict'
 
 const cleaning =
   /\b(wash(?:ed|ing)?|rins(?:e|ing|ed)|scrub(?:bing)?|residues?|dirty|clean(?:ing)?)\b/i
@@ -106,11 +107,13 @@ export function Materials() {
     const match =
       [m.name, m.group].some((s) => s.toLowerCase().includes(query)) ||
       ids.some((x) => itemMaterial[x] === id && matches(x, q))
-    return m.reports.flatMap((r, i) =>
-      match || (r.route + ' ' + r.ruling).toLowerCase().includes(query)
-        ? [{ m, r, href: reportPath(id, i) }]
-        : [],
-    )
+    return m.reports.flatMap((r, i) => {
+      const call = verdict(id, r)
+      return match ||
+        [r.route, r.ruling, call.label].join(' ').toLowerCase().includes(query)
+        ? [{ m, r, call, href: reportPath(id, i) }]
+        : []
+    })
   })
   return (
     <main className="wrap sub guide">
@@ -174,7 +177,7 @@ export function Materials() {
           </tr>
         </thead>
         <tbody>
-          {rows.map(({ m, r, href }) => (
+          {rows.map(({ m, r, call, href }) => (
             <tr key={href} onClick={() => location.assign(href)}>
               <td>
                 <a href={href} onClick={(e) => e.stopPropagation()}>
@@ -198,8 +201,14 @@ export function Materials() {
                 )}
               </td>
               <td data-field="Verdict">
-                <strong className={r.ruling === 'Bad trade' ? 'worse' : ''}>
-                  {r.ruling}
+                <strong
+                  className={
+                    r.ruling === 'Bad trade' || call.label === 'Landfill'
+                      ? 'worse'
+                      : ''
+                  }
+                >
+                  {call.label}
                 </strong>
               </td>
             </tr>
@@ -222,6 +231,7 @@ export function Materials() {
       )}
       <details className="explain">
         <summary>What’s being compared?</summary>
+        <p>{landfillBasis}</p>
         <p>
           Compare within each row. Chemicals track potential human toxicity or
           AOX pollution in water. Plastic costs use modeled minimum selling

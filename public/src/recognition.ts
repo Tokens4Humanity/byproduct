@@ -131,7 +131,10 @@ const itemsInText: [RegExp, Id][] = [
   [/\b(copy paper|office paper)\b/, 'paper'],
   [/\b(pringles|potato chip tube|crisp tube)\b/, 'crisptube'],
   [/\b(snack pouch|potato chips|snack bag|chipsy|crisps)\b/, 'pouch'],
-  [/\b(coffee (pod|capsule)|espresso capsule|nespresso capsule)\b/, 'pod'],
+  [
+    /\b(coffee (pod|capsule)|espresso capsule|nespresso capsule|k[- ]?cups?)\b/,
+    'pod',
+  ],
   [/\b(used coffee grounds|coffee filter)\b/, 'grounds'],
   [/\b(tea ?bags?)\b/, 'tea'],
 ]

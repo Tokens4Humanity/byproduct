@@ -212,7 +212,7 @@ const parts: Partial<Record<Id, Part[]>> = {
     cap,
   ],
   pod: [
-    part('Capsule', 'pod', 'capsules', 'If aluminum'),
+    part('Capsule', 'pod', 'capsules', 'Aluminum'),
     coffee,
     part(
       'Seal',
@@ -237,7 +237,11 @@ const parts: Partial<Record<Id, Part[]>> = {
     part('Box', 'box', 'boxboard', 'Boxboard'),
     { ...film, label: 'Inner bag' },
   ],
-  mailer: [fiber, { ...film, label: 'Bubbles' }],
+  mailer: [
+    part('Whole mailer', 'layers', 'pack', 'Fused padding'),
+    fiber,
+    { ...film, label: 'Bubbles' },
+  ],
   envelope: [
     part('Envelope', 'paper', 'fiber', 'Paper'),
     part(
@@ -390,25 +394,28 @@ export function ItemComparison({
   inferred?: string
 }) {
   const tray = id === 'tray' || id === 'clamshell'
+  const plasticPod = id === 'pod' && !!inferred && inferred !== 'alu'
   const standard = parts[id]
   const choices: Part[] | undefined =
-    id === 'carton' && !fresh && standard
-      ? [
-          ...standard.slice(0, 3),
-          part(
-            'Aluminum',
-            'barrier',
-            undefined,
-            'Thin foil',
-            'A paper mill screens out the foil with the plastic. Only a second processor can recover that mix.',
-          ),
-          cap,
-        ]
-      : tray
-        ? id === 'tray'
-          ? resins
-          : [{ ...resins[0], material: 'rigid' }, ...resins.slice(1)]
-        : parts[id]
+    plasticPod && standard
+      ? [part('Capsule', 'pod', 'capsules', 'Plastic'), ...standard.slice(1)]
+      : id === 'carton' && !fresh && standard
+        ? [
+            ...standard.slice(0, 3),
+            part(
+              'Aluminum',
+              'barrier',
+              undefined,
+              'Thin foil',
+              'A paper mill screens out the foil with the plastic. Only a second processor can recover that mix.',
+            ),
+            cap,
+          ]
+        : tray
+          ? id === 'tray'
+            ? resins
+            : [{ ...resins[0], material: 'rigid' }, ...resins.slice(1)]
+          : parts[id]
   const [which, pick] = useState(() => {
     if (!tray) return 0
     if (inferred === 'pet') return 1
@@ -464,6 +471,7 @@ export function ItemComparison({
   return (
     <Comparison
       id={m}
+      product={id}
       comparisonKey={id + ':' + m + ':' + which + ':' + fresh}
       link
       controls={
@@ -478,7 +486,13 @@ export function ItemComparison({
           : selected?.note
       }
       unavailable={!!selected && !selected.material && (!p?.resin || resin > 0)}
-      firstRouteOnly={fresh || id === 'pouch'}
+      fixedRoute={
+        id === 'pod'
+          ? Number(plasticPod)
+          : fresh || id === 'pouch'
+            ? 0
+            : undefined
+      }
     />
   )
 }

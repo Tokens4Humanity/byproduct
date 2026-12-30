@@ -208,17 +208,24 @@ export const additions: Record<ExtraId, Entry> = {
     material: 'Capsule + seal + grounds',
     keywords:
       'coffee pod espresso nespresso aluminum aluminium plastic K-cup kcup keurig',
-    title: 'Send the pod back.',
-    move: 'Use a return program that takes this exact capsule.',
+    title: 'Landfill.',
+    move: 'Unless a program takes this pod, count it as trash.',
     theory: 'A tiny aluminum can.',
     reality:
-      'One study found only about 7% of a used capsule was aluminum. Most of the weight was water and coffee.',
+      'A regular sorter can miss the whole pod. A dedicated line splits the shell from the wet grounds.',
     practice:
-      'Ag Choice describes the Nespresso aluminum capsule line in New Jersey. Its separator ruptures the capsules and sends coffee to composting.',
+      'At Ag Choice in New Jersey, a machine opens returned aluminum capsules. A US survey found that only 4 of 17 facilities would take plastic K-Cups even after cleaning and separation. Neither gives a national recycling rate.',
     endpoint:
-      'A dedicated line can recover metal and compost the grounds. A plastic pod needs a compatible route of its own.',
-    trap: 'Check the shell. A metallic seal can sit on plastic.',
-    refs: ['capsule', 'capsuleYield', 'mrf', 'compostHome'],
+      'Trash goes to landfill or an incinerator. A pod return program can recover the aluminum and compost the grounds.',
+    trap: 'A foil lid can hide a plastic shell. The return program has to take that design.',
+    refs: [
+      'capsule',
+      'podReturns',
+      'podStudy',
+      'capsuleYield',
+      'mrf',
+      'compostHome',
+    ],
     next: 'grounds',
   }),
   crisptube: entry({

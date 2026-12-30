@@ -151,7 +151,40 @@ const euNames: Record<string, string> = {
   W15010402: 'Steel',
   W150107: 'Glass',
 }
-export function Stats({ id, place }: { id: Id; place: Place }) {
+export function Stats({
+  id,
+  place,
+  plasticPod = false,
+}: {
+  id: Id
+  place: Place
+  plasticPod?: boolean
+}) {
+  if (id === 'pod' && plasticPod && place.region === 'US')
+    return (
+      <Outcome
+        title="Facilities willing to take K-Cups"
+        scope="US survey · 2025"
+        value={null}
+        quantity="4/17"
+        context="Only after cleaning and separation."
+        detail="SCS Engineers surveyed 15 sorting plants and two transfer stations for Truth in Advertising. This measures acceptance in that sample. The national recycling rate is unknown."
+        refs={['podStudy']}
+      />
+    )
+  if (id === 'pod' && !plasticPod) {
+    const france = place.country === 'FR'
+    return (
+      <Outcome
+        title="Nespresso capsules recycled"
+        scope={(france ? 'France' : 'Worldwide') + ' · 2025 company estimate'}
+        value={france ? 25 : 33}
+        context={place.name + ' · No separate rate for all brands.'}
+        detail="Nespresso includes dedicated returns and shared collection systems. This figure covers one brand. It cannot tell us where the remaining capsules went."
+        refs={['podReturns', 'capsule']}
+      />
+    )
+  }
   if (place.region === 'US') {
     const us = usa[id],
       h = households[id]

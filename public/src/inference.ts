@@ -281,7 +281,7 @@ const knownParts: Record<Id, Component[]> = {
   deodorant: ['plastic'],
   jar: ['glass', 'metal'],
   clamshell: ['plastic'],
-  pod: ['metal', 'food'],
+  pod: ['alu', 'food'],
   crisptube: ['board', 'plastic'],
   foilpan: ['foil'],
   cereal: ['board', 'film'],
@@ -328,6 +328,15 @@ export function scanParts(
   const marks = interpret(text).codes
   const resin = marks.find((k) => resinIds.includes(k))
   switch (id) {
+    case 'pod':
+      if (
+        resin ||
+        /\b(k[- ]?cups?|keurig|plastic (?:coffee )?pod)\b/i.test(
+          text + ' ' + (reading?.name || ''),
+        )
+      )
+        return [resin || 'pp', 'paper', 'alu', 'food']
+      return ['alu', 'food']
     case 'carton':
       return chilledCarton(text, reading)
         ? ['board', 'plastic']

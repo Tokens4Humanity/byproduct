@@ -214,6 +214,7 @@ export function Verdict({
     /(\d)\s*(ml|l)[e℮]?(?=\s|$|[.,)])/i,
     (_, n, unit) => n + (unit.length === 1 ? ' L' : ' mL'),
   )
+  const plasticPod = id === 'pod' && defaults[0]?.id !== 'alu'
   const print = review?.notes ?? ''
   const packageType =
     id === 'carton' &&
@@ -312,7 +313,7 @@ export function Verdict({
           <dl className="reality">
             <div>
               <dt>Theory</dt>
-              <dd>{story.theory}</dd>
+              <dd>{plasticPod ? 'A little plastic cup.' : story.theory}</dd>
             </div>
             <div>
               <dt>Practice</dt>
@@ -359,7 +360,7 @@ export function Verdict({
           <div className="split market">
             <LocationButton place={place} changePlace={changePlace} />
           </div>
-          <Stats id={id} place={place} />
+          <Stats id={id} place={place} plasticPod={plasticPod} />
           <Endpoints id={id} place={place} />
         </section>
         {foil ? (
@@ -371,7 +372,11 @@ export function Verdict({
         ) : (
           <section className="fate">
             <h2>Where it ends up</h2>
-            <p>{item.endpoint}</p>
+            <p>
+              {plasticPod
+                ? 'Small pods can fall through sorting screens. A dedicated return program can separate the plastic and grounds.'
+                : item.endpoint}
+            </p>
             <details>
               <summary>
                 What trips up the sorter? <ChevronDown size={16} />

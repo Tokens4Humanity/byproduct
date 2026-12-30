@@ -788,15 +788,15 @@ export const materials = {
     ],
   },
   capsules: {
-    name: 'Aluminum coffee pods',
+    name: 'Coffee pods',
     group: 'Composites',
     reports: [
       gap(
-        'Specialist remelt',
-        'Lab melting recovered 50–95% by weight of pretreated capsule scrap.',
+        'Aluminum pod',
+        'Ordinary sorting cannot separate the wet grounds from the shell.',
         'The trial used a salt flux. Some batches also needed heat treatment.',
-        'Wibner et al. (2025), pp. 1–3. Melting yield after preparation, excluding used grounds. The range is for different treatments. No matched comparison with new capsule metal.',
-        ['capsuleYield', 'capsule'],
+        'Ag Choice separates returned capsules in New Jersey. Nespresso estimates 33% recycling globally for its own capsules in 2025, including dedicated systems. Wibner et al. (2025), pp. 1–3, measured 50–95% metal yield from prepared scrap after removing the grounds. Neither measures ordinary sorting across brands or compares remelting with new metal.',
+        ['capsuleYield', 'capsule', 'podReturns'],
         {
           measurements: {
             energy: {
@@ -809,6 +809,13 @@ export const materials = {
             },
           },
         },
+      ),
+      gap(
+        'Plastic pod',
+        'Small pods can fall through screens before the plastic reaches a sorter.',
+        'Grounds, foil and a filter have to come out before washing the shell.',
+        'SCS Engineers (2025), pp. 8–9, for the advocacy group Truth in Advertising. Four of 17 US respondents would accept a cleaned, separated K-Cup. The survey covered 15 sorting plants and two transfer stations. It did not measure recycling yield or a national rate.',
+        ['podStudy', 'mrf'],
       ),
     ],
   },

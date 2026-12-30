@@ -19,7 +19,8 @@ import {
   Layers,
   Recycle,
 } from 'lucide-react'
-import { ids, items } from './catalog'
+import { ids, items, type Id } from './catalog'
+import { verdict, landfillBasis } from './verdict'
 import { Receipts, Pic } from './common'
 import { batchChemicals, intensity, mass, plantMass, useUS } from './units'
 import {
@@ -188,16 +189,18 @@ function AxisGraphic({ k, r }: { k: Axis; r: Report }) {
 }
 export function Comparison({
   id,
+  product,
   link = false,
-  firstRouteOnly = false,
+  fixedRoute,
   controls,
   context,
   unavailable = false,
   comparisonKey = id,
 }: {
   id: MaterialId
+  product?: Id
   link?: boolean
-  firstRouteOnly?: boolean
+  fixedRoute?: number
   comparisonKey?: string
   controls?: ReactNode
   context?: string
@@ -207,8 +210,7 @@ export function Comparison({
   const us = useUS(),
     unit = mass(us)
   const [active, setActive] = useState({ key: comparisonKey, index: 0 })
-  const choice =
-    firstRouteOnly || active.key !== comparisonKey ? 0 : active.index
+  const choice = fixedRoute ?? (active.key !== comparisonKey ? 0 : active.index)
   const choose = (index: number) => setActive({ key: comparisonKey, index })
   useEffect(() => {
     if (link) return
@@ -234,8 +236,13 @@ export function Comparison({
     (k) => r[k] || r.measurements?.[k] || r.trend?.[k],
   )
   const title = r.heading || 'Recycled vs. new'
+  const call = verdict(id, r, product)
   const color =
-    r.ruling === 'Bad trade' ? 'bad' : r.ruling === 'Lower burden' ? 'good' : ''
+    call.label === 'Landfill' || r.ruling === 'Bad trade'
+      ? 'bad'
+      : r.ruling === 'Lower burden'
+        ? 'good'
+        : ''
   if (unavailable)
     return (
       <section className="compare" aria-label="Material comparison">
@@ -262,7 +269,7 @@ export function Comparison({
       </div>
       {controls}
       {context && <p className="part-note">{context}</p>}
-      {!firstRouteOnly && m.reports.length > 1 && (
+      {fixedRoute === undefined && m.reports.length > 1 && (
         <div className="route-control">
           <h3>{r.heading ? 'Compare routes' : 'Recycling process'}</h3>
           <div className="chips routes" role="group" aria-label="Process">
@@ -282,11 +289,12 @@ export function Comparison({
           </div>
         </div>
       )}
+      {call.scope && <p className="part-note">{call.scope}</p>}
       <div className="finding" aria-live="polite" aria-atomic="true">
         <span className="finding-label">
-          <strong>Verdict</strong> <b className={color}>{r.ruling}</b>
+          <strong>Verdict</strong> <b className={color}>{call.label}</b>
         </span>{' '}
-        <span>{r.reason}</span>
+        <span>{call.reason}</span>
       </div>
       {hasMetrics ? (
         <div className="axes">
@@ -324,6 +332,7 @@ export function Comparison({
           <Info size={16} />
           Basis and sources <ChevronDown size={16} />
         </summary>
+        {call.label === 'Landfill' && <p>{landfillBasis}</p>}
         <p>{r.basis}</p>
         {r.quality && <p>{r.quality}</p>}
         {r.measurements?.cost?.kind === 'depot' && (
