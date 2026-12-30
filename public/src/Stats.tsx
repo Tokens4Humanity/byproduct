@@ -1,10 +1,11 @@
-import { ChevronDown, ArrowUpRight } from 'lucide-react'
+import { ChevronDown, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { items, type Id, type Source } from './catalog'
 import { type Place } from './rules'
 import { plantMass, number, useUS } from './units'
 import { Receipts } from './common'
 import eu from '../data/europe.json'
 import homes from '../data/households.json'
+import { materialFor } from './symbol'
 
 type National = [string, number, number | null, number, number, number?]
 const packaging: National = [
@@ -100,6 +101,7 @@ function Outcome({
   refs,
   context,
   quantity,
+  symbol,
   unfavorable = false,
   thousand = false,
 }: {
@@ -110,6 +112,7 @@ function Outcome({
   refs: Source[]
   context?: string
   quantity?: string
+  symbol?: string
   unfavorable?: boolean
   thousand?: boolean
 }) {
@@ -145,6 +148,11 @@ function Outcome({
         </div>
       )}
       {context && <p className="stat-context">{context}</p>}
+      {symbol && (
+        <a className="link see-symbol" href={symbol}>
+          See all three arrows <ArrowRight size={16} />
+        </a>
+      )}
       <details>
         <summary>
           {value == null ? 'What’s counted?' : 'Show the math'}{' '}
@@ -187,6 +195,8 @@ export function Stats({
   place: Place
   plasticPod?: boolean
 }) {
+  const group = materialFor(id)
+  const symbol = group && '/materials/symbol?material=' + group.key
   if (id === 'pod' && plasticPod && place.region === 'US')
     return (
       <Outcome
@@ -221,6 +231,7 @@ export function Stats({
       if (h === householdFilm)
         return (
           <Outcome
+            symbol={symbol}
             quantity={'≈' + Math.round((1000 * r) / g) + ' lb'}
             title="sold per 1,000 lb of film and flexible packaging discarded"
             scope="US households · 2024 estimate"
@@ -246,6 +257,7 @@ export function Stats({
             : ''
       return (
         <Outcome
+          symbol={symbol}
           title={
             id === 'pizza'
               ? 'of household cardboard reached a recycling buyer'
@@ -322,6 +334,7 @@ export function Stats({
     if (us)
       return (
         <Outcome
+          symbol={symbol}
           title={us[0] + ' landfilled'}
           scope="US · EPA, 2018"
           value={(100 * us[4]) / us[1]}
@@ -425,6 +438,7 @@ export function Stats({
     const status = statusText(row.rate[1])
     return (
       <Outcome
+        symbol={symbol}
         title={euNames[key] + ' packaging recycled'}
         scope={
           country + ' · All formats, 2024' + (status ? ' · ' + status : '')

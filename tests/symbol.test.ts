@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
 import App from '../public/src/App'
+import { Stats } from '../public/src/Stats'
+import { country } from '../public/src/rules'
 import {
   amounts,
   countries,
@@ -143,4 +145,19 @@ test('The math shows the EPA rate a reader may know, with its own scope', () => 
   // EPA Table 8: 910 of 3,130 thousand tons of PET bottles and jars.
   assert.match(text, /EPA.{0,80}2018.{0,80}29\.1%/)
   assert.match(text, /shops, offices and schools/)
+})
+
+test('An item links to its symbol only when the study has its group', () => {
+  const link = (id: Parameters<typeof Stats>[0]['id'], place = 'us') =>
+    /materials\/symbol\?material=(\w+)/.exec(
+      renderToString(createElement(Stats, { id, place: country(place) })),
+    )?.[1]
+  assert.equal(link('bottle'), 'pet')
+  assert.equal(link('pizza'), 'cardboard')
+  assert.equal(link('cling'), 'film')
+  assert.equal(link('glass', 'DE'), 'glass')
+  // A foil lid is not a can, and a phone is not packaging.
+  assert.equal(link('lid'), undefined)
+  assert.equal(link('lid', 'DE'), undefined)
+  assert.equal(link('phone'), undefined)
 })
