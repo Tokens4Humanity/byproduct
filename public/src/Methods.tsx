@@ -58,10 +58,10 @@ export function Methods() {
         <details>
           <summary>How we flag a bad trade</summary>
           <p>
-            We flag a process when it costs more and emits more CO₂e than making
-            equivalent new material. A penalty on one axis alongside savings on
-            another gets a mixed verdict. Where measurements are missing, any
-            savings apply only to the measured stages.
+            We flag a bad trade when a process emits more CO₂e and also uses
+            more energy or costs more than its named alternative. Mixed means
+            the measures pull in different directions or the verdict depends on
+            where the rejects go. Savings apply to the measured stages.
           </p>
           <p>
             Plastic comparisons use Uekert et al., Table S27. Minimum selling
@@ -74,7 +74,9 @@ export function Methods() {
             EPA WARM compares energy and associated emissions in manufacturing.
             Fuel mix can make a lower-energy route emit more. The paper
             comparison excludes forest carbon. Sorting revenue and production
-            costs are different measures.
+            costs are different measures. Oregon’s depot costs cover one step.
+            Higher or lower without a percentage means the report gives a chart
+            without exact totals.
           </p>
           <Receipts
             ids={[
@@ -83,6 +85,9 @@ export function Methods() {
               'warm',
               'enzymatic',
               'mrfMoney',
+              'depotModel',
+              'paperDE',
+              'oregonCarton',
               'compModel',
             ]}
           />

@@ -559,6 +559,17 @@ details[open] > summary svg:last-child {
   height: 20px;
   border-radius: 2px;
 }
+.waffle.disposal i {
+  background: linear-gradient(to right, var(--red) var(--n), #e2e6ec var(--n));
+}
+.readout p.stat-context {
+  margin: 12px 0;
+  font-size: 15px;
+  color: var(--ink);
+}
+.stat-line strong {
+  white-space: nowrap;
+}
 .endpoints {
   margin-top: 13px;
 }
@@ -748,6 +759,11 @@ details[open] > summary svg:last-child {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 13px;
 }
+.axes-unknown {
+  color: var(--gray);
+  font-size: 15px;
+  line-height: 1.45;
+}
 .axis {
   min-width: 0;
   border-radius: 13px;
@@ -799,6 +815,8 @@ details[open] > summary svg:last-child {
 }
 .compare-pair div div {
   display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
   justify-content: space-between;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
@@ -810,8 +828,19 @@ details[open] > summary svg:last-child {
   display: block;
   height: 8px;
   border-radius: 2px;
-  margin-top: 6px;
   min-width: 1px;
+}
+.axis-line {
+  display: block;
+  position: relative;
+  margin-top: 6px;
+}
+.axis-line em {
+  position: absolute;
+  top: -3px;
+  width: 1px;
+  height: 14px;
+  background: #4a5260;
 }
 .blue {
   background: var(--blue);
@@ -947,6 +976,12 @@ details[open] > summary svg:last-child {
 .material-table th:nth-child(3) {
   width: auto;
 }
+.material-table th:nth-child(6) {
+  width: 9%;
+}
+.material-table th:last-child {
+  width: 15%;
+}
 .material-table td {
   font-size: 16px;
   vertical-align: middle;
@@ -956,6 +991,7 @@ details[open] > summary svg:last-child {
   line-height: 1.2;
   font-size: 13px;
   margin-top: 4px;
+  font-weight: 450;
 }
 .material-table td a {
   display: inline-flex;
@@ -1217,11 +1253,13 @@ details[open] > summary svg:last-child {
   .guide .table-note {
     font-size: 13px;
   }
+}
+@media (max-width: 800px) {
   .material-table tbody tr {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px 12px;
-    padding: 16px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px 5px;
+    padding: 15px 0;
   }
   .material-table tr td {
     display: block;
@@ -1229,13 +1267,8 @@ details[open] > summary svg:last-child {
     margin: 0;
     border: 0;
   }
-  .material-table td:first-child,
-  .material-table td:last-child {
-    grid-column: span 2;
-  }
   .material-table td:first-child {
-    padding: 0 0 9px;
-    border-bottom: 1px solid var(--line);
+    grid-column: 1/-1;
   }
   .material-table td:first-child a {
     display: inline-flex;
@@ -1243,6 +1276,11 @@ details[open] > summary svg:last-child {
   }
   .material-table td:first-child small {
     margin-left: 0;
+    margin-top: 2px;
+  }
+  .material-table td:not(:first-child) small {
+    font-size: 11px;
+    margin: 0;
   }
   .material-table td:not(:first-child):before {
     content: attr(data-field);
@@ -1254,16 +1292,25 @@ details[open] > summary svg:last-child {
     letter-spacing: 0;
     margin: 0;
   }
-  .material-table td:last-child {
+  .material-table td:nth-last-child(-n + 2) {
+    grid-column: span 2;
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .material-table td:last-child {
+    justify-content: flex-end;
   }
   .material-table td:last-child:before {
     display: inline-flex;
   }
 }
 @media (max-width: 360px) {
+  .material-table td:not(:first-child):before,
+  .material-table td:nth-last-child(-n + 2) {
+    font-size: 12px;
+  }
   .axis {
     padding: 12px 9px;
   }

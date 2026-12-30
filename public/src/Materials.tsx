@@ -2,7 +2,14 @@ import { useState } from 'react'
 import { Search, ArrowUpRight, ArrowRight } from 'lucide-react'
 import { categories, ids, items, type Id } from './catalog'
 import { Pic } from './common'
-import { materialIds, material, axes, axisTitle, itemMaterial } from './impact'
+import {
+  materialIds,
+  material,
+  axes,
+  axisTitle,
+  itemMaterial,
+  reportPath,
+} from './impact'
 import { mass, useUS } from './units'
 import { Relative } from './Comparison'
 export function matches(id: Id, query: string) {
@@ -64,19 +71,19 @@ export function Materials() {
   const unit = mass(useUS())
   const [q, set] = useState(''),
     [category, choose] = useState('All')
-  const rows = materialIds.filter(
-    (k) =>
-      (category === 'All' || category === material(k).group) &&
-      [
-        material(k).name,
-        material(k).group,
-        ...material(k).reports.map((r) => r.route),
-        ...ids.filter((x) => itemMaterial[x] === k).map((x) => items[x].name),
-      ]
-        .join(' ')
-        .toLowerCase()
-        .includes(q.trim().toLowerCase()),
-  )
+  const rows = materialIds.flatMap((id) => {
+    const m = material(id)
+    if (category !== 'All' && category !== m.group) return []
+    const query = q.trim().toLowerCase()
+    const match =
+      [m.name, m.group].some((s) => s.toLowerCase().includes(query)) ||
+      ids.some((x) => itemMaterial[x] === id && matches(x, q))
+    return m.reports.flatMap((r, i) =>
+      match || (r.route + ' ' + r.ruling).toLowerCase().includes(query)
+        ? [{ m, r, href: reportPath(id, i) }]
+        : [],
+    )
+  })
   return (
     <main className="wrap sub guide">
       <h1>Is recycling worth it?</h1>
@@ -120,53 +127,55 @@ export function Materials() {
         ))}
       </div>
       <p className="table-note">
-        Change vs. new material · Blue is lower, red is higher. Tap for
-        quantities and sources.
+        Change vs. new unless marked. Blue is lower. Red is higher. A dash means
+        no comparison.
       </p>
       <table className="material-table">
         <thead>
           <tr>
             <th>Material</th>
             {axes.map((k) => (
-              <th key={k}>
+              <th key={k} scope="col">
                 {axisTitle[k]}
-                {k === 'chemicals' && <small>toxicity estimate</small>}
               </th>
             ))}
+            <th scope="col">
+              Lost<small>by weight</small>
+            </th>
             <th>Verdict</th>
           </tr>
         </thead>
         <tbody>
-          {rows.flatMap((id) => {
-            const m = material(id)
-            return m.reports.map((r, i) => {
-              const href =
-                '/materials/' +
-                id +
-                (i ? '?route=' + r.route.toLowerCase() : '')
-              return (
-                <tr key={href} onClick={() => location.assign(href)}>
-                  <td>
-                    <a href={href} onClick={(e) => e.stopPropagation()}>
-                      {m.name}
-                      <ArrowUpRight size={15} />
-                    </a>
-                    <small>{r.route}</small>
-                  </td>
-                  {axes.map((k) => (
-                    <td key={k} data-field={axisTitle[k]}>
-                      <Relative k={k} r={r} />
-                    </td>
-                  ))}
-                  <td data-field="Verdict">
-                    <strong className={r.ruling === 'Bad trade' ? 'worse' : ''}>
-                      {r.ruling}
-                    </strong>
-                  </td>
-                </tr>
-              )
-            })
-          })}
+          {rows.map(({ m, r, href }) => (
+            <tr key={href} onClick={() => location.assign(href)}>
+              <td>
+                <a href={href} onClick={(e) => e.stopPropagation()}>
+                  {m.name}
+                  <ArrowUpRight size={15} />
+                </a>
+                <small>{r.route}</small>
+              </td>
+              {axes.map((k) => (
+                <td key={k} data-field={axisTitle[k]}>
+                  <Relative k={k} r={r} />
+                </td>
+              ))}
+              <td data-field="Lost">
+                {r.loss == null ? (
+                  <span className="unknown" aria-label="Unknown">
+                    —
+                  </span>
+                ) : (
+                  <strong>{r.loss}%</strong>
+                )}
+              </td>
+              <td data-field="Verdict">
+                <strong className={r.ruling === 'Bad trade' ? 'worse' : ''}>
+                  {r.ruling}
+                </strong>
+              </td>
+            </tr>
+          ))}
         </tbody>
       </table>
       {!rows.length && (
@@ -186,15 +195,14 @@ export function Materials() {
       <details className="explain">
         <summary>What’s being compared?</summary>
         <p>
-          US models use different units by study. Compare within each row.
-          Chemicals use estimated human toxicity where available. Plastic costs
-          use modeled minimum selling prices. Food compares composting with
-          burial.
+          Compare within each row. Chemicals track potential human toxicity or
+          AOX pollution in water. Plastic costs use modeled minimum selling
+          prices. A net credit includes avoided emissions or energy. Tap a row
+          for quantities, comparisons and sources.
         </p>
         <p>
-          Lower burden means the measured energy and emissions favor recycling
-          with no measured reversal. Missing columns stay open.{' '}
-          <a href="/methods">Methods and sources</a>
+          Lower burden means both energy and emissions fall with no measured
+          increase on the other axes. <a href="/methods">Methods and sources</a>
         </p>
       </details>
     </main>

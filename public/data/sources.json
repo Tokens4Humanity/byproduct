@@ -350,5 +350,121 @@
   "copperRecovery": [
     "Cable recovery review · 2024",
     "https://pubmed.ncbi.nlm.nih.gov/38103350/"
+  ],
+  "nlClimate": [
+    "CE Delft · Dutch carton model, 2021, Tables 8 & 10",
+    "https://ce.nl/wp-content/uploads/2021/03/CE_Delft_190400_Klimaatimpact_afvalverwerkroutes_Nederland_Maart2021_DEF.pdf#page=28"
+  ],
+  "nlPilot": [
+    "Wageningen et al. · REPA pulper trial, Table 73",
+    "https://kidv.nl/media/engelse_kidv_publicaties/wur-aachen-pilot-beverage-cartons-extended-technical-report.pdf?1.2.23=#page=117"
+  ],
+  "paperDE": [
+    "German Environment Agency · Office paper, 2022, Figs. 2, 6 & 11",
+    "https://www.umweltbundesamt.de/system/files/medien/479/publikationen/texte_123-2022_updated_life-cycle_assessment_of_graphic_and_tissue_paper_-_spotlight_report.pdf#page=33"
+  ],
+  "cottonLC": [
+    "Miljögiraff for H&M · Cotton fiber, 2016, Table 1",
+    "https://esu-services.ch/fileadmin/download/publicLCI/wendin-2016-LCA%20on%20Rec%20Cotton%20Miljogiraff%2075%20report%20for%20HM.pdf#page=3"
+  ],
+  "foamNL": [
+    "CE Delft for De Vries · EPS to solid resin, 2025, Fig. 2",
+    "https://eumeps.eu/images/newsroom/news/2025-NEWS/study-de-vries/CE_DELFT_Management_Summary_CO2_savings_by_De_Vries_Recycling.pdf#page=4"
+  ],
+  "foodReview": [
+    "US EPA · From Field to Bin, 2023, Table 3-5",
+    "https://www.epa.gov/system/files/documents/2023-10/part2_wf-pathways_report_formatted_no-appendices_508-compliant.pdf#page=95"
+  ],
+  "repairFR": [
+    "ADEME · Smartphones, 2022, Tables 27–28",
+    "https://codde.fr/wp-content/uploads/2023/01/ademe_impact_environnemental_reconditionnement_rapport.pdf#page=68"
+  ],
+  "fiberLab": [
+    "Brito et al. · Lab yields by paper product, 2026, Table 1",
+    "https://bioresources.cnr.ncsu.edu/wp-content/uploads/2026/06/BioRes_21_3_7025_-BRITO_Assess_Paper_Recyc_Repulp_Yields_Paper_Products_25159.pdf#page=7"
+  ],
+  "solventFilm": [
+    "Munguía-López et al. · Multilayer film, 2023, Figs. 3–5",
+    "https://www.osti.gov/servlets/purl/2418775#page=12"
+  ],
+  "cartonNL": [
+    "Wageningen · Dutch beverage cartons, 2020, pp. 5 & 17",
+    "https://edepot.wur.nl/567789#page=7"
+  ],
+  "euroFood": [
+    "Eurostat · Food waste by sector",
+    "https://ec.europa.eu/eurostat/databrowser/view/env_wasfw/default/table?lang=en"
+  ],
+  "eeaTextile": [
+    "EEA · Collection of textiles and shoes, 2022",
+    "https://www.eea.europa.eu/en/circularity/sectoral-modules/textiles/capture-rate-for-waste-textiles-and-shoes-in-the-eu/"
+  ],
+  "eeaTreatment": [
+    "EEA · Where textile waste went, 2022",
+    "https://www.eea.europa.eu/en/circularity/sectoral-modules/textiles/share-of-textile-waste-sent-to-incineration-or-landfill-in-the-eu/"
+  ],
+  "wipe": [
+    "The Recycling Partnership · Removing food residue",
+    "https://recyclingpartnership.org/what-can-i-recycle/"
+  ],
+  "separate": [
+    "TH Wildau · Separating yogurt lids and tubs",
+    "https://en.th-wildau.de/university/about-us/sustainability/ideas-measures-and-results/waste-separation-sort-correctly-recycle-more"
+  ],
+  "norFoil": [
+    "Bao et al. · Norwegian foil test, 2023, p. 4",
+    "https://link.springer.com/content/pdf/10.1007/s11837-023-06195-6.pdf#page=4"
+  ],
+  "reportedPL": [
+    "Puls Biznesu · ProKarton interview, November 2026",
+    "https://www.pb.pl/miliony-euro-poszly-na-recykling-kartonow-branza-walczy-o-zmiane-przepisow-1270128"
+  ],
+  "euroITrate": [
+    "Eurostat · Electronics rate definition",
+    "https://ec.europa.eu/eurostat/databrowser/product/page/cei_wm060"
+  ],
+  "euroTreatment": [
+    "Eurostat · Waste treatment by material, 2024",
+    "https://ec.europa.eu/eurostat/databrowser/view/env_wastrt/default/table?lang=en"
+  ],
+  "euroBoundary": [
+    "Eurostat · Waste statistics and imports",
+    "https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/1183.pdf#page=3"
+  ],
+  "usMobile": [
+    "US EPA · Mobile devices, 2009, Table 13",
+    "https://nepis.epa.gov/Exe/ZyPDF.cgi/P100BKKL.PDF?Dockey=P100BKKL.PDF#page=27"
+  ],
+  "euroFoodYear": [
+    "Eurostat · Household food waste, 2024",
+    "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260929-1"
+  ],
+  "txSite": [
+    "TCEQ · Chisholm Trail proposal and soil mining, 2026, pp. 19 & 48",
+    "https://www.tceq.texas.gov/downloads/agency/decisions/agendas/backup/2026/2026-0937-msw-info.pdf#page=48"
+  ],
+  "txPoint": [
+    "TCEQ filing · FAA reference point, 2024, p. 23",
+    "https://www.tceq.texas.gov/downloads/permitting/waste-permits/pendingpermitappsfiles/msw-2421-nodresponse-2.pdf#page=23"
+  ],
+  "depotModel": [
+    "Oregon DEQ · Depot cost assumptions, 2023, p. 151",
+    "https://www.oregon.gov/deq/recycling/Documents/RMAModeling.pdf#page=151"
+  ],
+  "depotFoil": [
+    "Oregon DEQ · Where the aluminum goes, 2023, pp. 52–53",
+    "https://www.oregon.gov/deq/recycling/Documents/RMAModeling.pdf#page=52"
+  ],
+  "oregonCarton": [
+    "Oregon DEQ · Aseptic carton routes, 2022, slides 113–132",
+    "https://www.oregon.gov/deq/recycling/Documents/twg082322presentation.pdf#page=113"
+  ],
+  "oregonGlass": [
+    "Oregon DEQ · Glass to aggregate, 2022, slides 75, 81, 86 & 99",
+    "https://www.oregon.gov/deq/recycling/Documents/GlassResults.pdf#page=75"
+  ],
+  "oregonEPS": [
+    "Oregon DEQ · Foam drop-off vs. dedicated trips, 2022, slides 20–21, 34, 39 & 45",
+    "https://www.oregon.gov/deq/recycling/Documents/PyrolysisResults071122.pdf#page=20"
   ]
 }

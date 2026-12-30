@@ -72,6 +72,10 @@ test('All process comparisons have sources, burdens and units. A missing pair st
       if (r.loss !== undefined) assert(r.loss >= 0 && r.loss <= 100)
       for (const axis of axes) {
         const pair = r[axis]
+        // A price, an amount measured on one side and a direction from a chart
+        // must never appear as a fully quantified comparison.
+        const values = [pair, r.trend?.[axis], r.measurements?.[axis]]
+        assert(values.filter(Boolean).length <= 1, r.route + ' ' + axis)
         if (!pair) {
           assert.equal(intensity(r, axis, true), undefined)
           continue
@@ -86,11 +90,48 @@ test('All process comparisons have sources, burdens and units. A missing pair st
           )
         }
       }
-      if (r.ruling === 'Bad trade')
-        assert(r.net_negative_efficiency === true && rankHarm(r))
-      if (r.ruling === 'Lower burden') assert(!rankHarm(r))
+      const higher = (k: (typeof axes)[number]) =>
+        r[k] ? r[k]![0] > r[k]![1] : r.trend?.[k] === 'Higher'
+      const lower = (k: (typeof axes)[number]) =>
+        r[k] ? r[k]![0] < r[k]![1] : r.trend?.[k] === 'Lower'
+      const bad = higher('carbon') && (higher('cost') || higher('energy'))
+      assert.equal(r.ruling === 'Bad trade', bad, r.route)
+      assert.equal(
+        r.net_negative_efficiency,
+        bad ? true : r.ruling === 'Lower burden' ? false : 'unknown',
+        r.route,
+      )
+      assert.equal(
+        r.chemical_burden,
+        higher('chemicals') ? 'high' : lower('chemicals') ? 'lower' : 'unknown',
+        r.route,
+      )
+      if (r.ruling === 'Lower burden') {
+        assert(lower('energy') && lower('carbon') && !rankHarm(r), r.route)
+      }
     }
   }
+})
+test('Study boundaries keep yield, cost and climate effects separate', () => {
+  const [, same, split] = material('paper').reports
+  assert.equal(change(same.carbon!), '+9%')
+  assert.equal(change(split.carbon!), '−31%')
+  assert.equal(same.chemicalMetric, 'AOX to water')
+  const [mix, roof, tissue] = material('carton').reports
+  assert.equal(mix.loss, (302 + 236 + 24) / 10)
+  assert.equal(mix.measurements?.cost?.value, '12¢/lb')
+  assert.equal(mix.cost, undefined)
+  assert.equal(roof.trend!.carbon, 'Higher')
+  assert.equal(tissue.trend!.carbon, 'Lower')
+  assert.equal(roof.carbon, undefined)
+  assert.equal(material('foil').reports[0].loss, undefined)
+  const [bag, steam, cool] = material('film').reports
+  assert.equal(bag.ruling, 'Unknown')
+  assert.equal(change(steam.carbon!), '+147%')
+  assert.equal(change(cool.carbon!), '−54%')
+  const phone = material('phone').reports[0]
+  assert.equal(intensity(phone, 'carbon', true)!.values[0], 3.8 * (1 / kgPerLb))
+  assert.equal(intensity(phone, 'carbon', true)!.label, 'lb CO₂e/year')
 })
 test('A step with less energy can produce more CO₂', () => {
   const paper = material('paper').reports[0]
@@ -137,6 +178,23 @@ test('Twenty-seven EU members, EU aggregate and US keep their own rates and miss
       const html = renderToString(createElement(Stats, { place, id }))
       assert(!/NaN|undefined|Infinity/.test(html), place.key + ' ' + id)
     }
+})
+test('Unmatched denominators and missing weights are visible to readers', () => {
+  const stat = (place: string, id: (typeof ids)[number]) =>
+    renderToString(createElement(Stats, { place: country(place), id }))
+  assert.match(stat('us', 'carton'), /63% of households.*8% above/)
+  assert.match(stat('PL', 'carton'), /Cartons alone\? Unknown/)
+  assert.match(stat('DE', 'carton'), /Industry claimed 75%.*47.8%/)
+  assert.match(stat('ES', 'carton'), /Industry claimed 80%.*21.4%/)
+  const pl = stat('PL', 'phone')
+  assert.match(pl, /107\.5%/)
+  assert.match(pl, /19,975.*18,588/)
+  assert.doesNotMatch(pl, /waffle/)
+  assert.equal(data.PL.food[0], 70)
+  assert.equal(data.DE.food[0], null)
+  assert.doesNotMatch(stat('DE', 'peel'), /0 kg|waffle/)
+  assert.match(stat('PL', 'shirt'), /Of waste treated/)
+  assert.match(stat('us', 'phone'), /2009/)
 })
 test('Reported US streams balance in their original units and years', () => {
   for (const [

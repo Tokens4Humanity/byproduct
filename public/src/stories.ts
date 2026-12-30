@@ -13,25 +13,32 @@ type Story = {
 export const stories: Record<Id, Story> = {
   yogurt: {
     title: 'Don’t lick the lid.',
-    move: 'Peel it off. Scrape the cup. Done.',
+    move: 'Peel it off. Scrape off the excess. A smear is fine.',
     theory: 'Plastic cup. Aluminum lid. Both recyclable.',
     reality:
       'In one Florida study, 63% of foil by weight went to rejects or residue. Licking won’t fix that.',
     hint: 'Peel the seal. Skip the tongue.',
     stamp: 'cross',
     next: 'can',
-    evidence: ['flfoil', 'orFurnace', 'usres'],
+    evidence: ['flfoil', 'orFurnace', 'usres', 'wipe', 'separate'],
   },
   lid: {
     title: 'Same metal. Worse odds.',
-    move: 'Peel it off. ALU 41 means aluminum.',
+    move: 'Peel it off. A smear is fine. ALU 41 means aluminum.',
     theory: 'It melts just like a can.',
     reality:
-      'Thin foil slips through screens. Even if it reaches a can furnace, much can burn away.',
+      'Oregon found very little foil came back as metal when sold with cans. A can furnace can burn it away.',
     hint: 'Small, shiny, easy to lose.',
     stamp: 'cross',
     next: 'can',
-    evidence: ['orFurnace', 'flfoil', 'frSmall'],
+    evidence: [
+      'depotFoil',
+      'orFurnace',
+      'flfoil',
+      'frSmall',
+      'wipe',
+      'separate',
+    ],
   },
   pizza: {
     title: 'Grease gets a bad rap.',

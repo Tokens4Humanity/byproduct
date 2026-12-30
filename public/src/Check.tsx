@@ -313,7 +313,14 @@ export function Verdict({
           ))}
         </div>
       )}
-      <Comparison key={m} id={m} link />
+      {/* The other carton routes study aseptic packs. Clear industrial film
+          studies cannot establish an outcome for a metallized snack bag. */}
+      <Comparison
+        key={m}
+        id={m}
+        link
+        firstRouteOnly={fresh || id === 'pouch'}
+      />
       <a className="more-item" href={'/check/' + story.next}>
         <Pic id={story.next} />
         <div>
@@ -469,18 +476,24 @@ export function ReviewPanel({
               {t}
             </p>
           ))}
-          <label className="form">
-            Label text
-            <textarea
-              rows={3}
-              value={notes}
-              onChange={(e) => {
-                setNotes(e.target.value)
-                if (!id) setId(interpret(e.target.value).hint)
-              }}
-              placeholder="No clear print. Add a material code or claim."
-            />
-          </label>
+          <details className="edit-print">
+            <summary>
+              {scan.text ? 'Review label text' : 'Add label text'}{' '}
+              <ChevronDown size={16} />
+            </summary>
+            <label className="form">
+              <textarea
+                aria-label="Label text"
+                rows={3}
+                value={notes}
+                onChange={(e) => {
+                  setNotes(e.target.value)
+                  if (!id) setId(interpret(e.target.value).hint)
+                }}
+                placeholder="No clear print. Add a material code or claim."
+              />
+            </label>
+          </details>
           {result.materials.length > 0 && (
             <small>Possible markings · {result.materials.join(', ')}</small>
           )}
@@ -526,7 +539,11 @@ export function ReviewPanel({
             />
             <Lookup code={code} onLookup={accept} />
           </div>
-          <small>Lookup sends only the code to Open Food Facts.</small>
+          <small>
+            {code === known
+              ? 'This example is saved on your device.'
+              : 'Lookup sends only the code to Open Food Facts.'}
+          </small>
           {lookup && (
             <p className="hint">
               <b>{lookup.name}</b>{' '}

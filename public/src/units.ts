@@ -23,6 +23,12 @@ export function intensity(r: Report, axis: Axis, us: boolean) {
   switch (suffix) {
     case 'MJ/kg':
       return pair(kgPerUnit / 3.6, 'kWh/' + unit)
+    case 'MJ/year':
+      return pair(1 / 3.6, 'kWh/year')
+    case 'kg CO₂e/year':
+      return pair(1 / kgPerUnit, unit + ' CO₂e/year')
+    case 'index':
+      return pair(1, 'new = 100')
     case 'million BTU/ton':
       return pair(500 * kWhPerBtu * lbPerUnit, 'kWh/' + unit)
     case '$/kg':

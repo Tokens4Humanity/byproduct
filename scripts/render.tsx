@@ -1,9 +1,12 @@
-import { readFile, mkdir, writeFile } from 'node:fs/promises'
+import { copyFile, readFile, mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { renderToString } from 'react-dom/server'
 import App from '../public/src/App'
 import { routes, SITE } from '../public/src/routes'
 const html = await readFile('dist/index.html', 'utf-8')
+// The home photo, tapered label and pointer are separate web layers.
+// Social previews need to show the assembled design.
+await copyFile('docs/byproduct.png', 'dist/share.png')
 const esc = (x: string) =>
   x.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
 for (const [url, [title, desc]] of Object.entries({
@@ -19,7 +22,7 @@ for (const [url, [title, desc]] of Object.entries({
       ? '/watch/fairless-1.png'
       : url.startsWith('/materials')
         ? '/images/bottle.webp'
-        : '/images/breakfast.webp'
+        : '/share.png'
   const route = 'dist' + (url === '/' ? '/index' : url) + '.html'
   const page = html
     .replace(/<title>.*?<\/title>/, '<title>' + esc(title) + '</title>')
@@ -37,6 +40,12 @@ for (const [url, [title, desc]] of Object.entries({
         '"/><meta property="og:image" content="' +
         SITE +
         picture +
+        '"/><meta property="og:image:alt" content="' +
+        esc(
+          picture === '/share.png'
+            ? 'byproduct. Don’t lick the lid. An open yogurt cup and foil seal.'
+            : title,
+        ) +
         '"/>',
     )
     .replace('<!--app-->', () => renderToString(<App path={url} />))

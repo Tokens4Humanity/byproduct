@@ -1,6 +1,14 @@
 import type { Id, Source } from './catalog'
 export type Pair = [number, number]
 type Ruling = 'Mixed' | 'Bad trade' | 'Lower burden' | 'Unknown'
+// One-sided observations cannot establish a saving or penalty. A measured
+// direction can support a verdict. Only numeric pairs produce bars or rates.
+type Observation = {
+  value: string
+  caption: string
+  metricValue?: string
+  kind?: 'scrap' | 'depot'
+}
 export type Report = {
   route: string
   ruling: Ruling
@@ -12,6 +20,16 @@ export type Report = {
   cost?: Pair
   chemicals?: Pair
   loss?: number
+  lossBasis?: string
+  output?: string
+  comparison?: [string, string]
+  heading?: string
+  measurements?: Partial<Record<Axis, Observation>>
+  // Some studies print charts without exact totals. Keep the direction
+  // without inventing precision by reading percentages off pixels.
+  trend?: Partial<Record<Axis, 'Higher' | 'Lower'>>
+  energyMetric?: string
+  chemicalMetric?: string
   energyUnit?: string
   carbonUnit?: string
   costUnit?: string
@@ -79,7 +97,7 @@ function warm(
   loss: number | undefined,
   chemicalInput: string,
   reason: string,
-  costNote: string,
+  sale: [number, string] | null,
 ): Report {
   const mixed = carbon[0] > carbon[1] || energy[0] > energy[1]
   return {
@@ -91,13 +109,47 @@ function warm(
     loss,
     energyUnit: 'million BTU/ton',
     carbonUnit: 't CO₂e/ton',
-    costNote,
+    measurements: sale ? { cost: scrapPrice(...sale) } : undefined,
     chemicalInput,
     chemical_burden: 'unknown',
     net_negative_efficiency: mixed ? 'unknown' : false,
+    lossBasis: 'collected',
     basis:
-      'US EPA WARM v16 (2023). Process energy and its emissions per unit of finished product. Excludes hauling, other process emissions and forest carbon. Yield starts at collection. Dollar figures are scrap market examples from September 2022, separate from manufacturing cost.',
-    refs: ['warm', 'mrfMoney'],
+      'US EPA WARM v16 (2023). Process energy and its emissions per unit of finished product. Excludes hauling, other process emissions and forest carbon.' +
+      (sale
+        ? ' The September 2022 US sorting plant example gives the price of sorted scrap. Manufacturing cost is unknown.'
+        : ''),
+    refs: sale ? ['warm', 'mrfMoney'] : ['warm'],
+  }
+}
+function perWeight(dollarsPerTon: number) {
+  const price = (divisor: number) => {
+    const cents = (Math.abs(dollarsPerTon) * 100) / divisor
+    return (
+      (dollarsPerTon < 0 ? '−' : '') +
+      cents.toLocaleString('en-US', {
+        maximumFractionDigits: cents < 1 ? 3 : 2,
+      }) +
+      '¢'
+    )
+  }
+  return {
+    value: price(2000) + '/lb',
+    metricValue: price(907.18474) + '/kg',
+  }
+}
+function scrapPrice(dollarsPerTon: number, label: string): Observation {
+  return {
+    ...perWeight(dollarsPerTon),
+    kind: 'scrap',
+    caption: label + ' · US scrap price, Sep 2022',
+  }
+}
+function depotCost(dollarsPerTon: number, material: string): Observation {
+  return {
+    ...perWeight(dollarsPerTon),
+    kind: 'depot',
+    caption: material + ' · Oregon depot model, 2023',
   }
 }
 function gap(
@@ -124,20 +176,122 @@ const alkali = (n: number) =>
   n + ' g of 50% caustic soda solution per kg of output, plus wash agents.'
 const solvent = (x: number, h: number) =>
   x + ' g xylene and ' + h + ' g hexane per kg of output.'
+
+function germanPaper(integrated: boolean): Report {
+  return {
+    route: integrated ? 'Same-site mills · Germany' : 'Split mills · Germany',
+    reason: integrated
+      ? 'The new-paper mill burns biomass. It beats recycled paper on CO₂.'
+      : 'Make new pulp and paper at separate mills and recycling wins on CO₂.',
+    ruling: integrated ? 'Mixed' : 'Lower burden',
+    net_negative_efficiency: integrated ? 'unknown' : false,
+    chemical_burden: 'lower',
+    energy: [15, integrated ? 39.7 : 53.9],
+    energyUnit: 'MJ/kg',
+    energyMetric: 'Total',
+    carbon: [0.822, integrated ? 0.751 : 1.193],
+    carbonUnit: 'kg CO₂e/kg',
+    chemicals: [1, integrated ? 90 : 40.3],
+    chemicalUnit: 'ppm',
+    chemicalMetric: 'AOX to water',
+    chemicalInput:
+      'AOX tracks halogenated organic compounds discharged to water per unit of paper. It measures one type of pollution.',
+    basis:
+      'German Environment Agency (2022), Figs. 2, 6 and 11. Office paper delivered to Germany. Total energy includes energy stored in raw materials. The recycling mill makes pulp and paper together. The virgin comparison uses ' +
+      (integrated ? 'one integrated mill.' : 'separate pulp and paper mills.'),
+    refs: ['paperDE'],
+  }
+}
+function copper(grade: 1 | 2): Report {
+  return {
+    ...warm(
+      'No. ' + grade + ' copper scrap',
+      [grade === 1 ? 7.89 : 22.4, 109.23],
+      [grade === 1 ? 0.43 : 1.33, 5.95],
+      19,
+      'Cable jackets come off before smelting. Refining inputs vary.',
+      grade === 1
+        ? 'Clean copper saves most of the furnace energy.'
+        : 'Dirtier copper takes more work. It still beats mining.',
+      null,
+    ),
+    lossBasis: 'of copper wire',
+    quality:
+      'EPA WARM, Exhibits 2-18 and 2-20 compare ingots. The 81% yield is for the combined copper-wire stream in Exhibit 2-24. It excludes the rest of the cable.',
+    refs: ['warm', 'copperRecovery', 'wireMetal'],
+  }
+}
+function clearFilm(steam: boolean): Report {
+  return {
+    route: steam ? 'A1 film · STRAP-A' : 'A1 film · STRAP-B',
+    reason: steam
+      ? 'Clear film only. Separating solvents with steam costs more energy and CO₂.'
+      : 'Clear film only. Cooling cuts the need for steam.',
+    ruling: steam ? 'Bad trade' : 'Lower burden',
+    energy: steam ? [100.8, 68.4] : [26.8, 100],
+    energyUnit: steam ? 'MJ/kg' : 'index',
+    carbon: [steam ? 247.4 : 46, 100],
+    carbonUnit: 'index',
+    chemicals: [steam ? 56 : 15, 100],
+    chemicalUnit: 'index',
+    chemicalMetric: 'Toxicity',
+    chemicalInput:
+      'Solvent recovery uses distillation or cooling. The chemical measure averages the study’s two human toxicity indicators.',
+    chemical_burden: 'lower',
+    net_negative_efficiency: steam,
+    basis:
+      'Munguía-López et al. (2023), Figs. 3–5 and 11. Same weight of clear PET/EVOH/PE/EVA film made from industrial scrap or new plastic. This is a different package from a metallized snack bag.' +
+      (steam
+        ? ''
+        : ' Fig. 3 gives a 54% climate saving. The layer breakdown gives 57%. We show the smaller saving.'),
+    refs: ['solventFilm'],
+  }
+}
+function asepticMarket(roof: boolean): Report {
+  return {
+    route: roof ? 'Roof board vs. trash · Oregon' : 'Tissue vs. trash · Oregon',
+    heading: roof ? 'Roof board vs. trash' : 'Tissue vs. trash',
+    reason: roof
+      ? 'The roof board kept all the fiber. Making it still took more energy and emitted more CO₂.'
+      : 'Tissue saved energy and CO₂ even after losing some fiber.',
+    ruling: roof ? 'Bad trade' : 'Lower burden',
+    trend: roof
+      ? { energy: 'Higher', carbon: 'Higher' }
+      : { energy: 'Lower', carbon: 'Lower', chemicals: 'Lower' },
+    measurements: { cost: depotCost(240, 'Coated paper') },
+    energyMetric: 'Primary energy',
+    chemicalMetric: 'Toxicity',
+    chemicalInput: roof
+      ? 'The roof board study omitted some impacts.'
+      : 'Both modeled human toxicity indicators fell after accounting for the new material displaced.',
+    chemical_burden: roof ? 'unknown' : 'lower',
+    net_negative_efficiency: roof,
+    basis:
+      'Oregon DEQ (2022), ' +
+      (roof ? 'S1' : 'S2') +
+      ' vs. S8. Same weight of aseptic Grade 52 cartons vs. local disposal by landfill and incineration. The charts show the direction of net impacts after credits.',
+    quality: roof
+      ? 'The model assumes all fiber goes into roof board that displaces gypsum board.'
+      : 'The model assumes 87.5% fiber yield, landfilled rejects and a partial credit for displaced tissue.',
+    refs: ['oregonCarton', 'depotModel'],
+  }
+}
 export const materials = {
   paper: {
     name: 'Office paper',
     group: 'Paper & cardboard',
     reports: [
       warm(
-        'De-inked fiber',
+        'De-inked fiber · US',
         [20.12, 37.01],
         [1.28, 0.93],
         40.3,
         'Ink removal adds a chemical step. No matched dose.',
         'Less energy, more CO₂ from process fuel.',
-        'Mixed paper sold at $17.75/ton in the example. Office paper alone is unpriced.',
+        [17.75, 'Mixed paper'],
       ),
+      germanPaper(true),
+      germanPaper(false),
     ],
   },
   board: {
@@ -152,7 +306,7 @@ export const materials = {
           6.5,
           'Mills remove adhesives and screen rejects. Additive doses vary.',
           'Good yield. More CO₂ from process fuel.',
-          'Cardboard was worth $78.75/ton in the example.',
+          [78.75, 'Cardboard'],
         ),
         quality:
           'The EPA primary board recipe already contains some recycled fiber.',
@@ -170,7 +324,7 @@ export const materials = {
         10.5,
         'Pulp cleaning and de-inking vary by mill.',
         'Lower energy and process emissions.',
-        'Mixed paper was worth $17.75/ton in the example.',
+        [17.75, 'Mixed paper'],
       ),
     ],
   },
@@ -301,7 +455,7 @@ export const materials = {
           undefined,
           'Paint and lacquer must come off. No matched chemical inventory.',
           'Big energy and CO₂ savings in the furnace.',
-          'Cans were worth $1,466.20/ton in the example.',
+          [1466.2, 'Cans'],
         ),
         quality:
           'Can losses are included in EPA’s energy inputs. A separate yield is unavailable.',
@@ -314,13 +468,24 @@ export const materials = {
     reports: [
       gap(
         'Thin foil',
-        'A can furnace can burn away thin foil.',
+        'Oregon found very little foil came back as metal when sold with cans.',
         'Some plants use heat to strip coatings before melting.',
-        'US DEQ furnace review and French small aluminum program. No matched virgin comparison for yogurt seals.',
-        ['orFurnace', 'frSmall', 'pinFoil', 'flfoil'],
+        'A Florida market study valued foil scrap 60–80% below cans. Oregon modeled separate sorting and a specialist smelter. Neither gives a national lid rate.',
+        [
+          'depotFoil',
+          'depotModel',
+          'orFurnace',
+          'frSmall',
+          'pinFoil',
+          'flfoil',
+          'norFoil',
+        ],
         {
-          costNote:
-            'A 2020 US study valued recovered foil 60–80% below used cans. This is scrap value.',
+          measurements: {
+            cost: depotCost(240, 'Foil products'),
+          },
+          quality:
+            'A Norwegian lab stripped a mix of foil and multilayer scraps. It lost 84% of its weight before melting. That includes coatings and plastic. The metal yield of a yogurt lid is still unknown.',
         },
       ),
     ],
@@ -336,7 +501,7 @@ export const materials = {
         2,
         'Coatings and furnace treatments vary.',
         'Easy to sort. Lower energy and process CO₂.',
-        'Steel cans were worth $188.44/ton in the example.',
+        [188.44, 'Steel cans'],
       ),
     ],
   },
@@ -351,25 +516,68 @@ export const materials = {
         2.4,
         'New glass needs soda ash. No matched inventory here.',
         'Less furnace energy. Hauling still matters.',
-        'Processors paid $25.31/ton to move glass in the example.',
+        [-25.31, 'Glass'],
       ),
+      {
+        route: 'Road fill vs. landfill · Oregon',
+        heading: 'Road fill vs. landfill',
+        reason:
+          'In Oregon’s model, a special trip to turn glass into aggregate made three impacts worse.',
+        ruling: 'Bad trade',
+        trend: { energy: 'Higher', chemicals: 'Higher', carbon: 'Higher' },
+        measurements: { cost: depotCost(77, 'Glass') },
+        energyMetric: 'Primary energy',
+        chemicalMetric: 'Toxicity',
+        chemicalInput:
+          'Oregon’s non-cancer human toxicity indicator rose. It is an estimate across the process.',
+        chemical_burden: 'high',
+        net_negative_efficiency: true,
+        basis:
+          'Oregon DEQ (2022), S9 vs. S15. A dedicated drop-off trip outside the metro area with few depots, followed by crushing into aggregate. The alternative is the same weight collected with trash and landfilled. See slides 7, 75, 81 and 99.',
+        refs: ['oregonGlass', 'depotModel'],
+      },
     ],
   },
   carton: {
     name: 'Liquid cartons',
     group: 'Composites',
     reports: [
-      gap(
-        'Fiber pulping',
-        'Paper can come out. The liner still needs a buyer.',
-        'Water and agitation release the pulp. The coating stays behind.',
-        'Compare recovered pulp plus the remaining plastic and metal with their primary equivalents. The paper share alone cannot establish yield.',
-        ['cartonSpec', 'drink', 'cartonRate', 'mrfMoney'],
-        {
-          costNote:
-            'Sorted cartons were worth $2.50/ton in a 2022 US illustration.',
+      {
+        route: 'Pulp vs. burn · Netherlands',
+        heading: 'Pulp it or burn it?',
+        comparison: ['Pulp', 'Burn'],
+        reason:
+          'In the Dutch model, the CO₂ saving nearly vanishes unless the rejects replace coal.',
+        ruling: 'Mixed',
+        loss: 56.2,
+        output: 'pulp',
+        lossBasis: 'discarded',
+        carbon: [-0.16, 0.36],
+        carbonUnit: 'kg CO₂e/kg',
+        measurements: {
+          energy: {
+            value: '0.195 kWh/lb',
+            metricValue: '0.431 kWh/kg',
+            caption: 'Sorting and pulping electricity only',
+          },
+          cost: depotCost(240, 'Cartons'),
+          chemicals: {
+            value: 'None added',
+            caption: 'Water-only pulping · REPA trial',
+          },
         },
-      ),
+        chemicalInput:
+          'A separate REPA trial used water and agitation without adding heat or chemicals.',
+        net_negative_efficiency: 'unknown',
+        chemical_burden: 'unknown',
+        basis:
+          'CE Delft (2021), Tables 8 and 10. The Dutch model sends 30.2% paper, 23.6% plastic and 2.4% aluminum to rejects. It credits the recovered pulp and coal displaced by burning rejects. A regular incinerator earns much less credit.',
+        quality:
+          'The model mixes chilled and shelf-stable cartons. The pulp yield is an average across both.',
+        refs: ['nlClimate', 'nlPilot', 'depotModel', 'drink'],
+      },
+      asepticMarket(true),
+      asepticMarket(false),
     ],
   },
   film: {
@@ -377,12 +585,14 @@ export const materials = {
     group: 'Composites',
     reports: [
       gap(
-        'Layer separation',
-        'No proof a multilayer bag pays back the work.',
+        'Metallized snack bags',
+        'A silver snack bag has no proven payoff here.',
         'Solvent separation needs purification and solvent recovery.',
         'Mixed laminates require matched usable outputs across layers. Clean LDPE is a separate process.',
         ['multi', 'foil'],
       ),
+      clearFilm(true),
+      clearFilm(false),
     ],
   },
   cup: {
@@ -390,11 +600,26 @@ export const materials = {
     group: 'Composites',
     reports: [
       gap(
-        'Specialist pulping',
-        'The plastic barrier fights the paper mill.',
-        'A mechanical refiner can separate plastic from fiber.',
-        'Compare usable pulp and recovered lining with equivalent new material. Office paper is the wrong proxy.',
-        ['laminate', 'cupnew'],
+        'Paper cup · lab test',
+        'Extra refining frees the paper. A fifth still misses the cut.',
+        'The refiner separates layers mechanically.',
+        'Bilek et al. (2021). A lab refiner recovered 79.6% of the input mass as fiber from shredded cups at 4% solids. The electricity shown covers a single pass. Recovery was 72.3% at 2% solids.',
+        ['laminate', 'cupnew', 'fiberLab', 'depotModel'],
+        {
+          loss: 20.4,
+          lossBasis: 'of cup stock',
+          output: 'fiber',
+          measurements: {
+            cost: depotCost(240, 'Coated paper'),
+            energy: {
+              value: '≈0.036 kWh/lb',
+              metricValue: '≈0.08 kWh/kg',
+              caption: 'One refiner pass · 4% solids',
+            },
+          },
+          quality:
+            'A different method in Brito et al. (2026) yielded 71.2% on average from four cup stocks. Neither test measures how many cups reach a mill.',
+        },
       ),
     ],
   },
@@ -403,13 +628,41 @@ export const materials = {
     group: 'Plastic',
     reports: [
       gap(
-        'Foam densification',
-        'Collection can cost a truckload for very little resin.',
-        'Solvent routes and mechanical compaction use different inputs.',
-        'Clean packaging foam and food-soiled trays have different yields. No matched comparison with new foam.',
-        ['common', 'warm'],
-        { energyNote: 'Compaction uses energy before transport.' },
+        'Clean EPS vs. burn + replace',
+        'Clean foam beats burning it and making new solid plastic on CO₂.',
+        'The model covers non-brominated packaging foam.',
+        'CE Delft for De Vries Recycling (2025), Fig. 2. Dutch collection and recycling into solid polystyrene vs. waste-to-energy plus enough virgin resin to match the output. Food-soiled trays are outside the study.',
+        ['foamNL', 'common', 'depotModel'],
+        {
+          heading: 'Recycle vs. burn and replace',
+          measurements: { cost: depotCost(1984, 'Block foam') },
+          comparison: ['Recycled', 'Burn + new'],
+          loss: 3,
+          lossBasis: 'of clean EPS',
+          output: 'resin',
+          carbon: [0.16, 5.65],
+          carbonUnit: 'kg CO₂e/kg',
+          energyNote: 'Compaction and hauling use energy.',
+        },
       ),
+      {
+        route: 'Extra trip vs. shared trip',
+        heading: 'Drive just for foam?',
+        reason: 'The extra drive wipes out the CO₂ saving in Oregon’s model.',
+        ruling: 'Bad trade',
+        trend: { energy: 'Higher', chemicals: 'Higher', carbon: 'Higher' },
+        energyMetric: 'Primary energy',
+        chemicalMetric: 'Toxicity',
+        chemicalInput:
+          'Potential non-cancer human toxicity rises when the entire drive is counted against the foam.',
+        chemical_burden: 'high',
+        net_negative_efficiency: true,
+        basis:
+          'Oregon DEQ (2022), S4 vs. S3. Both scenarios compact foam and send it for mechanical recycling. One counts all travel for an extra drive. The other assumes a trip you already make. See slides 20–21, 34, 39 and 45.',
+        quality:
+          'This compares two ways of getting to the same recycling plant. The extra trip is the bad trade.',
+        refs: ['oregonEPS'],
+      },
     ],
   },
   tray: {
@@ -426,39 +679,66 @@ export const materials = {
     ],
   },
   cotton: {
-    name: 'Clothing & blends',
+    name: 'Cotton & blends',
     group: 'Textiles',
     reports: [
       gap(
-        'Fiber recovery',
+        'Mixed fabrics',
         'Short fibers may need new material blended back in.',
         'Separating blends can require solvents.',
         'A wearable garment, recovered fiber and a cleaning rag do different jobs. A precise comparison needs the fiber blend and next use.',
         ['textiles', 'ustex'],
       ),
+      {
+        route: 'Cotton fiber',
+        reason:
+          'Less fossil energy and CO₂ for cotton fiber. Check for blends.',
+        comparison: ['Recycled', 'New cotton'],
+        ruling: 'Lower burden',
+        energy: [5.749, 15],
+        energyUnit: 'MJ/kg',
+        energyMetric: 'Fossil',
+        carbon: [0.381, 1.958],
+        carbonUnit: 'kg CO₂e/kg',
+        chemicalInput:
+          'Pesticides and fiber treatments differ. Toxicity results were incompatible.',
+        chemical_burden: 'unknown',
+        net_negative_efficiency: false,
+        basis:
+          'Miljögiraff for H&M (2016), Table 1. A mechanical recycling model vs. the PE conventional cotton dataset, per equal weight of fiber. Excludes crop rotation and carbon storage. The other virgin dataset gives larger savings.',
+        quality:
+          'Shorter fibers may need new cotton blended in before spinning. This study stops before making the shirt.',
+        refs: ['cottonLC', 'textiles'],
+      },
     ],
   },
   wire: {
-    name: 'Insulated copper',
+    name: 'Copper wire',
     group: 'Electronics',
-    reports: [
-      gap(
-        'Cable separation',
-        'Copper can come back. Insulation can still be lost.',
-        'Granulation separates wire mechanically. Jacket chemistry varies.',
-        'EPA models 81% net retention for copper wire. A USB cable also contains connectors and insulation.',
-        ['warm', 'copperRecovery', 'wireMetal'],
-        {
-          loss: 19,
-          quality: 'Loss estimate covers the copper-wire stream alone.',
-        },
-      ),
-    ],
+    reports: [copper(1), copper(2)],
   },
   phone: {
     name: 'Mobile phones',
     group: 'Electronics',
     reports: [
+      {
+        route: 'Refurbished vs. new',
+        heading: 'Refurbished vs. new',
+        comparison: ['Refurbished', 'New'],
+        reason: 'A second life avoids most of the footprint of a new phone.',
+        ruling: 'Lower burden',
+        energy: [103, 423],
+        energyUnit: 'MJ/year',
+        energyMetric: 'Fossil',
+        carbon: [3.8, 28.4],
+        carbonUnit: 'kg CO₂e/year',
+        chemicalInput: 'New screens and replacement batteries change the mix.',
+        net_negative_efficiency: false,
+        chemical_burden: 'unknown',
+        basis:
+          'French ADEME (2022), Tables 27–28 and p. 160. One year of phone use. The reference case gives the refurbished device two years and the new one three. Fossil resource use includes energy in feedstocks.',
+        refs: ['repairFR', 'elec'],
+      },
       gap(
         'Dismantling',
         'Selling a working phone keeps more than its metal.',
@@ -472,8 +752,28 @@ export const materials = {
     name: 'Food scraps',
     group: 'Organics',
     reports: [
+      {
+        route: 'Compost vs. landfill',
+        heading: 'Compost vs. landfill',
+        comparison: ['Compost', 'Landfill'],
+        reason:
+          'Composting takes more energy in these studies. It cuts methane.',
+        ruling: 'Mixed',
+        energy: [0.47, 0.12],
+        energyUnit: 'MJ/kg',
+        energyMetric: 'Net',
+        carbon: [0.053, 0.51],
+        carbonUnit: 'kg CO₂e/kg',
+        chemicalInput:
+          'Some compost displaces synthetic fertilizer. The dose varies.',
+        net_negative_efficiency: 'unknown',
+        chemical_burden: 'unknown',
+        basis:
+          'US EPA From Field to Bin (2023), Table 3-5. Median net impacts for equal weights of discarded food across different studies. Energy covers six compost and three landfill scenarios. Climate covers 26 and 15 respectively.',
+        refs: ['foodReview', 'food', 'bio'],
+      },
       gap(
-        'Compost vs. landfill',
+        'Compost with soil credit',
         'Composting avoids much of the methane from burial.',
         'No matched chemical dose for the two routes.',
         'EPA WARM v16 food waste. Net emissions per unit of food discarded, including soil carbon credit. The alternative is landfill.',
@@ -481,11 +781,31 @@ export const materials = {
         {
           carbon: [-0.15, 0.5],
           carbonUnit: 't CO₂e/ton',
-          ruling: 'Lower burden',
+          heading: 'Compost vs. landfill',
+          comparison: ['Compost', 'Landfill'],
           energyNote:
             'Compost turning and landfill gas recovery change the result.',
         },
       ),
+      {
+        route: 'Digestion vs. landfill',
+        heading: 'Digestion vs. landfill',
+        comparison: ['Digestion', 'Landfill'],
+        reason:
+          'Make biogas and use the leftovers on soil. Both measures improve.',
+        ruling: 'Lower burden',
+        energy: [-7, 0.12],
+        energyUnit: 'MJ/kg',
+        energyMetric: 'Net',
+        carbon: [-0.11, 0.51],
+        carbonUnit: 'kg CO₂e/kg',
+        net_negative_efficiency: false,
+        chemical_burden: 'unknown',
+        chemicalInput: 'Digestate can displace some fertilizer.',
+        basis:
+          'US EPA From Field to Bin (2023), Table 3-5. Median impacts per weight of food across studies of anaerobic digestion and landfill. Negative values include credits. Energy covers 14 and three scenarios. Climate covers 48 and 15.',
+        refs: ['foodReview', 'digestion'],
+      },
     ],
   },
 } satisfies Record<string, Material>
@@ -496,6 +816,12 @@ export function isMaterial(key: string): key is MaterialId {
 }
 export function material(id: MaterialId): Material {
   return materials[id]
+}
+export function reportPath(id: MaterialId, index: number) {
+  const route = material(id).reports[index]?.route
+  const query =
+    index && route ? '?route=' + encodeURIComponent(route.toLowerCase()) : ''
+  return '/materials/' + id + query
 }
 export const itemMaterial: Record<Id, MaterialId> = {
   bottle: 'pet',
@@ -542,5 +868,7 @@ export function change(pair: Pair) {
   return p > 0 ? '+' + p + '%' : p < 0 ? '−' + Math.abs(p) + '%' : 'Even'
 }
 export function rankHarm(r: Report) {
-  return axes.some((k) => r[k] && r[k]![0] > r[k]![1])
+  return axes.some(
+    (k) => r.trend?.[k] === 'Higher' || (r[k] && r[k]![0] > r[k]![1]),
+  )
 }

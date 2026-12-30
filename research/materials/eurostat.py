@@ -5,7 +5,14 @@ import requests, json, os
 
 cache = Path(os.environ.get("EURO_CACHE", ".cache/eurostat"))
 cache.mkdir(exist_ok=True, parents=True)
-tables = ["env_waspacr", "env_waspac", "env_wasmun", "env_waseleeos"]
+tables = [
+    "env_waspacr",
+    "env_waspac",
+    "env_wasmun",
+    "env_waseleeos",
+    "env_wasfw",
+    "env_wastrt",
+]
 
 
 def load(dataset):
@@ -72,6 +79,27 @@ for geo in "EU27_2020 AT BE BG HR CY CZ DK EE FI FR DE EL HU IE IT LV LT LU MT N
         op: get(tables[3], waste="EE6", unit="T", wst_oper=op)
         for op in ["COL", "RCY", "TRT_NEU", "PRP_REU"]
     }
+    entry["smallIT"] = {
+        op: get("env_waseleeos", waste="EE_SITTE", unit="T", wst_oper=op)
+        for op in ["COL", "RCY", "RCY_PRP_REU", "TRT_NEU", "PRP_REU"]
+    }
+    # Keep the published rate. Revisions and different reporting periods
+    # can produce totals greater than the amount collected in the same year.
+    entry["smallIT"]["rate"] = get(
+        "env_waseleeos", waste="EE_SITTE", unit="PC", wst_oper="RCY_PRP_REU"
+    )
+    entry["food"] = get(
+        "env_wasfw",
+        waste="W091_092_101_FD",
+        unit="KG_HAB",
+        wst_oper="COL",
+        nace_r2="HH",
+    )
+    for waste in ["W072", "W076", "W103"]:
+        entry[waste] = {
+            op: get("env_wastrt", waste=waste, unit="T", wst_oper=op, hazard="HAZ_NHAZ")
+            for op in ["TRT", "RCV_R", "RCV_E", "DSP_I", "DSP_L", "DSP_OTH", "RCV_B"]
+        }
     out[geo] = entry
 Path("public/data/europe.json").write_text(
     json.dumps(out, ensure_ascii=False, indent=2) + "\n"

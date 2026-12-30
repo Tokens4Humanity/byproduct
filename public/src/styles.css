@@ -1062,6 +1062,23 @@ dialog::backdrop {
   margin: 18px 0 9px;
   font-size: 15px;
 }
+.edit-print {
+  margin: 15px 0 9px;
+}
+.edit-print summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 560;
+}
+.edit-print summary::-webkit-details-marker {
+  display: none;
+}
+.edit-print .form {
+  margin-top: 0;
+}
 .form {
   font-size: 15px;
   letter-spacing: -0.02em;

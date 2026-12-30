@@ -24,7 +24,10 @@ export const routes: Record<string, [string, string]> = {
     materialIds.map((id) => [
       '/materials/' + id,
       [
-        material(id).name + ' · Recycled vs. new · byproduct',
+        material(id).name +
+          ' · ' +
+          (material(id).reports[0].heading || 'Recycled vs. new') +
+          ' · byproduct',
         'Compare energy, cost, chemical burden and emissions for ' +
           material(id).name.toLowerCase() +
           '. ' +

@@ -16,9 +16,14 @@ async function load(file: File) {
   }
   return img
 }
-function frame(img: HTMLImageElement, max: number, square = false) {
+function frame(
+  img: HTMLImageElement,
+  max: number,
+  square = false,
+  enlargement = 1,
+) {
   const scale = Math.min(
-    square ? Infinity : 1,
+    square ? Infinity : enlargement,
     max / Math.max(img.naturalWidth, img.naturalHeight),
   )
   const [w, h] = [img.naturalWidth, img.naturalHeight].map((a) =>
@@ -135,8 +140,12 @@ async function ocr(canvas: HTMLCanvasElement, signal: AbortSignal) {
       ) ?? []
     // Suppress low-confidence fragments from ridges, reflections and nutrition panels.
     const text = lines
-      .filter((line) => line.confidence >= 50 && /[a-zA-Z]{2}/.test(line.text))
+      .filter((line) => line.confidence >= 50 && /\p{L}{2}/u.test(line.text))
       .map((line) => line.text.trim())
+      .filter(
+        (line) =>
+          /\p{L}{3}/u.test(line) || /\b(?:pp|ps|pe|hd|ld)\b/i.test(line),
+      )
     return text.join('\n').slice(0, 2400)
   } finally {
     clearTimeout(timeout)
@@ -196,6 +205,12 @@ export async function scanPhoto(
 ): Promise<Scan> {
   const img = await load(file)
   const canvas = frame(img, 1900)
+  // Dense packaging print in small images needs more pixels per line.
+  // Leave the original sampling intact for the barcode reader.
+  const print =
+    Math.max(canvas.width, canvas.height) < 1100
+      ? frame(img, 1200, false, 3)
+      : canvas
   const preview = frame(img, 760).toDataURL('image/jpeg', 0.9)
   const { data, dark } = pixels(frame(img, 224, true))
   const failures: string[] = []
@@ -206,7 +221,7 @@ export async function scanPhoto(
       failures.push('Object recognition unavailable. Choose the item manually.')
       return [] as Match[]
     }),
-    ocr(canvas, signal).catch(() => {
+    ocr(print, signal).catch(() => {
       failures.push(
         'Text recognition unavailable. Enter any printed claims below.',
       )
