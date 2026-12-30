@@ -282,8 +282,10 @@ export function Comparison({
           </div>
         </div>
       )}
-      <div className="finding" aria-live="polite">
-        <b className={color}>{r.ruling}</b>
+      <div className="finding" aria-live="polite" aria-atomic="true">
+        <span className="finding-label">
+          <strong>Verdict</strong> <b className={color}>{r.ruling}</b>
+        </span>{' '}
         <span>{r.reason}</span>
       </div>
       {hasMetrics ? (

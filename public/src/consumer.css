@@ -744,6 +744,12 @@ details[open] > summary svg:last-child {
   gap: 11px;
   line-height: 1.42;
 }
+.finding-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
 .finding b {
   font-size: 15px;
   font-weight: 650;
@@ -1175,10 +1181,9 @@ details[open] > summary svg:last-child {
     margin-bottom: 0;
   }
   .finding {
-    align-items: flex-start;
     font-size: 15px;
     flex-wrap: wrap;
-    gap: 7px;
+    row-gap: 7px;
     margin: 14px 0;
   }
   .finding b {

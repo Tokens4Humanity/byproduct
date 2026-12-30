@@ -213,6 +213,11 @@ def check_comparisons():
     expect(page.locator(".finding")).to_contain_text("Bad trade")
     expect(page.locator(".axes")).to_contain_text("16% more")
     click("PP · 05")
+    expect(page.locator(".finding strong")).to_have_text("Verdict")
+    expect(page.locator(".finding b")).to_have_text("Mixed")
+    expect(page.locator(".finding")).to_contain_text(
+        "Less CO₂. Higher modeled toxicity."
+    )
     expect(page.locator(".compared a")).to_have_attribute("href", "/materials/pp")
     expect(page.locator(".routes button").first).to_have_attribute(
         "aria-pressed", "true"
