@@ -7,6 +7,7 @@ import {
   Search,
   Upload,
   LockKeyhole,
+  ScanLine,
   LoaderCircle,
   ImagePlus,
   Menu,
@@ -14,13 +15,20 @@ import {
 } from 'lucide-react'
 import { items, isId, type Id, ids, categories } from './catalog'
 import { type Here, LocationButton, Modal, Pic, TextLink } from './common'
-import { type Review, ReviewPanel, Verdict } from './Check'
+import {
+  type Review,
+  ReviewPanel,
+  Verdict,
+  automaticVerdict,
+  customResult,
+} from './Check'
 import { country, places, type Place } from './rules'
 import { Finder, Materials, SearchBox, matches, itemPath } from './Materials'
 import { Landfills } from './Landfills'
 import { Methods } from './Methods'
 import { normalize, REPO } from './routes'
 import type { Scan } from './recognition'
+import type { ScanMode } from './reading'
 import { stories } from './stories'
 import { Strike } from './Marks'
 import { UsUnits } from './units'
@@ -229,7 +237,9 @@ function Home({
   photo,
   find,
   drop,
+  mode,
 }: {
+  mode: ScanMode
   photo: () => void
   find: () => void
   drop: (f: File) => void
@@ -275,8 +285,17 @@ function Home({
             </button>
           </div>
           <div className="privacy">
-            <LockKeyhole size={14} />
-            Photos stay on your device
+            {mode === 'device' ? (
+              <>
+                <LockKeyhole size={14} />
+                Photos stay on your device
+              </>
+            ) : (
+              <>
+                <ScanLine size={15} />
+                Gemini via OpenRouter · On-device option
+              </>
+            )}
           </div>
         </div>
         <a className="hero-focus" href="/check/yogurt">
@@ -316,7 +335,9 @@ function Home({
         {drag && (
           <div className="drop">
             <ImagePlus size={38} />
-            Drop a photo to check it
+            {mode === 'device'
+              ? 'Drop to scan on this device'
+              : 'Drop to scan with Gemini via OpenRouter'}
           </div>
         )}
       </section>
@@ -385,6 +406,13 @@ export default function App({ path }: { path: string }) {
   path = normalize(path)
   const [place, select] = useState<Place>(places[0])
   const [modal, toggle] = useState<'' | 'location' | 'find' | 'photo'>('')
+  const [mode, setMode] = useState<ScanMode>('gemini')
+  function chooseMode(next: ScanMode) {
+    setMode(next)
+    try {
+      localStorage.setItem('byproduct.scan', next)
+    } catch {}
+  }
   const [scan, setScan] = useState<Scan>(),
     [busy, update] = useState(''),
     [error, fail] = useState('')
@@ -397,6 +425,11 @@ export default function App({ path }: { path: string }) {
     const linked = params.get('place')
     if (path === '/' && params.get('scan') === '1') toggle('photo')
     try {
+      if (
+        import.meta.env?.DEV ||
+        localStorage.getItem('byproduct.scan') === 'device'
+      )
+        setMode('device')
       const p = country(linked || localStorage.getItem('byproduct.place'))
       if (p) {
         select(p)
@@ -465,8 +498,13 @@ export default function App({ path }: { path: string }) {
           if (active()) update(s)
         },
         abort.signal,
+        mode,
       )
-      if (active()) setScan({ ...read, example })
+      if (active()) {
+        setResult(automaticVerdict({ ...read, example }))
+        close()
+        window.scrollTo(0, 0)
+      }
     } catch (e) {
       if (active())
         fail(
@@ -491,15 +529,17 @@ export default function App({ path }: { path: string }) {
       window.scrollTo(0, 0)
     } else location.assign('/')
   }
+  const updatePieces = (pieces?: Review['pieces']) => {
+    if (result) setResult({ ...result, review: { ...result.review, pieces } })
+  }
   const page =
-    result?.id === 'custom' ? (
+    result && customResult(result) ? (
       <MaterialVerdict
         review={result.review}
         edit={edit}
         reset={reset}
-        update={(pieces) =>
-          setResult({ ...result, review: { ...result.review, pieces } })
-        }
+        update={updatePieces}
+        fromCatalog={result.id !== 'custom'}
         {...here}
       />
     ) : isMaterial(material) ? (
@@ -510,17 +550,13 @@ export default function App({ path }: { path: string }) {
         review={result?.review}
         reset={reset}
         edit={edit}
-        byMaterial={() => {
-          if (result) {
-            setResult({ id: 'custom', review: result.review })
-            window.scrollTo(0, 0)
-          }
-        }}
+        update={updatePieces}
         {...here}
       />
     ) : path === '/' ? (
       <Home
         drop={enqueue}
+        mode={mode}
         photo={() => toggle('photo')}
         find={() => toggle('find')}
       />
@@ -593,7 +629,9 @@ export default function App({ path }: { path: string }) {
               <div className="busy">
                 <LoaderCircle className="spin" size={38} />
                 <p role="status">{busy}</p>
-                <small>First scan · ~110 MB download.</small>
+                {mode === 'device' && (
+                  <small>First scan · ~110 MB download.</small>
+                )}
                 <button className="softbtn" onClick={close}>
                   Cancel
                 </button>
@@ -607,6 +645,31 @@ export default function App({ path }: { path: string }) {
                 }}
                 onDragOver={(e) => e.preventDefault()}
               >
+                <div
+                  className="scan-mode"
+                  role="group"
+                  aria-label="Scan method"
+                >
+                  <button
+                    aria-pressed={mode === 'gemini'}
+                    onClick={() => chooseMode('gemini')}
+                  >
+                    <ScanLine size={17} />
+                    Gemini
+                  </button>
+                  <button
+                    aria-pressed={mode === 'device'}
+                    onClick={() => chooseMode('device')}
+                  >
+                    <LockKeyhole size={15} />
+                    On device
+                  </button>
+                </div>
+                <p className="scan-route" aria-live="polite">
+                  {mode === 'gemini'
+                    ? 'Sends a smaller photo to Google Gemini via OpenRouter.'
+                    : 'Photo stays on your device. First scan downloads 110 MB.'}
+                </p>
                 {error && (
                   <p role="alert" className="warning">
                     {error}
@@ -627,8 +690,7 @@ export default function App({ path }: { path: string }) {
                   <Camera size={19} />
                   Take a photo
                 </button>
-                <p>No listing needed. Include the label if you can.</p>
-                <small>On-device scan · ~110 MB on first use.</small>
+
                 <button className="try-scan" onClick={() => sample('sleeve')}>
                   <img src="/product/sleeve.jpg" alt="" />
                   <span>

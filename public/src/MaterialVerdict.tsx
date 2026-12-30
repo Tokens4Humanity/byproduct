@@ -4,7 +4,7 @@ import { type Here, LocationButton, Receipts } from './common'
 import { LabelCheck, type Review } from './Check'
 import { estimate, materialName, type Piece, type Component } from './inference'
 import { advice, details } from './advice'
-import { MaterialEditor, summary, SampleCredit } from './Composition'
+import { ScannedItem, summary, SampleCredit } from './Composition'
 import { Stats } from './Stats'
 import { Comparison } from './Comparison'
 import { PartOptions } from './Parts'
@@ -14,6 +14,7 @@ export function MaterialVerdict({
   edit,
   reset,
   update,
+  fromCatalog,
   place,
   changePlace,
 }: Here & {
@@ -21,6 +22,7 @@ export function MaterialVerdict({
   edit: () => void
   reset: () => void
   update: (pieces?: Piece[]) => void
+  fromCatalog?: boolean
 }) {
   const guess = estimate(
     { ...review.scan, code: review.code },
@@ -103,25 +105,45 @@ export function MaterialVerdict({
         </button>
       </div>
       <div className="story-grid">
-        <div className="story-photo">
-          <img src={review.scan.preview} alt="Your chosen photo" />
-        </div>
+        <ScannedItem
+          image={review.scan.preview}
+          name={review.lookup?.name || guess.name || 'Your photo'}
+          pieces={pieces}
+          change={revise}
+          reset={() => revise()}
+          open={fromCatalog && !!review.pieces}
+          alternatives={guess.alternatives}
+        />
         <div className="story-copy">
           <h1
+            aria-live="polite"
             className={
               pieces.length > 2 || guessTitle.length > 29 ? 'long' : ''
             }
           >
-            {pieces.length && !review.pieces
+            {pieces.length && !review.pieces && !review.scan.reading
               ? 'Likely ' +
                 guessTitle.replace(/\b[A-Z][a-z]+/g, (word) =>
                   word.toLowerCase(),
                 )
               : guessTitle}
           </h1>
-          <p className="action-line">{call.action}</p>
+          <p className="action-line">
+            {!pieces.length &&
+            !guess.hazard &&
+            !guess.form &&
+            !review.pieces &&
+            !review.notes
+              ? 'Try a closer photo with the item in the center.'
+              : call.action}
+          </p>
+          {review.scan.failures.map((t) => (
+            <p className="warning" key={t} role="status">
+              {t}
+            </p>
+          ))}
           <dl className="reality">
-            {pieces.length > 0 && (
+            {pieces.length > 0 && !review.scan.reading && (
               <div>
                 <dt>{review.pieces ? 'Parts' : 'Photo'}</dt>
                 <dd>
@@ -164,12 +186,6 @@ export function MaterialVerdict({
           {guess.warning && !review.pieces && (
             <p className="warning">{guess.warning}</p>
           )}
-          <MaterialEditor
-            alternatives={guess.alternatives}
-            value={pieces}
-            change={revise}
-            reset={() => revise()}
-          />
         </div>
       </div>
       <div className="inferred-rate">

@@ -1,5 +1,7 @@
 import { validCode } from './src/recognition.ts'
-type Env = { ASSETS: { fetch: (req: Request) => Promise<Response> } }
+import { scanRequest, type ScanEnv } from './scan-api'
+export { ScanQuota } from './scan-api'
+type Env = ScanEnv & { ASSETS: { fetch: (req: Request) => Promise<Response> } }
 const clean = (value: unknown) =>
   typeof value === 'string' ? value.trim().slice(0, 160) : ''
 export async function product(code: string) {
@@ -66,6 +68,7 @@ export default {
       url.hostname = 'byproduct.io'
       return Response.redirect(url.href, 301)
     }
+    if (url.pathname === '/api/scan') return scanRequest(req, env)
     if (req.method !== 'GET' && req.method !== 'HEAD')
       return new Response(null, { status: 405 })
     if (url.pathname.startsWith('/api/product/')) {

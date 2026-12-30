@@ -1,8 +1,10 @@
 import { type Id, items } from './catalog'
+import type { Reading } from './reading'
 import {
   interpret,
   marks,
   suggest,
+  protectiveForm,
   type Mark,
   type Form,
   type Scan,
@@ -10,8 +12,7 @@ import {
   type Cue,
 } from './recognition'
 
-// A shape is a hypothesis about likely components. Only an explicit mark or
-// correction may narrow "plastic" to a resin, or "metal" to an alloy.
+// Inferred construction stays separate from the verbatim label.
 export type Component = Mark | 'food'
 export type Evidence = 'Label' | 'Barcode' | 'Shape' | 'Photo' | 'You'
 export type Piece = { id: Component; source: Evidence }
@@ -297,11 +298,83 @@ const knownParts: Record<Id, Component[]> = {
   tea: ['food'],
   grounds: ['food'],
 }
+// Apply the usual construction of a product even when a layer is hidden.
+// The diagram and the editable materials use the same carton variant.
+export function chilledCarton(text: string, reading?: Reading) {
+  if (/\bc\s*\/\s*pap\s*84\b|\buht\b|\baseptic\b|shelf[- ]stable/i.test(text))
+    return false
+  if (
+    /\bc\s*\/\s*pap\s*81\b|\b(chilled|refrigerated carton|keep refrigerated(?! after))\b/i.test(
+      text,
+    )
+  )
+    return true
+  // The triangular folded ends of ambient plant drinks often look like gables.
+  // Use the shelf-stable construction unless a printed mark overrides it.
+  if (
+    /\b(plant[- ]based|(?:almond|oat|soy|soya|rice|coconut) (?:drink|milk))\b/i.test(
+      text + ' ' + (reading?.name || ''),
+    )
+  )
+    return false
+  return reading?.profile === 'gable'
+}
+export function scanParts(
+  id: Id,
+  text: string,
+  reading?: Reading,
+): Component[] {
+  const cap = reading?.cap
+  const marks = interpret(text).codes
+  const resin = marks.find((k) => resinIds.includes(k))
+  switch (id) {
+    case 'carton':
+      return chilledCarton(text, reading)
+        ? ['board', 'plastic']
+        : ['board', 'plastic', 'alu']
+    case 'bottle':
+      return [
+        resin || 'pet',
+        ...(cap && resin !== 'hdpe' ? ['hdpe' as const] : []),
+      ]
+    case 'jug':
+      return [
+        resin || 'hdpe',
+        ...(cap && resin !== 'pp' ? ['pp' as const] : []),
+      ]
+    case 'glass':
+      return cap ? ['glass', 'plastic'] : ['glass', 'metal']
+    case 'yogurt':
+      return [
+        resin || 'pp',
+        'alu',
+        ...(marks.includes('board') || /sleeve/i.test(text)
+          ? ['board' as const]
+          : []),
+      ]
+    case 'tray':
+      return [resin || 'pp']
+    case 'clamshell':
+      return [resin || 'pet']
+    case 'foam':
+      return [resin || 'ps']
+    case 'bag':
+      return [resin || 'ldpe']
+    case 'lid':
+    case 'foilpan':
+    case 'can':
+      return ['alu']
+    case 'steel':
+      return ['steel']
+    default:
+      return knownParts[id]
+  }
+}
 export const materialName = (id: Component) =>
   id === 'food'
     ? 'Organics'
     : id === 'board'
-      ? 'Cardboard'
+      ? 'Paperboard'
       : id === 'film'
         ? 'Plastic film'
         : marks[id][1]
@@ -331,6 +404,7 @@ export function consolidate(parts: Piece[]) {
 }
 export type Estimate = {
   name?: string
+  hazard?: Form | 'sharps'
   form?: Form
   why?: string
   pieces: Piece[]
@@ -396,6 +470,33 @@ export function estimate(
   add('Label', label.codes)
   add('Barcode', product.codes)
   const item = suggest({ ...scan, text })
+  if (scan.reading) {
+    const reading = scan.reading
+    const form =
+      reading.form !== 'none' && reading.form !== 'sharps'
+        ? reading.form
+        : undefined
+    const hazard = protectiveForm({ ...scan, text })
+    if (item) add('Shape', scanParts(item, text, reading))
+    else {
+      add('Photo', reading.materials)
+      if (
+        form &&
+        (!reading.materials.length ||
+          hazard ||
+          ['pack', 'computer', 'appliance', 'charger', 'headphones'].includes(
+            form,
+          ))
+      )
+        add('Shape', families[form].parts)
+    }
+    return {
+      name: reading.name || undefined,
+      form: item ? undefined : form,
+      hazard,
+      pieces: consolidate(pieces),
+    }
+  }
   const { forms = [], surfaces = [] } = scan.signals || {}
   const away = forms[0]?.id === 'outside' && forms[0].score >= 0.27
   const surface = looseSurfaces(scan)

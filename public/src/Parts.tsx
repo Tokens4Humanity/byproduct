@@ -382,10 +382,12 @@ export function ItemComparison({
   id,
   fresh,
   notes,
+  inferred,
 }: {
   id: Id
   fresh: boolean
   notes?: string
+  inferred?: string
 }) {
   const tray = id === 'tray' || id === 'clamshell'
   const standard = parts[id]
@@ -408,7 +410,10 @@ export function ItemComparison({
           : [{ ...resins[0], material: 'rigid' }, ...resins.slice(1)]
         : parts[id]
   const [which, pick] = useState(() => {
-    if (!tray || !notes) return 0
+    if (!tray) return 0
+    if (inferred === 'pet') return 1
+    if (inferred === 'pp') return 2
+    if (!notes) return 0
     const codes = interpret(notes).materials.filter((t) => t.includes(' · 0'))
     return codes.length === 1
       ? Math.max(
@@ -421,7 +426,13 @@ export function ItemComparison({
   const p = choices?.[which]
   const selected = p?.resin && resin > 0 ? plasticOptions[resin] : p
   const m = selected?.material || (p?.resin ? 'rigid' : itemMaterial[id])
-  const instruction = tray ? 'What’s stamped underneath?' : 'Which part?'
+  const instruction = inferred
+    ? tray
+      ? 'Tray material'
+      : 'Parts'
+    : tray
+      ? 'What’s stamped underneath?'
+      : 'Which part?'
   const options = choices ? (
     <PartOptions
       choices={choices}

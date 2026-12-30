@@ -1,34 +1,52 @@
 import { type Vision, type Scan, validCode } from './recognition'
-async function load(file: File) {
+import {
+  scanJpeg,
+  longEdge,
+  uploadLimit,
+  type Reading,
+  type ScanMode,
+} from './reading'
+
+type Photo = HTMLImageElement | ImageBitmap
+async function load(file: File, signal: AbortSignal): Promise<Photo> {
   if (!file.size || file.size > 25 * 1024 * 1024)
     throw Error('Choose a photo under 25 MB.')
-  if (!/^image\/(?:png|jpeg|webp|heic|heif|avif|gif)$/i.test(file.type))
-    throw Error('Choose a JPEG, PNG, WebP or another supported photo.')
+  const heic =
+    /^image\/(?:heic|heif)(?:-sequence)?$/i.test(file.type) ||
+    /\.hei[cf]$/i.test(file.name)
+  if (!heic && !/^image\/(?:png|jpeg|webp|avif|gif)$/i.test(file.type))
+    throw Error('Choose a JPEG, HEIC, PNG or WebP photo.')
   const img = new Image()
   const url = URL.createObjectURL(file)
   img.src = url
   try {
     await img.decode()
+    return img
   } catch {
-    throw Error('This browser could not open the photo. Try a JPEG or PNG.')
+    // Use the native decoder first. Chromium and Firefox usually need libheif.
+    if (heic) {
+      try {
+        signal.throwIfAborted()
+        const { heicTo } = await import('heic-to/csp')
+        signal.throwIfAborted()
+        return await heicTo({ blob: file, type: 'bitmap' })
+      } catch {
+        throw Error('Couldn’t open this HEIC. Try a different photo.')
+      }
+    }
+    throw Error('Couldn’t open this photo. Try a different file.')
   } finally {
     URL.revokeObjectURL(url)
   }
-  return img
 }
-function frame(
-  img: HTMLImageElement,
-  max: number,
-  square = false,
-  enlargement = 1,
-) {
+function frame(img: Photo, max: number, square = false, enlargement = 1) {
+  const width = 'naturalWidth' in img ? img.naturalWidth : img.width
+  const height = 'naturalHeight' in img ? img.naturalHeight : img.height
   const scale = Math.min(
     square ? Infinity : enlargement,
-    max / Math.max(img.naturalWidth, img.naturalHeight),
+    max / Math.max(width, height),
   )
-  const [w, h] = [img.naturalWidth, img.naturalHeight].map((a) =>
-    Math.max(1, Math.round(a * scale)),
-  )
+  const [w, h] = [width, height].map((a) => Math.max(1, Math.round(a * scale)))
   const canvas = document.createElement('canvas')
   canvas.width = square ? max : w
   canvas.height = square ? max : h
@@ -238,50 +256,107 @@ async function readCode(canvas: HTMLCanvasElement) {
   }
   return ''
 }
+// Canvas re-encoding drops the original file name, GPS coordinates, camera
+// data, embedded thumbnail and any other EXIF before the network request.
+async function upload(canvas: HTMLCanvasElement, signal: AbortSignal) {
+  for (const quality of [0.87, 0.68, 0.48]) {
+    signal.throwIfAborted()
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, 'image/jpeg', quality),
+    )
+    if (blob && blob.size <= uploadLimit) {
+      const stripped = scanJpeg(new Uint8Array(await blob.arrayBuffer()), true)
+      if (stripped) return new Blob([stripped], { type: 'image/jpeg' })
+    }
+  }
+  throw Error('Couldn’t prepare this photo.')
+}
+async function gemini(canvas: HTMLCanvasElement, signal: AbortSignal) {
+  const body = await upload(canvas, signal)
+  signal.throwIfAborted()
+  const res = await fetch('/api/scan', {
+    method: 'POST',
+    headers: { 'X-Byproduct-Scan': '1' },
+    body,
+    signal: AbortSignal.any([signal, AbortSignal.timeout(21000)]),
+    cache: 'no-store',
+    credentials: 'omit',
+    redirect: 'error',
+  })
+  if (!res.ok)
+    throw Error(
+      res.status === 429 ? 'Scan limit reached.' : 'Couldn’t reach Gemini.',
+    )
+  const { reading } = (await res.json()) as { reading: Reading }
+  if (!reading?.item) throw Error('Missing reading')
+  return reading
+}
+
 export async function scanPhoto(
   file: File,
   update: (s: string) => void,
   signal: AbortSignal,
+  mode: ScanMode,
 ): Promise<Scan> {
-  const img = await load(file)
-  const canvas = frame(img, 1900)
-  // Dense packaging print in small images needs more pixels per line.
-  // Leave the original sampling intact for the barcode reader.
+  const img = await load(file, signal)
+  const canvas = frame(img, longEdge)
+  const preview = frame(img, 760).toDataURL('image/jpeg', 0.9)
+  const { data, dark } = pixels(frame(img, 224, true))
+  const empty = blank(frame(img, 160))
   const print =
     Math.max(canvas.width, canvas.height) < 1100
       ? frame(img, 1200, false, 3)
       : canvas
-  const preview = frame(img, 760).toDataURL('image/jpeg', 0.9)
-  const { data, dark } = pixels(frame(img, 224, true))
+  if ('close' in img) img.close()
   const failures: string[] = []
   signal.throwIfAborted()
-  update('Checking shape, print and barcode on this device…')
-  if (blank(frame(img, 160)))
+  if (empty)
     return {
       preview,
       dark: false,
       matches: [],
       text: '',
       code: '',
-      failures: ['Too little detail. Try another angle or pick the materials.'],
+      failures: ['Too little detail. Try a closer photo.'],
     }
+  const barcode = readCode(canvas).catch(() => '')
+  if (mode === 'gemini') {
+    update('Reading the product and label…')
+    try {
+      const [reading, code] = await Promise.all([
+        gemini(canvas, signal),
+        barcode,
+      ])
+      signal.throwIfAborted()
+      return {
+        preview,
+        dark,
+        reading,
+        text: reading.label,
+        code,
+        matches: [],
+        failures,
+      }
+    } catch (error) {
+      signal.throwIfAborted()
+      const why =
+        error instanceof Error && error.message === 'Scan limit reached.'
+          ? error.message
+          : 'Gemini unavailable.'
+      failures.push(why + ' Used the on-device scanner.')
+      update(why + ' Checking on this device…')
+    }
+  } else update('Checking shape, print and barcode on this device…')
   const [vision, text, code] = await Promise.all([
     classify([data, ...details(canvas)], update, signal).catch((): Vision => {
-      failures.push(
-        'Photo check unavailable. Try the label or pick the materials.',
-      )
+      failures.push('Photo check unavailable.')
       return { matches: [] }
     }),
     ocr(print, signal).catch(() => {
-      failures.push(
-        'Text recognition unavailable. Enter any printed claims below.',
-      )
+      failures.push('Text recognition unavailable.')
       return ''
     }),
-    readCode(canvas).catch(() => {
-      failures.push('Barcode scan unavailable. You can enter the digits.')
-      return ''
-    }),
+    barcode,
   ])
   signal.throwIfAborted()
   if (vision.matches.length && !vision.signals)

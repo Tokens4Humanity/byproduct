@@ -43,12 +43,91 @@ def market(name):
     expect(page.locator("header .location")).to_contain_text(name)
 
 
+def check_gemini():
+    """Exercise the real upload and UI using a deterministic Worker reply, with no paid calls."""
+    link("/?scan=1")
+    click("Gemini")
+    seen.clear()
+    hits = []
+
+    def answer(route):
+        req = route.request
+        assert req.method == "POST"
+        assert req.headers["content-type"] == "image/jpeg"
+        assert req.headers["x-byproduct-scan"] == "1"
+        hits.append(req.url)
+        route.fulfill(
+            json={
+                "model": "google/gemini-3.5-flash-lite",
+                "reading": {
+                    "item": "carton",
+                    "form": "none",
+                    "materials": [],
+                    "name": "Organic almond drink 1L",
+                    "label": "Plant-based\\nTetra Pak",
+                    "cap": True,
+                    "profile": "gable",
+                },
+            }
+        )
+
+    page.route("**/api/scan", answer)
+    for width in [390, 1440]:
+        page.set_viewport_size({"width": width, "height": 875})
+        if width == 1440:
+            click("Check a photo")
+        shot("gemini-choose-" + str(width))
+        page.locator("input[type=file]").first.set_input_files(
+            str(root / "public/static/images/carton.webp")
+        )
+        expect(page.locator(".verdict h1")).to_have_text("Yes. Mostly the paper.")
+        expect(page.locator("dialog")).to_have_count(0)
+        expect(page.locator(".scan-product")).to_contain_text(
+            "Organic almond drink 1 L"
+        )
+        expect(page.locator(".scan-product")).to_contain_text("plastic cap")
+        expect(page.locator(".carton-key")).to_contain_text("Aluminum")
+        expect(page.locator(".reality")).to_contain_text("aluminum")
+        assert not any("/models/" in s or "/api/product" in s for _, s in seen)
+        shot("gemini-verdict-" + str(width))
+        click("Edit materials")
+        page.locator(".choose-materials").get_by_role(
+            "button", name="Aluminum", exact=True
+        ).click()
+        expect(page.locator(".carton-key")).not_to_contain_text("Aluminum")
+        expect(page.locator(".scan-product")).not_to_contain_text("aluminum")
+        expect(page.locator(".reality")).not_to_contain_text("aluminum")
+        expect(page.locator(".compare")).not_to_contain_text("Roof board")
+        click("Reset")
+        expect(page.locator(".carton-key")).to_contain_text("Aluminum")
+        click("Done")
+        click("Correct scan")
+        expect(page.locator(".review-grid select")).to_have_value("carton")
+        page.locator("select").select_option("cereal")
+        click("See verdict")
+        expect(page.locator(".scan-product")).to_contain_text("Cereal box")
+        click("Check another item")
+    assert len(hits) == 2
+    page.unroute("**/api/scan", answer)
+    print(
+        "Gemini scan, direct verdict, changes to layers and optional corrections passed.",
+        flush=True,
+    )
+
+
 def check_scan():
     link("/")
     seen.clear()
     click("Check a photo")
+    click("On device")
     page.get_by_role("button", name="Try a real barcode photo").click()
-    expect(page.locator("#code")).to_have_value("4019300170005", timeout=140000)
+    expect(page.locator(".verdict h1")).to_have_text(
+        "Don’t lick the lid.", timeout=140000
+    )
+    expect(page.locator("dialog")).to_have_count(0)
+    expect(page.locator(".scan-product")).to_contain_text("Exquisa")
+    click("Correct scan")
+    expect(page.locator("#code")).to_have_value("4019300170005")
     assert page.locator("select").input_value() == "yogurt"
     assert page.locator("dialog [role=alert]").count() == 0
     assert any("clip-" in u for _, u in seen)
@@ -83,23 +162,24 @@ def check_scan():
     expect(page.locator("h1")).to_have_text("Don’t lick the lid.")
     expect(page.locator(".warning")).to_contain_text("paper sleeve")
     expect(page.locator(".warning")).not_to_contain_text("box")
-    expect(page.locator(".story-photo img")).to_have_attribute(
-        "src", "/images/lid.webp"
-    )
-    expect(page.locator(".photo-notes img")).to_be_visible()
+    expect(page.locator(".scan-thumbnail img")).to_be_visible()
+    click("Enlarge photo")
+    expect(page.locator("dialog img")).to_be_visible()
+    click("Close dialog")
     expect(page.locator(".photo-notes")).to_contain_text("100% recyclable")
     click("Check another item")
     expect(page.locator(".hero")).to_be_visible()
     file = page.locator("input[type=file]").first
     file.set_input_files(str(root / "public/static/images/bottle.webp"))
-    expect(page.locator("select")).to_have_value("bottle", timeout=130000)
+    expect(page.locator(".verdict")).to_be_visible(timeout=130000)
+    click("Correct scan")
+    expect(page.locator("select")).to_have_value("bottle")
     page.locator(".edit-print summary").click()
     page.locator("textarea").fill("02 HDPE")
     click("See verdict")
-    expect(page.locator("h1")).to_have_text("Check the base.")
-    expect(page.locator(".compare")).to_have_count(0)
-    click("Body is PET")
+    expect(page.locator("h1")).to_contain_text("HDPE")
     expect(page.locator(".compare")).to_be_visible()
+    expect(page.locator(".compared a")).to_have_attribute("href", "/materials/hdpe")
     click("Check another item")
     file.set_input_files(
         {"name": "broken.jpg", "mimeType": "image/jpeg", "buffer": b"bad image"}
@@ -233,11 +313,10 @@ def check_comparisons():
 def check_unlisted():
     link("/?scan=1")
     seen.clear()
+    click("On device")
     page.get_by_role("button", name="Try an unlisted item").click()
-    expect(page.locator(".detected")).to_contain_text("scissors", timeout=140000)
-    expect(page.locator("dialog select")).to_have_value("")
-    expect(page.locator(".detected")).to_contain_text("Metal")
-    expect(page.locator(".detected")).to_contain_text("Plastic")
+    expect(page.locator(".scan-product")).to_contain_text("Scissors", timeout=140000)
+    expect(page.locator("dialog")).to_have_count(0)
     assert all(
         method == "GET"
         and urlsplit(u).netloc == urlsplit(base).netloc
@@ -246,7 +325,6 @@ def check_unlisted():
         if u.startswith("http")
     )
     shot("unlisted-review")
-    click("See verdict")
     expect(page.locator("h1")).to_have_text("Likely metal + plastic")
     expect(page.locator(".action-line")).to_contain_text("blades attached")
     expect(page.locator(".part")).to_have_count(2)
@@ -283,6 +361,8 @@ def check_unknown_barcode():
     page.locator("input[type=file]").first.set_input_files(
         {"name": "blank.png", "mimeType": "image/png", "buffer": bytes(empty)}
     )
+    expect(page.locator(".verdict h1")).to_have_text("Material unclear")
+    click("Correct scan")
     expect(page.locator("dialog select")).to_have_value("")
     expect(page.locator(".inferred")).to_have_count(0)
     page.locator("#code").fill("96385074")
@@ -526,6 +606,7 @@ with sync_playwright() as pw:
     check_comparisons()
     check_world()
     check_watch()
+    check_gemini()
     check_scan()
     check_unlisted()
     check_unknown_barcode()

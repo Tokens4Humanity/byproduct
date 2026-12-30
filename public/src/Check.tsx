@@ -28,12 +28,17 @@ import {
   checkBody,
   interpret,
   suggest,
-  specialHandling,
+  protectiveForm,
   validCode,
   type Scan,
 } from './recognition'
-import { estimate, materialName, type Piece } from './inference'
-import { Composition, MaterialEditor, SampleCredit } from './Composition'
+import { estimate, materialName, scanParts, type Piece } from './inference'
+import {
+  Composition,
+  MaterialEditor,
+  SampleCredit,
+  ScannedItem,
+} from './Composition'
 export type Review = {
   scan: Scan
   notes: string
@@ -42,6 +47,34 @@ export type Review = {
   lookup?: Product
   pieces?: Piece[]
   traps?: Trap[]
+}
+type Checked = { id: Id | 'custom'; review: Review }
+export function automaticVerdict(scan: Scan): Checked {
+  const id = suggest(scan) ?? 'custom'
+  const review: Review = {
+    scan,
+    notes: scan.text,
+    code: scan.code,
+    warnings: [],
+    lookup: scan.code === known ? knownProduct : undefined,
+  }
+  return { id, review }
+}
+export function customResult({ id, review }: Checked) {
+  if (id === 'custom') return true
+  if (review.pieces) {
+    const parts = review.pieces.map((p) => p.id)
+    if (
+      id === 'carton' &&
+      parts.includes('board') &&
+      parts.includes('plastic') &&
+      parts.every((k) => ['board', 'plastic', 'alu'].includes(k))
+    )
+      return false
+    return true
+  }
+  const conflict = checkBody(id, review.notes)
+  return !!conflict && !conflict.found.includes(conflict.expected)
 }
 type Product = { name: string; parts: string[]; description: string }
 const known = '4019300170005'
@@ -100,27 +133,13 @@ export function ProductPhotos() {
     </section>
   )
 }
-export function LabelCheck({
-  review,
-  showPhoto = false,
-}: {
-  review: Review
-  showPhoto?: boolean
-}) {
+export function LabelCheck({ review }: { review: Review }) {
   const result = interpret(review.notes)
   return (
     <details className="photo-notes" open={!!result.claims.length}>
       <summary>
-        {showPhoto ? 'Your photo and label' : 'Your label'}{' '}
-        <ChevronDown size={16} />
+        Your label <ChevronDown size={16} />
       </summary>
-      {showPhoto && (
-        <img
-          className="scanned-label"
-          src={review.scan.preview}
-          alt="Your chosen photo"
-        />
-      )}
       <SampleCredit example={review.scan.example} />
       {review.lookup && (
         <p>
@@ -133,22 +152,15 @@ export function LabelCheck({
           </TextLink>
         </p>
       )}
-      {result.materials.length ? (
-        <p>Possible markings · {result.materials.join(', ')}</p>
-      ) : (
-        !review.lookup?.parts.length && <p>Material code unconfirmed.</p>
+      {result.materials.length > 0 && (
+        <p>Markings · {result.materials.join(', ')}</p>
       )}
       {result.claims.map((hit) => (
         <p key={hit.label}>
           <b>“{hit.quote}”</b> · {hit.explanation}
         </p>
       ))}
-      {review.notes && (
-        <details>
-          <summary>Reviewed label text</summary>
-          <p className="transcript">{review.notes}</p>
-        </details>
-      )}
+      {review.notes && <p className="transcript">{review.notes}</p>}
       <Receipts ids={['claims', 'apr', 'black']} />
     </details>
   )
@@ -160,59 +172,77 @@ export function Verdict({
   changePlace,
   reset,
   edit,
-  byMaterial,
+  update,
 }: {
   id: Id
   review?: Review
   reset: () => void
   edit?: () => void
-  byMaterial?: () => void
+  update?: (pieces?: Piece[]) => void
 } & Here) {
   const item = items[id],
     story = stories[id]
   const foil = id === 'yogurt' || id === 'lid'
-  const [fresh, setFresh] = useState(false)
-  const conflict = review && checkBody(id, review.notes)
-  const [confirmed, confirm] = useState(false)
+  const [chilled, setChilled] = useState(false)
   const eu = place.region === 'EU'
-  if (review && conflict && !confirmed)
-    return (
-      <main className="wrap sub verdict">
-        <div className="split crumbs">
-          <a href="/" className="return">
-            <ArrowLeft size={16} />
-            Item checker
-          </a>
-          <button onClick={reset}>
-            <RotateCcw size={15} /> Check another item
-          </button>
-        </div>
-        <div className="story-grid">
-          <div className="story-photo">
-            <img src={review.scan.preview} alt="Your chosen photo" />
-          </div>
-          <div className="story-copy">
-            <h1>Check the base.</h1>
-            <p className="action-line">{conflict.warning}</p>
-            <div className="cta">
-              <button className="primary" onClick={() => confirm(true)}>
-                Body is {conflict.expected}
-              </button>
-              <button className="secondary" onClick={byMaterial}>
-                Check by material
-              </button>
-            </div>
-          </div>
-        </div>
-        <LabelCheck review={review} />
-      </main>
+  const reading = review?.scan.reading
+  const defaults = scanParts(id, review?.notes ?? '', reading).map((part) => ({
+    id: part,
+    source: 'Shape' as const,
+  }))
+  const pieces = review?.pieces ?? defaults
+  const fresh =
+    id === 'carton' && (review ? !pieces.some((p) => p.id === 'alu') : chilled)
+  function setFresh(next: boolean) {
+    if (!review) return setChilled(next)
+    update?.(
+      scanParts('carton', next ? 'chilled' : '').map((id) => ({
+        id,
+        source: 'You',
+      })),
     )
+  }
+  const title = (
+    (review?.lookup &&
+      (review.code !== known || id === 'yogurt') &&
+      review.lookup.name) ||
+    (reading &&
+      (reading.item === id || (review && suggest(review.scan) === id)) &&
+      reading.name) ||
+    item.name
+  ).replace(
+    /(\d)\s*(ml|l)[e℮]?(?=\s|$|[.,)])/i,
+    (_, n, unit) => n + (unit.length === 1 ? ' L' : ' mL'),
+  )
+  const print = review?.notes ?? ''
+  const packageType =
+    id === 'carton' &&
+    /tetra\s*(pak|brik)|protects? what[’']s good/i.test(print)
+      ? 'Tetra Pak carton'
+      : id === 'carton' && !fresh
+        ? 'Tetra Pak–style carton'
+        : item.name
+  const mix =
+    id === 'carton'
+      ? [
+          'Paperboard',
+          'plastic lining',
+          !fresh && 'aluminum',
+          reading?.cap && 'plastic cap',
+        ]
+          .filter(Boolean)
+          .join(' + ')
+      : pieces.map((p) => materialName(p.id)).join(' + ')
   const words =
-    eu && foil
-      ? place.key === 'FR'
-        ? 'France sends some seals for heat treatment before melting. Ordinary can furnaces can burn them away.'
-        : 'A loose seal can slip through a screen. France rescues some. A can’s recycling rate tells you zilch about lids.'
-      : story.reality
+    id === 'carton' && review
+      ? fresh
+        ? 'A mill can recover the paper. The plastic lining still needs a buyer.'
+        : 'A mill can recover the paper. Without another buyer, the plastic and aluminum can get burned or buried.'
+      : eu && foil
+        ? place.key === 'FR'
+          ? 'France sends some seals for heat treatment before melting. Ordinary can furnaces can burn them away.'
+          : 'A loose seal can slip through a screen. France rescues some. A can’s recycling rate tells you zilch about lids.'
+        : story.reality
 
   return (
     <main className="wrap sub verdict">
@@ -233,27 +263,43 @@ export function Verdict({
         </button>
       </div>
       <div className="story-grid">
-        <div className={'story-photo ' + id}>
-          {review?.scan.preview && id !== 'yogurt' ? (
-            <img src={review.scan.preview} alt="Your chosen photo" />
-          ) : foil ? (
-            <img
-              src="/images/lid.webp"
-              alt="Peel-off foil with a smear of yogurt"
-            />
-          ) : id === 'carton' && fresh ? (
-            <img
-              alt="Chilled gable-top milk carton"
-              src="/images/chilled.webp"
-            />
-          ) : (
-            <Pic id={id} />
-          )}
-          {story.stamp === 'cross' && <Cross />}
-          {story.stamp === 'tick' && (
-            <Check className="tick" strokeWidth={3.5} />
-          )}
-        </div>
+        {review ? (
+          <ScannedItem
+            image={review.scan.preview}
+            name={title}
+            description={[
+              packageType.toLowerCase() === title.toLowerCase()
+                ? ''
+                : packageType,
+              mix,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+            pieces={pieces}
+            change={(p) => update?.(p)}
+            reset={() => update?.()}
+          />
+        ) : (
+          <div className={'story-photo ' + id}>
+            {foil ? (
+              <img
+                src="/images/lid.webp"
+                alt="Peel-off foil with a smear of yogurt"
+              />
+            ) : id === 'carton' && fresh ? (
+              <img
+                alt="Chilled gable-top milk carton"
+                src="/images/chilled.webp"
+              />
+            ) : (
+              <Pic id={id} />
+            )}
+            {story.stamp === 'cross' && <Cross />}
+            {story.stamp === 'tick' && (
+              <Check className="tick" strokeWidth={3.5} />
+            )}
+          </div>
+        )}
         <div className="story-copy">
           <h1>{story.title}</h1>
           <p className="action-line">
@@ -273,6 +319,11 @@ export function Verdict({
               <dd>{words}</dd>
             </div>
           </dl>
+          {review?.scan.failures.map((t) => (
+            <p className="warning" key={t} role="status">
+              {t}
+            </p>
+          ))}
           {review?.warnings.length ? (
             <p className="warning">{review.warnings.join(' ')}</p>
           ) : null}
@@ -283,6 +334,12 @@ export function Verdict({
                 See the evidence <ChevronDown size={16} />
               </summary>
               <p>{item.practice}</p>
+              {review && (
+                <p>
+                  Material estimates use the standard construction for this
+                  product type and the marks on the package.
+                </p>
+              )}
               <Receipts
                 ids={[
                   ...story.evidence,
@@ -294,19 +351,8 @@ export function Verdict({
           </div>
         </div>
       </div>
-      {review && (
-        <>
-          <div className="switch-route">
-            <span>
-              Checked as <strong>{item.name}</strong>
-            </span>
-            <button onClick={byMaterial}>
-              <Layers3 size={17} />
-              Check by material
-            </button>
-          </div>
-          <LabelCheck review={review} showPhoto={id === 'yogurt'} />
-        </>
+      {review && (review.notes || review.lookup || review.scan.example) && (
+        <LabelCheck review={review} />
       )}
       <div className="readout">
         <section>
@@ -349,6 +395,7 @@ export function Verdict({
         id={id}
         fresh={fresh}
         notes={review?.notes}
+        inferred={review ? defaults[0]?.id : undefined}
       />
       <a className="more-item" href={'/check/' + story.next}>
         <Pic id={story.next} />
@@ -538,12 +585,13 @@ export function ReviewPanel({
   const [pieces, setPieces] = useState<Piece[] | undefined>(previous?.pieces)
   const read = { ...scan, code }
   const auto = suggest({ ...read, text: notes })
-  const protective = specialHandling(notes)
+  const protective = protectiveForm({ ...read, text: notes })
   const id = protective ? '' : (manual ?? auto)
   const guess = estimate(read, notes, lookup)
   const inferred = pieces ?? guess.pieces
   function select(next: Id | '') {
     setManual(next)
+    setPieces(undefined)
     // Keep observations for this photo. Only relevant traps reach a verdict.
   }
   const relevant = id ? (Object.keys(checks[id]) as Trap[]) : []
@@ -564,7 +612,7 @@ export function ReviewPanel({
     }
   }
   return (
-    <Modal title="Is this right?" close={close} wide>
+    <Modal title="Correct scan" close={close} wide>
       <div className="review-grid">
         <div>
           <img className="preview" alt="Selected photo" src={scan.preview} />
@@ -737,7 +785,7 @@ export function ReviewPanel({
               notes,
               code,
               lookup,
-              pieces,
+              pieces: id ? undefined : pieces,
               traps,
               warnings: id
                 ? relevant

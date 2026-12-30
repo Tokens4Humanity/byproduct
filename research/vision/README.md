@@ -1,4 +1,16 @@
-# Reproduce the item matcher
+# From a photo to a verdict
+
+[Check a photo](https://byproduct.io/?scan=1). Both modes identify the item and infer its usual construction, including hidden layers. The first screen shows the verdict. **Edit materials** reruns the comparison locally. **Correct scan** changes the product. A correction never needs a second upload.
+
+## Gemini on the Worker
+
+The [browser](../../public/src/scan.ts) decodes ordinary photos and HEIC, then sends a JPEG up to 1,800 pixels on its longest side and 1,500 KiB. It removes camera metadata and any fresh EXIF, Photoshop or comment segments added by the canvas encoder. Visible text and faces in the frame are still part of the image.
+
+[POST /api/scan](../../public/scan-api.ts) accepts same-origin requests. [The extraction prompt and schema](../../public/gemini.ts) ask Google Gemini 3.5 Flash Lite via OpenRouter for a product, its packaging, relevant print and components for unlisted products. Gemini 3.8 Flash can retry once. The request requires zero data retention routing and denies data collection. The Worker does not persist images, readings or raw responses. The app supplies all handling advice, figures and verdicts from its own data.
+
+Use the Worker secret `OPENROUTER_API_KEY` and the [bindings](../../wrangler.jsonc). The scanner allows ten requests per minute per IP at a Cloudflare location. One SQLite Durable Object stores only an aggregate day and call count, capped at 1,000 model calls per UTC day including retries. The scanner can fall back to the device if authentication, quota or a provider fails. Test without a key using [the Worker tests](../../tests/scanner.test.ts) and the deterministic Gemini fixture in [the browser suite](../../tests/browser.py). Do not use personal images in public fixtures.
+
+## On-device recognition
 
 The browser checks an item against three sets of text embeddings from the same CLIP model. Try the [scanner](https://byproduct.io/?scan=1) with the illustrated catalog, a real skyr barcode, or an unlisted pair of scissors. A photo can suggest a combination of materials even when the item has no catalog entry.
 
@@ -34,7 +46,7 @@ The [scan pipeline](../../public/src/scan.ts) also runs English and Polish OCR a
 
 [scan.ts](../../public/src/scan.ts) rejects nearly featureless images, normalizes the full frame and samples square regions toward opposite ends of the long axis. It sends pixel arrays to [a local worker](../../public/src/vision.worker.ts) that reuses the same model for all views. The extra regions are omitted for very small images. The worker can keep the intact whole-image result if a crop fails.
 
-[recognition.ts](../../public/src/recognition.ts) checks print, protective handling cues, the saved barcode and the ranking of catalog names against broader shapes. The nearest catalog name must clear both a minimum score and a margin over the next item. A stronger, incompatible shape can block that match. A known mark may describe a cap or a sleeve, so conflicting resins require review.
+[recognition.ts](../../public/src/recognition.ts) checks print, protective handling cues, the saved barcode and the ranking of catalog names against broader shapes. The nearest catalog name must clear both a minimum score and a margin over the next item. A stronger, incompatible shape can block that match. A material mark may describe a cap or a sleeve. The first result uses the best available context and can be edited.
 
 [inference.ts](../../public/src/inference.ts) separates clues from the printed label, an optional product lookup, shape, surface evidence and the user's edits. With no recognized family it looks for a clear surface or agreement across views. A close contest between different shapes can still suggest shared materials. A recognizable pair of scissors can suggest metal and plastic, but no degree of image similarity proves the plastic is PP. A user can correct the mix or select a specific code. The broad fallback can also abstain entirely.
 

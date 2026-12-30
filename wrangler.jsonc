@@ -5,6 +5,9 @@
  "compatibility_date":"2026-10-01",
  "workers_dev":true,
  "preview_urls":false,
+ "ratelimits":[{"name":"SCAN_LIMIT","namespace_id":"50178","simple":{"limit":10,"period":60}}],
+ "durable_objects":{"bindings":[{"name":"SCAN_QUOTA","class_name":"ScanQuota"}]},
+ "migrations":[{"tag":"v1-scan-quota","new_sqlite_classes":["ScanQuota"]}],
  "assets":{"directory":"./dist","binding":"ASSETS","html_handling":"drop-trailing-slash","not_found_handling":"404-page","run_worker_first":["/api/*"]},
  "routes":[{"pattern":"byproduct.io","custom_domain":true}],
  "observability":{"enabled":false}

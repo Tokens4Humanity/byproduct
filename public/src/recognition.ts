@@ -1,4 +1,5 @@
 import { isId, type Id } from './catalog.ts'
+import type { Reading } from './reading'
 import type forms from '../../research/vision/forms.json'
 import type surfaces from '../../research/vision/materials.json'
 export type Form = keyof typeof forms
@@ -13,6 +14,7 @@ export type Vision = { matches: Match[]; signals?: Signals }
 export type Match = Cue<Id | 'other'>
 export type Scan = Vision & {
   preview: string
+  reading?: Reading
   example?: 'scissors' | 'sleeve'
   text: string
   code: string
@@ -251,11 +253,60 @@ export function specialHandling(text: string): Form | 'sharps' | undefined {
     return 'meds'
   return
 }
+export function protectiveForm(scan: Scan) {
+  const form = scan.reading?.form
+  if (
+    form &&
+    form !== 'none' &&
+    [
+      'aerosol',
+      'chemicals',
+      'sharps',
+      'vape',
+      'lamp',
+      'meds',
+      'paint',
+      'lighter',
+      'blister',
+      'shards',
+    ].includes(form)
+  )
+    return form
+  return specialHandling(scan.text)
+}
 export function suggest(scan: Scan): Id | undefined {
-  if (specialHandling(scan.text)) return
+  if (protectiveForm(scan)) return
   if (scan.code === '4019300170005') return 'yogurt'
   const label = interpret(scan.text)
   const hint = label.hint
+  if (scan.reading && scan.text === scan.reading.label) {
+    if (scan.reading.item === 'unclear') return
+    if (scan.reading.profile === 'base') return
+    if (
+      scan.reading.profile === 'seal' &&
+      ['yogurt', 'lid'].includes(scan.reading.item)
+    )
+      return 'lid'
+    if (
+      scan.reading.item === 'lid' &&
+      label.codes.some((k) => ['pp', 'hdpe', 'pet', 'ps'].includes(k)) &&
+      !label.codes.includes('alu')
+    )
+      return
+    // Let a visible packaging mark settle conflicts between similar boxes.
+    if (
+      hint === 'carton' &&
+      ['cereal', 'box', 'jug', 'other'].includes(scan.reading.item)
+    )
+      return 'carton'
+    if (
+      label.codes.includes('battery') &&
+      !['battery', 'phone', 'earbuds'].includes(scan.reading.item)
+    )
+      return
+    return isId(scan.reading.item) ? scan.reading.item : undefined
+  }
+  if (scan.reading && !hint && isId(scan.reading.item)) return scan.reading.item
   const best = scan.matches[0]
   if (otherShape(scan)) return
   // A cleaner can have the same silhouette and base code as a milk jug.

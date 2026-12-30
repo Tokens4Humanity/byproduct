@@ -31,7 +31,9 @@ npm start
 
 Open [the local app](http://localhost:5173/). The first start fetches an 89 MB pinned CLIP vision model and verifies its checksum. To supply it locally set `CLIP_DIR` to a directory containing `vision_model_quantized.onnx`. See [model details](research/vision/).
 
-Try **Check a photo → Try an unlisted item**. The scanner can suggest a mix of materials even when the object has no catalog entry. Edit the parts before comparing them. CLIP, OCR and barcode decoding run in the browser. The on-device models load only for a scan. The optional lookup sends the barcode digits through the Worker to Open Food Facts. No account or API key is needed. The site stores the selected market locally.
+Try **Check a photo → Try an unlisted item**. The result appears immediately. Choose **Edit materials** to change the construction and recalculate the verdict. The scanner remembers the selected mode and market in this browser.
+
+In production, Gemini reads the product and label from a resized copy via OpenRouter. The app supplies the usual parts and the evidence. **On device** runs CLIP and Tesseract locally, works without an API key and is the default in Vite development. Both modes read barcodes locally. Choosing a product lookup sends the digits via the Worker to Open Food Facts.
 
 ## Check the result
 
@@ -55,7 +57,7 @@ For cross-browser testing, install the matching Playwright binaries and set `BRO
 
 ## Publish
 
-[wrangler.jsonc](wrangler.jsonc) configures a Cloudflare Worker with static assets on [byproduct.io](https://byproduct.io/). The Worker handles `/api/product/<GTIN>`. With deployment access to the project, `npm run deploy` runs tests and the build before publishing. Use a separate Worker name and domain for forks. Never commit credentials.
+[wrangler.jsonc](wrangler.jsonc) configures a Cloudflare Worker with static assets on [byproduct.io](https://byproduct.io/). The Worker handles `/api/product/<GTIN>` and `POST /api/scan`. To enable Gemini, set the Worker secret with `npx wrangler secret put OPENROUTER_API_KEY`. For a local Worker use a private `.dev.vars` file. [Scanner setup and limits](research/vision/) cover the bindings and the on-device fallback. With deployment access to the project, `npm run deploy` runs tests and the build before publishing. Use a separate Worker name and domain for forks. Never commit credentials.
 
 The [release script](scripts/deploy.ts) saves the last successful build under `.cache/published`. When its entry point matches the live site, it stages new destinations, hashed assets, image paths and vision files alongside the previous pages. It waits for propagation and verifies the new files byte for byte before switching the navigation. Previously opened tabs can request chunks from the last build. First deployments and machines without a matching snapshot use a single upload. `npm run cf:check` exercises the upload plan without publishing.
 

@@ -20,14 +20,14 @@ function useRoute(
   return { action, reason, references, separate }
 }
 export function advice(
-  { form, pieces, alternatives, aerosolRisk }: Estimate,
+  { form, pieces, alternatives, aerosolRisk, hazard }: Estimate,
   text: string,
   eu: boolean,
   apart = false,
 ): Advice {
   const ids = pieces.map((p) => p.id)
   const has = (...keys: Component[]) => keys.some((key) => ids.includes(key))
-  const cautious = specialHandling(text) ?? form
+  const cautious = hazard ?? specialHandling(text) ?? form
   // Protective instructions come before any recommendation to sort by material.
   switch (cautious) {
     case 'sharps':

@@ -8,7 +8,7 @@ import {
 } from './inference'
 import { details } from './advice'
 import type { Scan } from './recognition'
-import { TextLink } from './common'
+import { Modal, TextLink } from './common'
 import { PartIcon } from './PartIcon'
 import sources from '../data/sources.json'
 export function SampleCredit({ example }: { example: Scan['example'] }) {
@@ -81,13 +81,15 @@ export function MaterialEditor({
   alternatives,
   change,
   reset,
+  startOpen = false,
 }: {
   value: Piece[]
   alternatives?: Component[]
   change: (list: Piece[]) => void
   reset: () => void
+  startOpen?: boolean
 }) {
-  const [open, setOpen] = useState(value.length === 0)
+  const [open, setOpen] = useState(startOpen)
   const [more, setMore] = useState(false)
   const [pinned, pin] = useState<Component[]>(value.map((p) => p.id))
   const ids = value.map((p) => p.id)
@@ -140,8 +142,7 @@ export function MaterialEditor({
   return (
     <div className="edit-materials">
       <button className="photo-switch" aria-expanded={open} onClick={toggle}>
-        {value.length ? 'Edit materials' : 'Choose materials'}{' '}
-        <ChevronDown size={16} />
+        Edit materials <ChevronDown size={16} />
       </button>
       {open && (
         <>
@@ -170,6 +171,56 @@ export function MaterialEditor({
             <button onClick={toggle}>Done</button>
           </div>
         </>
+      )}
+    </div>
+  )
+}
+
+export function ScannedItem({
+  image,
+  name,
+  description,
+  pieces,
+  change,
+  reset,
+  open,
+  alternatives,
+}: {
+  image: string
+  name: string
+  description?: string
+  pieces: Piece[]
+  change: (parts: Piece[]) => void
+  reset: () => void
+  open?: boolean
+  alternatives?: Component[]
+}) {
+  const [zoom, setZoom] = useState(false)
+  return (
+    <div className="scan-object">
+      <button
+        type="button"
+        className="scan-thumbnail"
+        aria-label="Enlarge photo"
+        onClick={() => setZoom(true)}
+      >
+        <img src={image} alt="Your chosen photo" />
+      </button>
+      <div className="scan-product">
+        <strong>{name}</strong>
+        {description && <div>{description}</div>}
+      </div>
+      <MaterialEditor
+        value={pieces}
+        change={change}
+        reset={reset}
+        startOpen={open}
+        alternatives={alternatives}
+      />
+      {zoom && (
+        <Modal title={name} close={() => setZoom(false)} wide>
+          <img className="scan-full" src={image} alt={name} />
+        </Modal>
       )}
     </div>
   )

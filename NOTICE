@@ -63,5 +63,7 @@ from the paired text encoder. ONNX Runtime is distributed under MIT.
 Tesseract.js, Tesseract core, the upstream OCR data and ZXing use
 Apache 2.0. The English and Polish data packages declare MIT. Inter uses
 the SIL Open Font License 1.1. Lucide uses ISC and portions use MIT.
+The optional HEIC decoder uses heic-to 1.6.7 (LGPL-3.0).
+Source and build instructions at https://github.com/hoppergee/heic-to
 The build collects published license notices from the locked packages and
 licenses/ in the public /licenses.txt file.

@@ -156,15 +156,16 @@ export function Methods() {
         <details>
           <summary>Does my photo leave this device?</summary>
           <p>
-            No. CLIP checks the whole photo and two details. Tesseract reads
-            English and Polish, and ZXing scans barcodes. If the item is missing
-            from our list, the scanner estimates likely materials from shapes,
-            surfaces and markings. You can edit each one.
+            Gemini sends a resized copy through our Worker and OpenRouter to
+            Google. The browser strips camera metadata first. We don’t save the
+            photo or label. Choose On device to keep both in your browser. That
+            mode uses CLIP and Tesseract.
           </p>
           <p>
-            Look up sends the digits through our Worker to Open Food Facts. The
-            featured skyr example is saved locally. Photos and text stay in
-            memory. We save your chosen country in this browser.
+            Both modes read barcodes locally. Look up sends just the digits to
+            Open Food Facts, except for the built-in skyr example. Your country
+            and scan mode stay in this browser. You can edit the materials after
+            the verdict.
           </p>
           <p>
             Studio images illustrate the examples. The package photos and
