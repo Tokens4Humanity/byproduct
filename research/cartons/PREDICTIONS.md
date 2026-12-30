@@ -19,3 +19,13 @@ An earlier study in this folder read the abstract of the Berlin paper. That make
 The Citeo report was picked by its title from a list of search results.
 
 A hit lies inside the range and within 10 points of the middle. Inside but further away is a weak hit. The rest are misses. The 21% row is a weak test because the range is wide.
+
+## Second round, 15:12 UTC
+
+The French report was opened. The Berlin paper was not. Its host blocks our network, and we did not work around that. We replace it with [Gritsch et al. 2025](https://repositum.tuwien.at/bitstream/20.500.12708/216711/1/Gritsch-2025-Waste%20Management-vor.pdf), a study that washed and weighed cartons from Vienna's waste. We have read its title and the first half of each abstract line. Those lines held no result.
+
+| Held out | Quantity | Our middle | Our 5–95% range |
+| --- | --- | ---: | ---: |
+| Vienna, separately collected cartons | Moisture and dirt as a share of delivered weight | 28% | 19–35% |
+| Vienna, long-life cartons | Fiber share, clean and dry | 72% | 68–74% |
+| Vienna, chilled cartons | Fiber share, clean and dry | 78% | 76–80% |
