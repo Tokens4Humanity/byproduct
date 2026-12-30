@@ -25,6 +25,18 @@ npm run seo:check
 
 The exporter also writes a one-page PDF with links to the live studies. Check the print, phone and link-preview versions after changing any number, image or label.
 
+## The recycling symbol, to scale
+
+[The page](https://byproduct.io/materials/symbol) compares what the three arrows promise with the weight that gets through. The US rows come from the 2024 *State of Recycling* report. With Poppler installed run the following from the repository root.
+
+```sh
+python3 research/materials/households.py
+```
+
+It downloads the report to `.cache/households`, checks its SHA-256 and writes [the snapshot](../../public/data/households.json) in US short tons. `generated` and `sold` are printed in Figure 14. `lost` is the length of a bar in Figure 13, rounded to 100 tons, because the report prints no number there. `sorts` is the share the study assumes a sorting plant sells on. A changed report stops the script.
+
+Collected is (sold + lost) / generated. For groups without a deposit it matches sold / sorts to a tenth of a point. Glass, cans and PET bottles also come back through deposit machines and lose less. No row has a weight for the finished material.
+
 ## European observations
 
 From the repository root install `requests` from [the research dependencies](../requirements.txt) and run `python3 research/materials/eurostat.py`. The extractor uses Eurostat JSON-stat tables, preserving each value and status as a pair. It stores source responses under `.cache/eurostat`. Point `EURO_CACHE` at an empty directory for a fresh revision.

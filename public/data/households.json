@@ -1,0 +1,114 @@
+{
+  "cardboard": {
+    "group": "Cardboard",
+    "generated": 7509483,
+    "sold": 2371572,
+    "sorts": 0.9,
+    "lost": 262900,
+    "deposit": false
+  },
+  "paper": {
+    "group": "Mixed Paper",
+    "generated": 14814158,
+    "sold": 3401524,
+    "sorts": 0.9,
+    "lost": 378000,
+    "deposit": false
+  },
+  "carton": {
+    "group": "Aseptic & Gabletop",
+    "generated": 422553,
+    "sold": 35762,
+    "sorts": 0.7,
+    "lost": 15000,
+    "deposit": false
+  },
+  "glass": {
+    "group": "Glass Containers",
+    "generated": 8000677,
+    "sold": 2152303,
+    "sorts": 0.9,
+    "lost": 211000,
+    "deposit": true
+  },
+  "steel": {
+    "group": "Steel Cans",
+    "generated": 1198282,
+    "sold": 231156,
+    "sorts": 0.96,
+    "lost": 9900,
+    "deposit": false
+  },
+  "can": {
+    "group": "Aluminum Cans",
+    "generated": 1308956,
+    "sold": 393488,
+    "sorts": 0.9,
+    "lost": 27000,
+    "deposit": true
+  },
+  "pet": {
+    "group": "PET Bottles",
+    "generated": 3412310,
+    "sold": 971215,
+    "sorts": 0.85,
+    "lost": 105000,
+    "deposit": true
+  },
+  "clear": {
+    "group": "Non-bottle PET",
+    "generated": 748974,
+    "sold": 58443,
+    "sorts": 0.6,
+    "lost": 39000,
+    "deposit": false
+  },
+  "jug": {
+    "group": "HDPE Natural Bottles",
+    "generated": 739178,
+    "sold": 188704,
+    "sorts": 0.93,
+    "lost": 14000,
+    "deposit": false
+  },
+  "detergent": {
+    "group": "HDPE Colored Bottles",
+    "generated": 928780,
+    "sold": 208624,
+    "sorts": 0.93,
+    "lost": 16000,
+    "deposit": false
+  },
+  "tub": {
+    "group": "Polypropylene Containers",
+    "generated": 1225325,
+    "sold": 94881,
+    "sorts": 0.8,
+    "lost": 23900,
+    "deposit": false
+  },
+  "other": {
+    "group": "Plastics 3-7 (minus Polypropylene)",
+    "generated": 754006,
+    "sold": 8909,
+    "sorts": 0.65,
+    "lost": 5000,
+    "deposit": false
+  },
+  "bulky": {
+    "group": "Bulky Rigid Plastics",
+    "generated": 1516711,
+    "sold": 17231,
+    "sorts": 0.7,
+    "lost": 7100,
+    "deposit": false
+  },
+  "film": {
+    "group": "Film & Flexible",
+    "generated": 4787126,
+    "sold": 4569,
+    "sorts": 0.4,
+    "lost": 6900,
+    "deposit": false
+  }
+}
