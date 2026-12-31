@@ -23,6 +23,7 @@ import {
   LocationButton,
   type Here,
 } from './common'
+import { CartonLedger } from './CartonLedger'
 import {
   Stats,
   CartonParts,
@@ -425,6 +426,14 @@ export function Verdict({
           </section>
         )}
       </div>
+      {id === 'carton' && (
+        <CartonLedger
+          key={place.key}
+          place={place}
+          fresh={fresh}
+          set={setFresh}
+        />
+      )}
       {foil && (
         <details className="proof-details">
           <summary>

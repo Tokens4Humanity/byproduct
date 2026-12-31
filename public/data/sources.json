@@ -387,6 +387,10 @@
     "CE Delft · Dutch carton model, 2021, Tables 8 & 10",
     "https://ce.nl/wp-content/uploads/2021/03/CE_Delft_190400_Klimaatimpact_afvalverwerkroutes_Nederland_Maart2021_DEF.pdf#page=28"
   ],
+  "cartonPilot": [
+    "Wageningen and Aachen · Carton mill test, 2013, p. 140",
+    "https://kidv.nl/media/engelse_kidv_publicaties/wur-aachen-pilot-beverage-cartons-extended-technical-report.pdf?1.2.23=#page=140"
+  ],
   "nlPilot": [
     "Wageningen et al. · REPA pulper trial, Table 73",
     "https://kidv.nl/media/engelse_kidv_publicaties/wur-aachen-pilot-beverage-cartons-extended-technical-report.pdf?1.2.23=#page=117"
@@ -782,5 +786,85 @@
   "tinClean": [
     "Severn Waste · Steel can sorting and reprocessing",
     "https://www.severnwaste.com/envirosort/where-does-it-all-go/food-tins-and-drinks-cans/"
+  ],
+  "cartonDE": [
+    "Packaging register · German recycling rates, 2018–2024",
+    "https://www.verpackungsregister.org/fileadmin/files/Presse/ZSVR_Recyclingquoten_2018-2024.pdf"
+  ],
+  "cartonDEsold": [
+    "German Environment Agency · Licensed carton weight, 2024 (Excel)",
+    "https://www.umweltbundesamt.de/system/files/medien/384/bilder/dateien/14_Tab_Verwertungsquoten-duale-Systeme_2026-03-05.xlsx"
+  ],
+  "cartonDEsent": [
+    "Destatis · Where German cartons went, 2024",
+    "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Umwelt/Abfallwirtschaft/Tabellen/liste-systembeteiligungspflichtige-entsorgung-verpackungen.html"
+  ],
+  "cartonResidue": [
+    "Palurec · Plastic and aluminum plant balance, 2026, pp. 2 & 9",
+    "https://altkunststofftag-bvse.de/images/PDF/05_Weber_Palurec.pdf#page=9"
+  ],
+  "cartonNL25": [
+    "Verpact · Dutch packaging report, 2025, pp. 21–22 & 33",
+    "https://www.verpact.nl/sites/default/files/2026-08/4.%20Toelichting%20op%20Verslagleggingsformulier%202025.pdf#page=21"
+  ],
+  "cartonBE": [
+    "Interregional Packaging Commission · Belgian tonnages, 2024",
+    "https://av25.ivcie.be/en/key-figures/"
+  ],
+  "cartonBE2": [
+    "Fost Plus · Member share of the Belgian market, 2024, p. 4",
+    "https://www.fostplus.be/sites/default/files/media/document/2025-06/Activity%20report%202024.pdf#page=4"
+  ],
+  "cartonFR": [
+    "Alliance Carton Nature · French cartons, 2023, pp. 7 & 10",
+    "https://www.alliance-carton-nature.org/img/outils-information-pedagogique/acn_guide-des-idees-recues.pdf#page=7"
+  ],
+  "cartonFRbale": [
+    "Citeo · What French carton bales contain, 2025, p. 12",
+    "https://www.citeo.com/wp-content/uploads/2026/04/OBQ-2025-VDEF.pdf#page=12"
+  ],
+  "cartonIT": [
+    "Comieco · Italian cartons, 2024, pp. 39–42",
+    "https://www.comieco.org/downloads/17691/10297/10297_COMIECO-Programma%20Specifico%20di%20Prevenzione%202024.pdf#page=42"
+  ],
+  "cartonIT23": [
+    "Comieco · Italian cartons sold, 2023, p. 6",
+    "https://www.comieco.org/downloads/17126/9923/COMIECO-Programma%20Specifico%20di%20Prevenzione%202023_Web.pdf#page=6"
+  ],
+  "cartonJP": [
+    "Yokankyo · Japanese carton recovery, FY2024",
+    "https://www.yokankyo.jp/recycle/recycle.html"
+  ],
+  "cartonJPfoil": [
+    "Kyoto Prefecture · Foil-lined cartons, FY2022",
+    "https://www.pref.kyoto.jp/kankyo_haku/documents/07_n-1_r6kankyohakusho.pdf"
+  ],
+  "cartonJPfilm": [
+    "CTIWEB · Plastic film from Japanese milk cartons, 2026",
+    "https://www.ctiweb.co.jp/2026/04/06/%E3%80%90recycle%E3%80%91%E3%83%AA%E3%83%95%E3%82%A1%E3%82%A4%E3%83%B3%E3%83%90%E3%83%BC%E3%82%B9%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97%E4%BD%BF%E7%94%A8%E6%B8%88%E3%81%BF%E7%89%9B%E4%B9%B3%E3%83%91/"
+  ],
+  "cartonJPmill": [
+    "Nippon Paper-Pak · What happens after pulping",
+    "https://npg-pak-sustainability.com/recycle/"
+  ],
+  "cartonCA": [
+    "Carton Council of Canada · Cartons recovered, 2025",
+    "https://recyclecartons.ca/"
+  ],
+  "cartonCAhow": [
+    "Carton Council of Canada · How the rate is built, table 1",
+    "https://recyclecartons.ca/wp-content/uploads/2025/12/CCC-carton-recycling-progress-indicators-calculation-methodologies-dec-2025.pdf#page=2"
+  ],
+  "cartonBR": [
+    "Tetra Pak Brasil · Cartons recycled, 2023",
+    "https://www.tetrapak.com/pt-br/about-tetra-pak/news-and-events/newsarchive/aumento-reciclagem-ultrapassa-100-mil-toneladas"
+  ],
+  "cartonLab": [
+    "Cellulose · Fiber yield of carton board, 2026",
+    "https://link.springer.com/article/10.1007/s10570-026-07154-5"
+  ],
+  "cartonAT": [
+    "TU Wien · Moisture and dirt in Vienna cartons, 2025, p. 4",
+    "https://repositum.tuwien.at/bitstream/20.500.12708/216711/1/Gritsch-2025-Waste%20Management-vor.pdf#page=4"
   ]
 }

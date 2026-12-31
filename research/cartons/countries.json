@@ -1,0 +1,159 @@
+{
+  "note": "Every input for the country ledger. [low, middle, high] is a triangular range. [low, high] is an even spread, used when nothing supports a middle. Shares are fractions of 1. Tonnages are kilotonnes. Keys in 'refs' point to public/data/sources.json.",
+  "carton": {
+    "fresh": {
+      "fiber": [0.75, 0.79, 0.8],
+      "aluminum": null,
+      "why": "Wageningen table 4: 78-79% for large fresh milk, yogurt and drink packs, 75% for small milk. Carton Council design average: 80%.",
+      "refs": ["cartonNL", "cartonSpec"]
+    },
+    "long": {
+      "fiber": [0.67, 0.72, 0.75],
+      "aluminum": [0.04, 0.05, 0.06],
+      "why": "Wageningen table 4: 67% for small packs, 70-73% for large ones, aluminum 4-6%. US and Italian design averages: 74% and 75% fiber, 4% aluminum.",
+      "refs": ["cartonNL", "cartonSpec"]
+    }
+  },
+  "shared": {
+    "dirt": {
+      "range": [0.045, 0.38],
+      "why": "Moisture, food and stray items in a delivered bale. No local measurement. From the loosest buyer guidance (4.5%, UK, quoted by Eunomia, appendix 4) to the Dutch 2020 balance (1 - 21.2 / 34.17).",
+      "refs": ["cartonRate", "cartonNL"]
+    },
+    "dirt_measured": {
+      "range": [0.15, 0.291, 0.38],
+      "why": "Wageningen tables 3, 7 and 8. Same range as the German study.",
+      "refs": ["cartonNL"]
+    },
+    "yield": {
+      "range": [0.726, 0.8, 0.97],
+      "components": {
+        "wageningen_2020": {"fiber_out": 13.01, "fiber_in": 16.2, "stage": "mill"},
+        "lab_untreated": {"value": 0.726, "stage": "mill"},
+        "lab_with_flotation": {"value": 0.971, "stage": "mill"},
+        "ce_delft_2021": {"fiber_out": 43.8, "fiber_in": 74.0, "sorting": 0.735, "pulping": 0.81, "stage": "sorting and mill"}
+      },
+      "why": "Fiber out per fiber into a mill with a line for cartons. Low: 72.6% for untreated board in a 2026 laboratory study. Middle: Wageningen, 13.01 of 16.2. CE Delft quotes 81% for the same step. High: 97.1%, an estimate in the laboratory study if fiber left in the rejects is recovered as well. Until the correction the low end was 59% (CE Delft, 43.8 of 74.0). That figure also contains a 73.5% sorting yield, which happens before delivery.",
+      "refs": ["nlClimate", "cartonNL", "cartonLab"]
+    },
+    "yield_ordinary": {
+      "range": [0.0, 0.8],
+      "why": "Fiber out of an ordinary paper mill. Nobody publishes it. Eunomia says 2 to 4 minutes of soaking is not enough for cartons. Zero means the carton leaves with the rejects. The top is the middle value for a carton line.",
+      "refs": ["cartonRate", "cartonNL"]
+    },
+    "residue_yield": {
+      "range": [0.63, 0.8, 1.0],
+      "why": "Plant near Cologne, 2026 slides: 9.5 kt of plastic from 15 kt in is 63%. The same slides show 80% leaving as plastic or aluminum. The other 20% is fiber, dirt and foreign matter, so clean carton plastic could reach 100%.",
+      "refs": ["cartonResidue"]
+    },
+    "residue_unknown": {
+      "range": [0.0, 1.0],
+      "why": "We found no figure for how much of the plastic and aluminum left over at the mill is recycled.",
+      "refs": []
+    }
+  },
+  "before_correction": {
+    "note": "The two inputs as they stood until a second check found them misread.",
+    "yield": [0.59, 0.8, 0.97],
+    "BE_extra_dirt": [0.69, 1.0]
+  },
+  "held_out": {
+    "bales": {
+      "stray": 0.131,
+      "dirt": 0.23,
+      "why": "Citeo 2025, p. 12: 86.9% of a French bale is drink cartons. Vienna 2025, p. 4: 23.0% of a collected carton is moisture and dirt. Together 33%.",
+      "refs": ["cartonFRbale", "cartonAT"]
+    },
+    "pilot_yield": {
+      "trials": [0.857, 0.995, 0.773, 0.845, 0.870],
+      "why": "Fiber out per fiber in, five batches at one German mill, 2013. Table 125, p. 140. A sixth value there, about 85%, has no mill balance behind it and is left out. Opened after the ledger was fixed, so it is a check and not an input. The authors warn that water measurements make each value uncertain.",
+      "refs": ["cartonPilot"]
+    }
+  },
+  "countries": {
+    "DE": {
+      "name": "Germany",
+      "note": "Cartons sold without a license are not counted here. They could lower the figure.", "period": "2024",
+      "reported": 69.5, "counts": "weight handed to a recycler, dirt included",
+      "sold": 158.8, "delivered": 110.316,
+      "dirt": "dirt_measured", "yield": "yield",
+      "treated_kt": [5.6, 12.0, 28.8],
+      "treated_why": "Carton plastic and aluminum entering plants. Middle: 15 kt of input at the plant near Cologne less 20% fiber and dirt. Low: only the 47% of cartons pulped in Germany feed it. High: both German nameplates full (36 kt) less 20%.",
+      "mix_fiber": 0.726,
+      "refs": ["cartonDE", "cartonDEsold", "cartonDEsent", "cartonResidue"]
+    },
+    "NL": {
+      "name": "Netherlands", "period": "2025",
+      "reported": 51.0, "counts": "usable fiber plus some plastic and aluminum, after a standard 38% deduction",
+      "net_formula": "Delivered weight is not printed. We solve reported = D x (0.62 + 0.25 x 0.9 x 0.93 x 0.8 x w) for D. 0.62 is the operator's fiber factor, 0.25 the non-fiber share, 0.9 and 0.93 remove dirt and stray items, 0.8 is its plant yield and w the unknown share recycled.",
+      "dirt": "dirt_measured", "yield": "yield", "residue": "residue_unknown",
+      "refs": ["cartonNL25", "cartonNL"]
+    },
+    "BE": {
+      "name": "Belgium", "period": "2024",
+      "reported": 79.6, "counts": "clean material entering recycling, set against sales by members of the packaging scheme",
+      "sold": 14.982, "fiber_sold": 11.237, "fiber_recycled": 9.588, "polyal_sold": 3.746, "polyal_recycled": 2.336,
+      "members": [0.84, 1.0],
+      "members_why": "Members sell about 84% of household packaging. Cartons from others may sit in the recycled weight.",
+      "components": {"delivered_old_method": 16.793, "recycled_new_method": 11.924, "worst_dirt": 0.38},
+      "extra_dirt": [0.873, 1.0],
+      "extra_dirt_why": "Dirt is already deducted. The same page gives 16,793 t at the sorting plant exit with no corrections and 11,924 t after product residue, moisture and recycler losses. That is 29.0% off. If the truth is 38%, the worst Dutch figure, 0.62 / 0.71 = 0.873 is left. Until the correction the low end was 0.69, because we had missed the first number.",
+      "yield": "yield",
+      "refs": ["cartonBE", "cartonBE2"]
+    },
+    "FR": {
+      "name": "France",
+      "note": "Two bale checks found more dirt than we assume, so the true figure may be lower.", "period": "2023 and 2024",
+      "reported": 57.0, "counts": "delivered weight less 5% moisture and 5% unwanted items",
+      "sold": 66.0, "delivered": 42.0,
+      "dirt": "dirt", "yield": "yield", "residue": 0.47,
+      "residue_why": "Industry figure: 47% recycled, 40% burned for energy, 13% buried.",
+      "refs": ["cartonFR", "cartonFRbale", "cartonAT"]
+    },
+    "IT": {
+      "name": "Italy", "period": "2024",
+      "reported": 44.0, "counts": "cartons sent to two carton mills, cartons left inside mixed paper, and factory scrap",
+      "sold": 89.0, "delivered": 6.8, "in_paper": 30.0,
+      "sold_why": "89 kt is the 2023 figure. The 2024 report calls sales stable. Factory scrap is left out.",
+      "dirt": "dirt", "yield": "yield", "yield_ordinary": "yield_ordinary", "residue": "residue_unknown",
+      "refs": ["cartonIT", "cartonIT23"]
+    },
+    "JP": {
+      "name": "Japan", "period": "FY2022 and FY2024",
+      "reported": 30.1, "counts": "used packs without foil, collected for paper recycling",
+      "arrival": {"fresh": 0.301, "long": 0.034},
+      "dirt_range": [0.0, 0.1],
+      "dirt_why": "Households rinse, cut open and dry the packs. No bale measurement found. The top is the usual European allowance.",
+      "yield": "yield", "residue_range": [0.0, 0.2],
+      "residue_why": "A 2026 company notice says the film was used only for heat until now. A carton maker says some becomes resin. No share is published. The top is our judgment.",
+      "refs": ["cartonJP", "cartonJPfoil", "cartonJPfilm", "cartonJPmill"]
+    },
+    "CA": {
+      "name": "Canada", "period": "2025",
+      "reported": 57.0, "counts": "cartons collected in some provinces and baled in others",
+      "sorted": [0.888, 1.0],
+      "sorted_why": "Three provinces report weight before sorting. The low end applies the 11.2% German sorting loss used by Eunomia to every carton.",
+      "dirt": "dirt", "yield": "yield", "residue": "residue_unknown",
+      "refs": ["cartonCA", "cartonCAhow", "cartonRate"]
+    },
+    "US": {
+      "name": "United States", "period": "Published 2024, modeled from 2017 to 2022 studies",
+      "data_years": [2017, 2022],
+      "reported": 8.46, "counts": "household cartons recovered through sales or deposits",
+      "dirt_range": [0.0, 0.38],
+      "dirt_why": "The household tonnage may carry dirt on both sides of the division, which cancels. So the low end is zero.",
+      "yield": "yield", "residue": "residue_unknown",
+      "refs": ["usres", "usresMethod"]
+    },
+    "BR": {
+      "name": "Brazil", "period": "2023",
+      "reported": 39.1, "counts": "cartons recycled, as stated by the largest maker",
+      "dirt": "dirt", "yield": "yield", "residue": "residue_unknown",
+      "refs": ["cartonBR"]
+    }
+  },
+  "no_figure": {
+    "United Kingdom": "A 2020 study assumed a 48% collection rate from a Welsh survey. The only mill pulping cartons stopped in 2026. We found no current tonnage.",
+    "Spain": "The delivered weight in the 2020 study dates from 2012. We found no newer official carton figure."
+  }
+}

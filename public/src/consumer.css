@@ -675,6 +675,95 @@ details[open] > summary svg:last-child {
   width: 12px;
   border-radius: 3px;
 }
+.carton-ledger {
+  padding: 35px 0;
+  border-top: 1px solid var(--line);
+}
+.carton-ledger .split {
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.carton-ledger h2 {
+  font-size: 26px;
+}
+.ledger-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ledger-controls .toggle button {
+  padding: 7px 10px;
+}
+.carton-ledger p {
+  font-size: 15px;
+  line-height: 1.45;
+  max-width: 800px;
+}
+.carton-ledger .ledger-note {
+  margin-top: 12px;
+}
+.carton-ledger .stat-line {
+  margin: 18px 0 24px;
+}
+.carton-ledger .stat-line strong {
+  letter-spacing: -0.05em;
+}
+.ledger-rows {
+  display: grid;
+  gap: 16px;
+}
+.ledger-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.ledger-label b {
+  font-weight: 620;
+}
+.ledger-bar {
+  display: flex;
+  height: 26px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.ledger-bar i,
+.ledger-key i {
+  background: #dfe3ea;
+}
+.carton-ledger i.back {
+  background: #2559f2;
+}
+.carton-ledger i.unknown {
+  background: repeating-linear-gradient(135deg, #2559f2 0 2px, #d5dfff 2px 7px);
+}
+.carton-ledger i.mill {
+  background: #747d90;
+}
+.carton-ledger i.after {
+  background: #fa5a40;
+}
+.ledger-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 16px 0 20px;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+}
+.ledger-key span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ledger-key i {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
 .proof-details,
 .photo-notes {
   margin: 0 0 22px;
@@ -1161,8 +1250,18 @@ details[open] > summary svg:last-child {
     border-top: 1px solid var(--line);
     padding-top: 23px;
   }
-  .readout h2 {
+  .readout h2,
+  .carton-ledger h2 {
     font-size: 24px;
+  }
+  .carton-ledger {
+    padding: 24px 0;
+  }
+  .carton-ledger .stat-line {
+    display: block;
+  }
+  .carton-ledger .stat-line h3 {
+    margin-top: 10px;
   }
   .readout p {
     font-size: 15px;

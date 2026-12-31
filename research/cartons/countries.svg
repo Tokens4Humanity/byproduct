@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 708" role="img" aria-label="Reported recycling rate and grams that come back from 100 grams of long-life carton in nine countries">
+<style>text{font-family:Inter,Arial,sans-serif;fill:#13171d}.s{fill:#525b69;font-size:17px}.n{font-size:20px;font-weight:600}@media(prefers-color-scheme:dark){text,.n{fill:#f1f3f6}.s{fill:#b3bbc7}.bg{fill:#13171d}.t{fill:#343b46}.r{stroke:#f1f3f6}}</style>
+<rect class="bg" width="480" height="708" fill="#fff"/>
+<text x="24" y="36" style="font-size:23px;font-weight:700">What comes back from 100 g</text>
+<text class="s" x="24" y="62">Long-life carton. Bar: likely range. Line: reported %.</text>
+<text class="n" x="24" y="100">Belgium</text>
+<text class="s" x="456" y="100" text-anchor="end">49–64 g · reported 80%</text>
+<rect class="t" x="24" y="109" width="440" height="18" rx="4" fill="#e6e9ef"/>
+<rect x="24" y="109" width="214.7" height="18" rx="4" fill="#2559f2"/>
+<rect x="238.7" y="109" width="67.3" height="18" rx="4" fill="#8fa9f8"/>
+<path class="r" d="M374.2 105v26" stroke="#13171d" stroke-width="3"/>
+<text class="n" x="24" y="162">Germany</text>
+<text class="s" x="456" y="162" text-anchor="end">32–44 g · reported 70%</text>
+<rect class="t" x="24" y="171" width="440" height="18" rx="4" fill="#e6e9ef"/>
+<rect x="24" y="171" width="141.7" height="18" rx="4" fill="#2559f2"/>
+<rect x="165.7" y="171" width="53.7" height="18" rx="4" fill="#8fa9f8"/>
+<path class="r" d="M329.8 167v26" stroke="#13171d" stroke-width="3"/>
+<text class="n" x="24" y="224">Netherlands</text>
+<text class="s" x="456" y="224" text-anchor="end">32–43 g · reported 51%</text>
+<rect class="t" x="24" y="233" width="440" height="18" rx="4" fill="#e6e9ef"/>
+<rect x="24" y="233" width="141.2" height="18" rx="4" fill="#2559f2"/>
+<rect x="165.2" y="233" width="48.4" height="18" rx="4" fill="#8fa9f8"/>
+<path class="r" d="M248.4 229v26" stroke="#13171d" stroke-width="3"/>
+<text class="n" x="24" y="286">France</text>
+<text class="s" x="456" y="286" text-anchor="end">28–43 g · reported 57%</text>
+<rect class="t" x="24" y="295" width="440" height="18" rx="4" fill="#e6e9ef"/>
+<rect x="24" y="295" width="122.3" height="18" rx="4" fill="#2559f2"/>
+<rect x="146.3" y="295" width="67.3" height="18" rx="4" fill="#8fa9f8"/>
+<path class="r" d="M274.8 291v26" stroke="#13171d" stroke-width="3"/>
+<text class="n" x="24" y="348">Canada</text>
+<text class="s" x="456" y="348" text-anchor="end">22–39 g · reported 57%</text>
+<rect class="t" x="24" y="357" width="440" height="18" rx="4" fill="#e6e9ef"/>
+<rect x="24" y="357" width="98.1" height="18" rx="4" fill="#2559f2"/>
+<rect x="122.1" y="357" width="73.5" height="18" rx="4" fill="#8fa9f8"/>
+<path class="r" d="M274.8 353v26" stroke="#13171d" stroke-width="3"/>
+<text class="n" x="24" y="410">Brazil</text>
+<text class="s" x="456" y="410" text-anchor="end">16–28 g · reported 39%</text>
+<rect class="t" x="24" y="419" width="440" height="18" rx="4" fill="#e6e9ef"/>
+<rect x="24" y="419" width="71.3" height="18" rx="4" fill="#2559f2"/>
+<rect x="95.3" y="419" width="52.8" height="18" rx="4" fill="#8fa9f8"/>
+<path class="r" d="M196.0 415v26" stroke="#13171d" stroke-width="3"/>
+<text class="n" x="24" y="472">Japan</text>
+<text class="s" x="456" y="472" text-anchor="end">17–21 g · reported 30%</text>
+<rect class="t" x="24" y="481" width="440" height="18" rx="4" fill="#e6e9ef"/>
+<rect x="24" y="481" width="74.8" height="18" rx="4" fill="#2559f2"/>
+<rect x="98.8" y="481" width="19.4" height="18" rx="4" fill="#8fa9f8"/>
+<path class="r" d="M156.4 477v26" stroke="#13171d" stroke-width="3"/>
+<text class="n" x="24" y="534">Italy</text>
+<text class="s" x="456" y="534" text-anchor="end">5–20 g · reported 44%</text>
+<rect class="t" x="24" y="543" width="440" height="18" rx="4" fill="#e6e9ef"/>
+<rect x="24" y="543" width="21.6" height="18" rx="4" fill="#2559f2"/>
+<rect x="45.6" y="543" width="65.1" height="18" rx="4" fill="#8fa9f8"/>
+<path class="r" d="M217.6 539v26" stroke="#13171d" stroke-width="3"/>
+<text class="n" x="24" y="596">United States</text>
+<text class="s" x="456" y="596" text-anchor="end">4–6 g · reported 8%</text>
+<rect class="t" x="24" y="605" width="440" height="18" rx="4" fill="#e6e9ef"/>
+<rect x="24" y="605" width="15.8" height="18" rx="4" fill="#2559f2"/>
+<rect x="39.8" y="605" width="11.9" height="18" rx="4" fill="#8fa9f8"/>
+<path class="r" d="M61.2 601v26" stroke="#13171d" stroke-width="3"/>
+<text class="s" x="24" y="674">Dark blue is the low end. Pale blue is unknown.</text>
+<text class="s" x="24" y="696">Japan: chilled packs, the only ones its rate covers.</text>
+</svg>
