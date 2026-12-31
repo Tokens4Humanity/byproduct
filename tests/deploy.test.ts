@@ -5,6 +5,50 @@ import { mkdir, mkdtemp, writeFile, readFile, rm } from 'node:fs/promises'
 import path from 'node:path'
 import os from 'node:os'
 import { plan, verifyAssets } from '../scripts/deploy'
+import { checkRevision, uploadedVersion } from '../scripts/worker-release'
+
+test('Production accepts the current main push or manual run only', () => {
+  const head = 'a'.repeat(40)
+  const env = {
+    GITHUB_SHA: head,
+    GITHUB_REPOSITORY: 'Tokens4Humanity/byproduct',
+    GITHUB_REF: 'refs/heads/main',
+    GITHUB_EVENT_NAME: 'push',
+  }
+  assert.equal(checkRevision(env, head), head)
+  assert.equal(
+    checkRevision({ ...env, GITHUB_EVENT_NAME: 'workflow_dispatch' }, head),
+    head,
+  )
+  assert.throws(() => checkRevision(env, 'b'.repeat(40)))
+  for (const change of [
+    { GITHUB_REPOSITORY: 'another/byproduct' },
+    { GITHUB_REF: 'refs/heads/preview' },
+    { GITHUB_REF: 'refs/tags/main' },
+    { GITHUB_EVENT_NAME: 'pull_request' },
+    { GITHUB_EVENT_NAME: 'pull_request_target' },
+    { GITHUB_SHA: undefined },
+  ])
+    assert.throws(() => checkRevision({ ...env, ...change }, head))
+})
+
+test('Activate only a single version uploaded to the byproduct Worker', () => {
+  const id = '50b2a1e2-6543-4ee2-8e55-03ce73aecd50'
+  const record = JSON.stringify({
+    type: 'version-upload',
+    worker_name: 'byproduct',
+    version_id: id,
+  })
+  assert.equal(uploadedVersion('{}\n' + record + '\n'), id)
+  for (const invalid of [
+    '{}',
+    record.replace('byproduct', 'another'),
+    record.replace('version-upload', 'version-deploy'),
+    record.replace(id, 'latest'),
+    record + '\n' + record,
+  ])
+    assert.throws(() => uploadedVersion(invalid))
+})
 
 test('Publish assets before the new HTML and keep the prior chunks for open tabs', async (t) => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'byproduct-'))
@@ -34,6 +78,16 @@ test('Publish assets before the new HTML and keep the prior chunks for open tabs
   }
   assert(!existsSync(path.join(b, 'assets', 'old.js')))
   await verifyAssets(stage, added, async () => new Response('new'))
+  await verifyAssets(
+    publish,
+    ['index.html'],
+    async (url, init) => {
+      assert.equal(url, 'https://byproduct.io/')
+      assert.equal(init?.redirect, 'error')
+      return new Response('new')
+    },
+    '',
+  )
   await assert.rejects(
     verifyAssets(stage, added, async () => new Response('stale')),
   )

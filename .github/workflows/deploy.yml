@@ -1,0 +1,77 @@
+name: Deploy byproduct.io
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - 'scripts/**'
+      - 'licenses/**'
+      - 'LICENSE'
+      - 'docs/byproduct.png'
+      - 'docs/landfills.png'
+      - 'docs/routes.txt'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+      - 'vite.config.ts'
+      - 'wrangler.jsonc'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.repository == 'Tokens4Humanity/byproduct' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: https://byproduct.io
+    concurrency:
+      group: byproduct-cloudflare-production
+      cancel-in-progress: false
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+      WRANGLER_HIDE_BANNER: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Test and build the public site
+        run: |
+          npm test
+          npm run seo:check
+      - name: Check published map pixels against the results
+        run: |
+          python3 -m venv "$RUNNER_TEMP/imagery"
+          "$RUNNER_TEMP/imagery/bin/python" -m pip install --only-binary=:all: Pillow==13.0.0
+          "$RUNNER_TEMP/imagery/bin/python" tests/check_masks.py
+      - name: Restore the last published site for open tabs
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/published
+          key: byproduct-production-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: byproduct-production-v1-
+      - name: Check the Worker and release plan
+        run: node_modules/.bin/tsx scripts/deploy.ts --ci --dry-run
+      - name: Publish the checked Worker and assets
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: node_modules/.bin/tsx scripts/deploy.ts --ci
+      - name: Verify the live pages, assets and API
+        run: node_modules/.bin/tsx scripts/check-release.ts
+      - name: Save the verified public files for the next release
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/published
+          key: byproduct-production-v1-${{ github.run_id }}-${{ github.run_attempt }}

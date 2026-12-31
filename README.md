@@ -67,7 +67,11 @@ For cross-browser testing, install the matching Playwright binaries and set `BRO
 
 ## Publish
 
-[wrangler.jsonc](wrangler.jsonc) configures a Cloudflare Worker with static assets on [byproduct.io](https://byproduct.io/). The Worker handles `/api/product/<GTIN>` and `POST /api/scan`. To enable Gemini, set the Worker secret with `npx wrangler secret put OPENROUTER_API_KEY`. For a local Worker use a private `.dev.vars` file. [Scanner setup and limits](research/vision/) cover the bindings and the on-device fallback. With deployment access to the project, `npm run deploy` runs tests and the build before publishing. Use a separate Worker name and domain for forks. Never commit credentials.
+[Deploy byproduct.io](https://github.com/Tokens4Humanity/byproduct/actions/workflows/deploy.yml) publishes site changes merged or pushed to `main`. Research-only changes and pull requests skip production. To republish the latest commit, choose **Run workflow** on `main`. The [workflow](.github/workflows/deploy.yml) tests the app, builds the site, checks the satellite overlays and runs a Worker dry run. It verifies the commit before switching traffic and checks the public pages, bundled assets and API routes after release.
+
+The GitHub `production` environment allows only the `main` branch. Its two secrets are `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Scope the token to **Individual Workers Editor** for `byproduct`. CI uploads and activates versions of the existing Worker. Use `npm run deploy` with maintainer access for initial provisioning, domain changes or new Durable Object migrations in [wrangler.jsonc](wrangler.jsonc). Forks need a separate Worker and domain.
+
+The Worker handles `/api/product/<GTIN>` and `POST /api/scan`. Set the Gemini key directly on Cloudflare with `npx wrangler secret put OPENROUTER_API_KEY`. For a local Worker use a private `.dev.vars` file. [Scanner setup and limits](research/vision/) cover the bindings and the on-device fallback. Never commit credentials.
 
 The [release script](scripts/deploy.ts) saves the last successful build under `.cache/published`. When its entry point matches the live site, it stages new destinations, hashed assets, image paths and vision files alongside the previous pages. It waits for propagation and verifies the new files byte for byte before switching the navigation. Previously opened tabs can request chunks from the last build. First deployments and machines without a matching snapshot use a single upload. `npm run cf:check` exercises the upload plan without publishing.
 

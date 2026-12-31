@@ -27,6 +27,7 @@
     "public/src",
     "public/worker.ts",
     "tests",
+    "scripts/*.ts",
     "scripts/*.tsx",
     "vite.config.ts"
   ]

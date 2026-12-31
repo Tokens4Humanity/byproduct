@@ -14,6 +14,7 @@ import path from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
 import { routes, SITE } from '../public/src/routes'
+import { publishVersion } from './worker-release'
 
 // Keep a single generation of fingerprinted chunks for tabs opened before
 // publication. Do not copy previous documents into the final release.
@@ -91,9 +92,14 @@ export async function verifyAssets(
   prefix = 'assets/',
 ) {
   for (const name of files) {
-    const url = prefix ? prefix + name : name.replace(/\.html$/, '')
+    const url = prefix
+      ? prefix + name
+      : name === 'index.html'
+        ? ''
+        : name.replace(/\.html$/, '')
     const res = await get(SITE + '/' + url, {
       cache: 'no-store',
+      redirect: 'error',
       signal: AbortSignal.timeout(20000),
     })
     if (
@@ -109,6 +115,7 @@ export async function verifyAssets(
 async function deploy() {
   const dry = process.argv.includes('--dry-run')
   function push(dir: string) {
+    if (process.argv.includes('--ci')) return publishVersion(dir, dry)
     execFileSync(
       process.execPath,
       [
