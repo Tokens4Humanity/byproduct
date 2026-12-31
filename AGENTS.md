@@ -42,6 +42,8 @@ Regenerate the periodic table and its link preview using the [materials instruct
 
 ## Review and contribution
 
+For an accepted contribution, merge the author's pull request on GitHub with its original commits. Make maintainer adjustments in separate commits. Before deployment, verify that GitHub marks the pull request as merged, the original commits and authors are on `main`, and the tested release matches `origin/main`.
+
 Read CONTRIBUTING.md and the pull request template. Run the tests and offline search audit. For visual work, personally inspect the real desktop and mobile result and exercise the controls, including photo corrections and failed reads. Fix defects, recapture and attach actual screenshots. Use a clean white background, high contrast, purposeful red marks and ample space for the subject.
 
 Before every pull request, ask the contributor this question privately in chat.
