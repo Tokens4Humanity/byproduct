@@ -166,13 +166,13 @@ export function Materials() {
   })
   return (
     <main className="wrap sub guide">
-      <h1>Is recycling worth it?</h1>
       <div className="guide-call">
-        <p className="lead">Made from scrap vs. made from scratch.</p>
         <div>
+          <h1>Is recycling worth it?</h1>
+          <p className="lead">Made from scrap vs. made from scratch.</p>
           <SymbolLink />
-          <TableLink />
         </div>
+        <TableLink />
       </div>
       <div className="spotlights">
         <a href="/materials/paper">

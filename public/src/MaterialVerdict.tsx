@@ -3,7 +3,7 @@ import { ChevronDown, Pencil, RotateCcw } from 'lucide-react'
 import { type Here, LocationButton, Receipts } from './common'
 import { LabelCheck, type Review } from './Check'
 import { estimate, materialName, type Piece, type Component } from './inference'
-import { advice, details } from './advice'
+import { advice, details, scanPart } from './advice'
 import { ScannedItem, summary, SampleCredit } from './Composition'
 import { Stats } from './Stats'
 import { Comparison } from './Comparison'
@@ -49,6 +49,7 @@ export function MaterialVerdict({
     apart,
   )
   const choices = pieces.map((p) => ({
+    ...scanPart(p.id, call, eu, apart, safeForm),
     label: materialName(p.id),
     hint:
       p.source === 'Shape'
@@ -64,7 +65,7 @@ export function MaterialVerdict({
   )
   const part = pieces[index]?.id
   const info = part ? details[part] : undefined
-  const report = safeForm === 'plant' ? undefined : info?.report
+  const { report, route } = choices[index] ?? {}
   const group =
     eu && safeForm === 'pack'
       ? 'battery'
@@ -213,8 +214,8 @@ export function MaterialVerdict({
         <Comparison
           id={report ?? 'rigid'}
           link
-          comparisonKey={'custom:' + part}
-          unavailable={!report}
+          comparisonKey={['custom', part, apart, call.label].join(':')}
+          route={route}
           context={
             safeForm === 'plant'
               ? 'Garden waste needs its own comparison.'

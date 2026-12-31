@@ -31,7 +31,7 @@ import {
   itemPath,
 } from './Materials'
 import { Landfills } from './Landfills'
-import { Periodic } from './PeriodicTable'
+import { Periodic, TableLink } from './PeriodicTable'
 import { SymbolPage } from './SymbolPage'
 import { Methods } from './Methods'
 import { normalize, REPO } from './routes'
@@ -356,33 +356,36 @@ function Home({
         </div>
         <Cards rows={examples} home />
       </section>
-      <section className="further">
-        <a href="/materials/pet?route=enzymatic">
-          <img
-            src="/images/bottle.webp"
-            loading="lazy"
-            alt="Crushed PET water bottle"
-          />
-          <div>
-            <h3>More CO₂ than new plastic?</h3>
-            <span>
-              Compare processes <ArrowRight size={16} />
-            </span>
-          </div>
-        </a>
-        <a href="/landfills">
-          <img
-            src="/watch/fairless-1.png"
-            loading="lazy"
-            alt="Satellite image of Fairless Landfill"
-          />
-          <div>
-            <h3>Where did the rejects go?</h3>
-            <span>
-              Watch the landfills <ArrowRight size={16} />
-            </span>
-          </div>
-        </a>
+      <section className="discover">
+        <TableLink />
+        <div className="further">
+          <a href="/materials/pet?route=enzymatic">
+            <img
+              src="/images/bottle.webp"
+              loading="lazy"
+              alt="Crushed PET water bottle"
+            />
+            <div>
+              <h3>More CO₂ than new plastic?</h3>
+              <span>
+                Compare processes <ArrowRight size={16} />
+              </span>
+            </div>
+          </a>
+          <a href="/landfills">
+            <img
+              src="/watch/fairless-1.png"
+              loading="lazy"
+              alt="Satellite image of Fairless Landfill"
+            />
+            <div>
+              <h3>Where did the rejects go?</h3>
+              <span>
+                Watch the landfills <ArrowRight size={16} />
+              </span>
+            </div>
+          </a>
+        </div>
       </section>
     </main>
   )
@@ -452,7 +455,7 @@ export default function App({ path }: { path: string }) {
     try {
       localStorage.setItem('byproduct.place', p.key)
       const u = new URL(location.href)
-      if (u.searchParams.has('place')) {
+      if (u.searchParams.has('place') || path === '/materials/symbol') {
         u.searchParams.set('place', p.key)
         history.replaceState(null, '', u)
       }

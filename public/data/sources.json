@@ -411,6 +411,18 @@
     "CE Delft · Dutch carton model, 2021, Tables 8 & 10",
     "https://ce.nl/wp-content/uploads/2021/03/CE_Delft_190400_Klimaatimpact_afvalverwerkroutes_Nederland_Maart2021_DEF.pdf#page=28"
   ],
+  "nlPulper": [
+    "CE Delft for NVRD · Pulping, 2021, Table 10",
+    "https://ce.nl/wp-content/uploads/2021/03/CE_Delft_190400_Klimaatimpact_afvalverwerkroutes_Nederland_Maart2021_DEF.pdf#page=29"
+  ],
+  "nlGrid": [
+    "CE Delft · 2018 Dutch grid, §2.3",
+    "https://ce.nl/wp-content/uploads/2021/03/CE_Delft_190400_Klimaatimpact_afvalverwerkroutes_Nederland_Maart2021_DEF.pdf#page=15"
+  ],
+  "nlPowerPrice": [
+    "Eurostat · Dutch business electricity prices, 2018",
+    "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205?lang=EN&geo=NL&unit=KWH&currency=EUR&tax=X_VAT&nrg_cons=TOT_KWH&sinceTimePeriod=2018-S1&untilTimePeriod=2018-S2"
+  ],
   "cartonPilot": [
     "Wageningen and Aachen · Carton mill test, 2013, p. 140",
     "https://kidv.nl/media/engelse_kidv_publicaties/wur-aachen-pilot-beverage-cartons-extended-technical-report.pdf?1.2.23=#page=140"
@@ -890,5 +902,29 @@
   "cartonAT": [
     "TU Wien · Moisture and dirt in Vienna cartons, 2025, p. 4",
     "https://repositum.tuwien.at/bitstream/20.500.12708/216711/1/Gritsch-2025-Waste%20Management-vor.pdf#page=4"
+  ],
+  "polyAlPlant": [
+    "Palurec · Separating plastic and aluminum after pulping, Germany",
+    "https://www.palurec.com/en/palurec-en/"
+  ],
+  "cupLining": [
+    "Confederation of Paper Industries · Lined cups in conventional mills, 2020, pp. 1–2",
+    "https://thecpi.org.uk/library/PDF/Public/Publications/Position%20Papers/PP_CoffeeCups_May2020.pdf#page=1"
+  ],
+  "paperScreen": [
+    "AF&PA · How mills remove tape and labels",
+    "https://www.afandpa.org/priorities/recycling/paper-recycling-process"
+  ],
+  "waxPaper": [
+    "FEFCO · Wax coatings in corrugated packaging, p. 9",
+    "https://www.gifco.it/wp-content/uploads/2021/11/FEFCO_Recyclability_Guidelines_Final.pdf#page=9"
+  ],
+  "pizzaLiner": [
+    "Smurfit Kappa · Corrugated pizza inserts",
+    "https://www.smurfitkappa.com/us/products-and-services/packaging/pizza-box-liners"
+  ],
+  "denimTrim": [
+    "Ellen MacArthur Foundation · The Jeans Redesign, metal rivets, p. 10",
+    "https://content.ellenmacarthurfoundation.org/m/165bfe9c7cf5fc27/original/The-Jeans-Redesign-Guidelines.pdf#page=10"
   ]
 }

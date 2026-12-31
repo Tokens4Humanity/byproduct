@@ -5,7 +5,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react'
-import { ArrowLeft, ArrowRight, Recycle, RotateCcw } from 'lucide-react'
+import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react'
 import europe from '../data/europe.json'
 import { Arrows, ArrowShapes, usePixels } from './Arrows'
 import { items } from './catalog'
@@ -46,9 +46,11 @@ const article = (name: string) =>
 
 export function SymbolLink() {
   return (
-    <a className="periodic-link" href={path}>
-      <Recycle size={19} />
+    <a className="symbol-link" href={path}>
+      <ArrowShapes />
+      <Arrows shares={usShares('pet')} />
       Symbol, to scale
+      <ArrowRight size={18} />
     </a>
   )
 }
@@ -196,6 +198,7 @@ export function SymbolPage({
     setMaterial(key)
     const url = new URL(location.href)
     url.searchParams.set('material', key)
+    if (!us) url.searchParams.set('place', place.key)
     history.replaceState(null, '', url)
   }
   // A tap far down the wall changes a symbol that has scrolled away. Arrow keys

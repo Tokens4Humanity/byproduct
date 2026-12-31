@@ -1,3 +1,4 @@
+import { Select } from './Select'
 import { useState, useRef, useEffect } from 'react'
 import {
   ArrowRight,
@@ -23,7 +24,6 @@ import {
   LocationButton,
   type Here,
 } from './common'
-import { CartonLedger } from './CartonLedger'
 import {
   Stats,
   CartonParts,
@@ -397,7 +397,7 @@ export function Verdict({
           <div className="split market">
             <LocationButton place={place} changePlace={changePlace} />
           </div>
-          <Stats id={id} place={place} plasticPod={plasticPod} />
+          <Stats id={id} place={place} plasticPod={plasticPod} fresh={fresh} />
           <Endpoints id={id} place={place} />
         </section>
         {foil ? (
@@ -426,14 +426,6 @@ export function Verdict({
           </section>
         )}
       </div>
-      {id === 'carton' && (
-        <CartonLedger
-          key={place.key}
-          place={place}
-          fresh={fresh}
-          set={setFresh}
-        />
-      )}
       {foil && (
         <details className="proof-details">
           <summary>
@@ -745,25 +737,25 @@ export function ReviewPanel({
           ))}
         </div>
         <div>
-          <label className="form">
+          <div className="form">
             Item type
-            <select
+            <Select
+              label="Item type"
               disabled={!!protective}
               value={id || ''}
-              onChange={(e) =>
-                select(isId(e.target.value) ? e.target.value : '')
-              }
-            >
-              <option value="">By material · Unlisted item</option>
-              {[...ids]
-                .sort((a, b) => items[a].name.localeCompare(items[b].name))
-                .map((k) => (
-                  <option key={k} value={k}>
-                    {items[k].name}
-                  </option>
-                ))}
-            </select>
-          </label>
+              onChange={(v) => select(isId(v) ? v : '')}
+              options={[
+                { id: '', label: 'By material · Unlisted item' },
+                ...[...ids]
+                  .sort((a, b) => items[a].name.localeCompare(items[b].name))
+                  .map((k) => ({
+                    id: k,
+                    label: items[k].name,
+                    keywords: items[k].keywords,
+                  })),
+              ]}
+            />
+          </div>
 
           {protective && (
             <small>

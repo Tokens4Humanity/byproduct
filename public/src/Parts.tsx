@@ -1,27 +1,39 @@
+import { Select } from './Select'
 import { useState } from 'react'
 import { Check, X } from 'lucide-react'
 import { type Id } from './catalog'
 import { type MaterialId, itemMaterial, material } from './impact'
 import { PartIcon, type Drawing } from './PartIcon'
-import { Comparison } from './Comparison'
+import { Comparison, type PartStudy } from './Comparison'
+import { CartonFiber } from './CartonFiber'
+import { partRoutes as routes, type PartRoute } from './partRoutes'
+import { verdict } from './verdict'
 import { interpret } from './recognition'
 
 export type Part = {
   label: string
   icon: Drawing
   material?: MaterialId
+  route?: PartRoute
   hint?: string
   note?: string
   resin?: boolean
+  study?: PartStudy
 }
 function part(
   label: string,
   icon: Drawing,
-  material?: MaterialId,
+  result: MaterialId | PartRoute,
   hint?: string,
   note?: string,
 ): Part {
-  return { label, icon, material, hint, note }
+  return {
+    label,
+    icon,
+    hint,
+    note,
+    ...(typeof result === 'string' ? { material: result } : { route: result }),
+  }
 }
 const cap: Part = {
   label: 'Cap',
@@ -42,27 +54,8 @@ const sleeve = part(
   'Paper',
   'Take it off. A paper mill can recover the fiber separately.',
 )
-const film = part(
-  'Plastic film',
-  'liner',
-  undefined,
-  'Flexible',
-  'Film needs its own buyer. Thin plastic can get tangled in paper sorting equipment.',
-)
-const metal = part(
-  'Metal lid',
-  'closure',
-  undefined,
-  'Check the metal',
-  'A sorting plant has to separate the lid. A steel can’s recovery rate can’t tell you the fate of a lid.',
-)
-const liner = part(
-  'Plastic',
-  'laminate',
-  undefined,
-  'Water barrier',
-  'The lining leaves the pulper with the rejects. It needs another buyer.',
-)
+const metal = part('Metal lid', 'closure', routes.metalLid, 'Check the metal')
+const liner = part('Plastic', 'laminate', routes.cartonPlastic, 'Water barrier')
 const device = part('Electronics', 'electronics', 'devices', 'Circuits')
 const cell = part('Battery', 'battery', 'cells', 'Separate collection')
 const coffee = part(
@@ -106,80 +99,49 @@ const parts: Partial<Record<Id, Part[]>> = {
       'Remove first',
       'This comparison is for food waste only.',
     ),
-    part(
-      'Liner',
-      'paper',
-      undefined,
-      'Remove first',
-      'A loose liner can be coated or greasy. Leave it out of the cardboard pile.',
-    ),
+    part('Liner', 'waxSheet', routes.pizzaLiner, 'Waxed sheet'),
   ],
   carton: [
     part('Whole carton', 'carton', 'carton', 'Liquid pack'),
-    part(
-      'Paper fiber',
-      'paper',
-      undefined,
-      'Pulp',
-      'The mill makes pulp from the paper layer. See “Whole carton” for the measured yield.',
-    ),
-    liner,
+    {
+      label: 'Paper fiber',
+      icon: 'paper',
+      hint: 'Pulp',
+      study: { title: 'At the paper mill', contents: <CartonFiber /> },
+    },
+    { ...liner, route: routes.chilledPlastic },
     cap,
   ],
   cup: [
     part('Lined cup', 'cup', 'cup', 'Paper + barrier'),
     { ...cap, label: 'Lid' },
     sleeve,
-    liner,
+    { ...liner, route: routes.cupLining },
   ],
   bottle: [
     part('Bottle', 'bottle', 'pet', 'PET · 01'),
     cap,
-    part(
-      'Sleeve',
-      'liner',
-      undefined,
-      'Film or paper',
-      'A large sleeve can block the sorter. A plastic sleeve needs its own resin check.',
-    ),
+    part('Sleeve', 'liner', routes.sleeve, 'Film or paper'),
   ],
   jug: [part('Jug', 'bottle', 'hdpe', 'HDPE · 02'), cap],
   glass: [part('Bottle', 'glass', 'glass', 'Glass'), metal],
   jar: [part('Jar', 'jar', 'glass', 'Glass'), metal],
   box: [
     part('Box', 'board', 'board', 'Corrugated'),
-    part(
-      'Tape',
-      'liner',
-      undefined,
-      'Adhesive',
-      'Loose tape and plastic packing material can end up in the mill rejects.',
-    ),
+    part('Tape', 'tape', routes.tape, 'Adhesive'),
   ],
   cable: [
     part('Cable', 'cable', 'wire', 'Insulated wire'),
-    part(
-      'Plug',
-      'plug',
-      undefined,
-      'Mixed metal',
-      'Metal contacts are surrounded by molded plastic. Leave the plug on for an electronics recycler.',
-    ),
-    part(
-      'Insulation',
-      'rubber',
-      undefined,
-      'Mixed plastics',
-      'Wire processors strip the jacket. The metal can sell even when the jacket has no buyer.',
-    ),
+    part('Plug', 'plug', routes.plug, 'Mixed metal'),
+    part('Insulation', 'wireJacket', routes.jacket, 'Mixed plastics'),
   ],
-  phone: [part('Phone', 'electronics', 'phone', 'Whole device'), cell],
+  phone: [part('Phone', 'handset', 'phone', 'Whole device'), cell],
   pump: [body, dispenser],
   spray: [body, { ...dispenser, label: 'Trigger', icon: 'spray' }],
   tube: [
     {
       label: 'Tube',
-      icon: 'laminate',
+      icon: 'squeezeTube',
       material: 'pack',
       hint: 'Check the tube',
       resin: true,
@@ -187,122 +149,59 @@ const parts: Partial<Record<Id, Part[]>> = {
     cap,
   ],
   brush: [
-    part('Brush', 'hardware', 'mechanism', 'Mixed parts'),
-    part(
-      'Bristles',
-      'layers',
-      undefined,
-      'Often nylon',
-      'Small tufts of bristles do not travel like bottles. A specialist needs a use for the nylon.',
-    ),
+    part('Brush', 'brush', 'mechanism', 'Mixed parts'),
+    part('Bristles', 'bristles', routes.bristles, 'Often nylon'),
   ],
   razor: [
-    part('Head', 'metal', 'mechanism', 'Steel + plastic'),
-    part(
-      'Handle',
-      'hardware',
-      undefined,
-      'Plastic + grip',
-      'Leave the blade attached. A take-back program may recover some of the plastic.',
-    ),
+    part('Head', 'razorHead', 'mechanism', 'Steel + plastic'),
+    part('Handle', 'razorGrip', routes.handle, 'Plastic + grip'),
   ],
   deodorant: [
     { label: 'Case', icon: 'tub', resin: true, hint: 'Check the base' },
-    part('Dial', 'hardware', 'mechanism', 'Moving parts'),
+    part('Dial', 'dial', 'mechanism', 'Moving parts'),
     cap,
   ],
   pod: [
     part('Capsule', 'pod', 'capsules', 'Aluminum'),
     coffee,
-    part(
-      'Seal',
-      'foil',
-      undefined,
-      'Check the layer',
-      'The seal can be foil, plastic or a laminate. Send the entire capsule to a compatible program.',
-    ),
+    part('Seal', 'podSeal', routes.podSeal, 'Check the layer'),
   ],
   crisptube: [
     part('Tube', 'layers', 'pack', 'Lined paper'),
-    part(
-      'Base',
-      'closure',
-      undefined,
-      'Steel or paper',
-      'A paper base may pulp with the tube. A metal base needs separation.',
-    ),
+    part('Base', 'closure', routes.tubeBase, 'Steel or paper'),
     { ...cap, label: 'Lid' },
   ],
   cereal: [
     part('Box', 'box', 'boxboard', 'Boxboard'),
-    { ...film, label: 'Inner bag' },
+    part('Inner bag', 'liner', routes.cerealBag, 'Flexible'),
   ],
   mailer: [
-    part('Whole mailer', 'layers', 'pack', 'Fused padding'),
+    part('Whole mailer', 'mailer', 'pack', 'Fused padding'),
     fiber,
-    { ...film, label: 'Bubbles' },
+    part('Bubbles', 'bubbles', routes.padding, 'Flexible'),
   ],
   envelope: [
-    part('Envelope', 'paper', 'fiber', 'Paper'),
-    part(
-      'Window',
-      'liner',
-      undefined,
-      'Film',
-      'The pulper screens out a small plastic window. You can leave it on.',
-    ),
+    part('Envelope', 'envelope', 'fiber', 'Paper'),
+    part('Window', 'window', routes.window, 'Film'),
   ],
   earbuds: [
     device,
     cell,
-    part(
-      'Case',
-      'earbuds',
-      undefined,
-      'Charging case',
-      'A charging case contains another cell. Return it intact with the earbuds.',
-    ),
+    part('Case', 'chargingCase', routes.chargingCase, 'Charging case'),
   ],
   shoe: [
-    part('Whole shoe', 'layers', 'footwear', 'Mixed materials'),
-    part(
-      'Sole',
-      'rubber',
-      undefined,
-      'Foam + rubber',
-      'Taking the sole off is a specialist step. New rubber and ground-up rubber can do different jobs.',
-    ),
+    part('Whole shoe', 'shoe', 'footwear', 'Mixed materials'),
+    part('Sole', 'sole', routes.sole, 'Foam + rubber'),
   ],
   jeans: [
-    part('Denim', 'textile', 'cotton', 'Check fiber tag'),
-    part(
-      'Hardware',
-      'metal',
-      undefined,
-      'Zip + rivets',
-      'Metal pieces can be removed before fiber recycling. A national yield for the rivets is unknown.',
-    ),
+    part('Denim', 'jeans', 'cotton', 'Check fiber tag'),
+    part('Hardware', 'zipper', routes.rivets, 'Zip + rivets'),
   ],
   tea: [
     part('Tea leaves', 'food', 'food', 'Compost'),
-    part(
-      'Bag',
-      'filter',
-      undefined,
-      'Paper or mesh',
-      'Compost plain paper without staples. Some bags contain a plastic mesh or heat seal.',
-    ),
+    part('Bag', 'teaBag', routes.teaBag, 'Paper or mesh'),
   ],
-  grounds: [
-    coffee,
-    part(
-      'Filter',
-      'filter',
-      undefined,
-      'Plain paper',
-      'Plain paper filters can compost with the grounds. The food figures exclude the filter.',
-    ),
-  ],
+  grounds: [coffee, part('Filter', 'filter', routes.filter, 'Plain paper')],
 }
 const resins: Part[] = [
   part('No code', 'tray', 'tray', 'Unknown resin'),
@@ -313,46 +212,24 @@ const plasticOptions: Part[] = [
   { ...resins[0], material: 'rigid' },
   resins[1],
   part('HDPE · 02', 'hdpe', 'hdpe', 'Polyethylene'),
-  part(
-    'PVC · 03',
-    'pvc',
-    undefined,
-    undefined,
-    'PVC additives vary. No matched comparison for this part.',
-  ),
-  part(
-    'LDPE · 04',
-    'ldpe',
-    undefined,
-    undefined,
-    'A cap is a different product from film. No matched input and output data.',
-  ),
+  part('PVC · 03', 'pvc', routes.pvc),
+  part('LDPE · 04', 'ldpe', routes.ldpe),
   resins[2],
-  part(
-    'PS · 06',
-    'ps',
-    undefined,
-    undefined,
-    'A PS mark alone doesn’t identify foam. Foam results would be a guess.',
-  ),
-  part(
-    'Other · 07',
-    'tray',
-    undefined,
-    undefined,
-    'This code groups different plastics and blends.',
-  ),
+  part('PS · 06', 'ps', routes.ps),
+  part('Other · 07', 'tray', routes.other),
 ]
 export function PartOptions({
   choices,
   index,
   choose,
   prompt,
+  product,
 }: {
   choices: Part[]
   index: number
   choose: (i: number) => void
   prompt: string
+  product?: Id
 }) {
   return (
     <div className="part-choice">
@@ -360,24 +237,43 @@ export function PartOptions({
       <div
         role="group"
         aria-label={prompt}
-        className={'part-buttons options-' + choices.length}
+        className={
+          'part-buttons' + (product ? ' options-' + choices.length : '')
+        }
       >
-        {choices.map(({ label, icon, hint }, i) => (
-          <button
-            type="button"
-            className="part"
-            key={label}
-            aria-label={label}
-            aria-pressed={i === index}
-            onClick={() => choose(i)}
-          >
-            <PartIcon kind={icon} />
-            <span>
-              <b>{label}</b>
-              {hint && <small>{hint}</small>}
-            </span>
-          </button>
-        ))}
+        {choices.map(({ label, icon, hint, route, material: m }, i) => {
+          const call =
+            route ?? (m && verdict(m, material(m).reports[0], product))
+          const reject = call?.label === 'Not recyclable'
+          return (
+            <button
+              type="button"
+              className="part"
+              key={label}
+              aria-label={label}
+              aria-description={
+                reject ? [call.label, call.scope].join(' ') : hint
+              }
+              aria-pressed={i === index}
+              onClick={() => choose(i)}
+            >
+              <PartIcon kind={icon} />
+              <span>
+                <b>{label}</b>
+                {reject ? (
+                  <small className="part-reject">
+                    <span>{call.label}</span>
+                    {call.scope === 'In ordinary mixed recycling'
+                      ? 'In mixed recycling'
+                      : call.scope}
+                  </small>
+                ) : (
+                  hint && <small>{hint}</small>
+                )}
+              </span>
+            </button>
+          )
+        })}
       </div>
     </div>
   )
@@ -401,14 +297,9 @@ export function ItemComparison({
       ? [part('Capsule', 'pod', 'capsules', 'Plastic'), ...standard.slice(1)]
       : id === 'carton' && !fresh && standard
         ? [
-            ...standard.slice(0, 3),
-            part(
-              'Aluminum',
-              'barrier',
-              undefined,
-              'Thin foil',
-              'A paper mill screens out the foil with the plastic. Only a second processor can recover that mix.',
-            ),
+            ...standard.slice(0, 2),
+            liner,
+            part('Aluminum', 'barrier', routes.cartonFoil, 'Thin foil'),
             cap,
           ]
         : tray
@@ -450,30 +341,29 @@ export function ItemComparison({
         setResin(0)
       }}
       prompt={instruction}
+      product={id}
     />
   ) : null
   const selectResin = p?.resin ? (
     <div className="resin-code">
-      <label>
-        Mark on the {p.label.toLowerCase()}
-        <select
-          value={resin}
-          onChange={(e) => setResin(Number(e.target.value))}
-        >
-          {plasticOptions.map((item, i) => (
-            <option value={i} key={i}>
-              {i ? item.label : 'Unmarked'}
-            </option>
-          ))}
-        </select>
-      </label>
+      <span>Mark on the {p.label.toLowerCase()}</span>
+      <Select
+        label={'Mark on the ' + p.label.toLowerCase()}
+        value={String(resin)}
+        onChange={(v) => setResin(Number(v))}
+        options={plasticOptions.map((item, i) => ({
+          id: String(i),
+          label: i ? item.label : 'Unmarked',
+          keywords: item.hint,
+        }))}
+      />
     </div>
   ) : null
   return (
     <Comparison
       id={m}
       product={id}
-      comparisonKey={id + ':' + m + ':' + which + ':' + fresh}
+      comparisonKey={[id, m, which, fresh, resin].join(':')}
       link
       controls={
         <>
@@ -486,7 +376,8 @@ export function ItemComparison({
           ? 'Resin production only. Dark pigment can still get the tray rejected.'
           : selected?.note
       }
-      unavailable={!!selected && !selected.material && (!p?.resin || resin > 0)}
+      study={selected?.study}
+      route={selected?.route}
       fixedRoute={
         formatRoute >= 0
           ? formatRoute

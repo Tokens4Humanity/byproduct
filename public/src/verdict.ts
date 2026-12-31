@@ -10,7 +10,7 @@ const landfill = (reason: string, scope?: string): Call => ({
   reason,
   scope,
 })
-export const isReject = (call: Call) =>
+export const isReject = (call: Pick<Call, 'label'>) =>
   call.label === 'Landfill' || call.label === 'Not recyclable'
 const reject = (reason: string): Call => ({
   label: 'Not recyclable',

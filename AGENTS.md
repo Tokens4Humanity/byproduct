@@ -28,6 +28,9 @@ Regenerate the periodic table and its link preview using the [materials instruct
 
 ## Product and satellite checks
 
+- Use the shared searchable `Select` in `public/src/Select.tsx` for every dropdown. Never render a native `<select>`, including a hidden one. Keep keyboard navigation, focus return, touch and search working in dialogs too.
+- Give each part a visible verdict and a short reason. For a sorting reject, show a red **Not recyclable** pill and name the stream that rejects it. Keep special recovery routes in the evidence. When all four comparisons are missing, keep the four unknowns in the details and put the practical verdict first.
+
 - Use Gemini through the Worker for the default photo check. Explain the route before file selection. Send only a resized, metadata-free copy through OpenRouter. Keep the key server-side. Never store or log photos or text. Preserve a completely on-device mode and read barcodes locally. Only request a product lookup after a deliberate action.
 - Go straight from photo to verdict. Identify the product in context and assume its typical construction, including hidden layers, closures and coatings. Never stop to confirm the type or ask the user to supply materials. Let them correct the result afterward and recalculate it immediately. Put construction assumptions in the evidence. Keep measured recycling results tied to their sources. A mark may belong to a different part.
 - Every photo can continue by material, including when a barcode lookup misses or the item is absent from the illustrated catalog. Compare the nearest item with independent object and surface cues. Let the user correct the mix. A mold mark beats a visual guess, but may belong to a different part. Keep battery and hazardous waste advice ahead of any handling or separation suggestion.

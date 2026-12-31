@@ -1,3 +1,4 @@
+import { Select } from './Select'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import {
   ArrowDown,
@@ -264,23 +265,17 @@ function WasteGlobe() {
         </span>
       </div>
       <div className="country-stat">
-        <div>
-          <strong>{r.name}</strong>
-          <ChevronDown size={16} />
-          <select
-            aria-label="Waste by country or economy"
-            value={economies[selected].code}
-            onChange={(e) =>
-              choose(economies.findIndex((o) => o.code === e.target.value))
-            }
-          >
-            {countryList.map((i) => (
-              <option key={i} value={economies[i].code}>
-                {economies[i].name}
-              </option>
-            ))}
-          </select>
-        </div>
+        <Select
+          label="Waste by country or economy"
+          value={r.code}
+          onChange={(code) =>
+            choose(economies.findIndex((o) => o.code === code))
+          }
+          options={countryList.map((i) => ({
+            id: economies[i].code,
+            label: economies[i].name,
+          }))}
+        />
         <b>{wasteRate(r, capita, us)}</b>
       </div>
       <div className="rankings" aria-label="Highest national rates">

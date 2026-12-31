@@ -5,7 +5,6 @@
 .globe-header,
 .waste-number,
 .country-stat,
-.country-stat > div,
 .world-title a,
 .globe-grab,
 .rankings,
@@ -197,30 +196,20 @@
   font-size: 19px;
   letter-spacing: -0.037em;
 }
-.country-stat > div {
-  position: relative;
+.country-stat .select-trigger {
+  padding: 0;
+  min-height: 36px;
+  border: 0;
+  background: transparent;
   gap: 6px;
+  font-size: inherit;
   color: var(--blue);
-  min-width: 0;
-}
-.country-stat > div svg {
-  flex: none;
-}
-.country-stat strong {
   font-weight: 620;
+  letter-spacing: inherit;
+}
+.country-stat .select-trigger span {
+  white-space: normal;
   overflow-wrap: anywhere;
-}
-.country-stat select {
-  cursor: pointer;
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  width: 100%;
-  height: 100%;
-}
-.country-stat > div:focus-within {
-  outline: 2px solid var(--blue);
-  outline-offset: 3px;
 }
 .country-stat b {
   white-space: nowrap;

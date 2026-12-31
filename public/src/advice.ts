@@ -3,21 +3,30 @@ import type { Estimate, Component } from './inference'
 import { resinIds } from './inference'
 import { interpret, specialHandling } from './recognition'
 import type { MaterialId } from './impact'
+import type { PartRoute } from './partRoutes'
 import type { Drawing } from './PartIcon'
 
 type Advice = {
+  label: string
+  scope?: string
   action: string
   reason: string
   references: Source[]
   separate?: boolean
 }
+const mixedReject = { scope: 'In mixed recycling' }
 function useRoute(
+  status: string | { scope: string },
   action: string,
   reason: string,
   references: Source[],
   separate = false,
 ): Advice {
-  return { action, reason, references, separate }
+  const outcome =
+    typeof status === 'string'
+      ? { label: status }
+      : { label: 'Not recyclable', scope: status.scope }
+  return { ...outcome, action, reason, references, separate }
 }
 export function advice(
   { form, pieces, alternatives, aerosolRisk, hazard }: Estimate,
@@ -32,12 +41,14 @@ export function advice(
   switch (cautious) {
     case 'sharps':
       return useRoute(
+        'Special handling',
         'Use a sharps container.',
         'Loose needles can injure workers. Keep them out of household recycling.',
         ['sharps'],
       )
     case 'vape':
       return useRoute(
+        'Special handling',
         eu
           ? 'Return the vape intact to an electronics collection point.'
           : 'Take the whole vape to household hazardous waste.',
@@ -48,18 +59,21 @@ export function advice(
     case 'paint':
     case 'chemicals':
       return useRoute(
+        'Special handling',
         'Check the hazard label first.',
         'Keep leftovers in their original container. Use a household hazardous waste service.',
         ['hazWaste'],
       )
     case 'aerosol':
       return useRoute(
+        'Special handling',
         'Don’t crush or puncture it.',
         'Contents left? Use a hazardous waste service. Metal recyclers need it empty.',
         ['aerosols', 'hazWaste'],
       )
     case 'lamp':
       return useRoute(
+        'Take-back',
         'Use a lamp collection point.',
         'A bulb can contain mercury. Keep it intact and out of bottle glass.',
         ['bulbs', 'eReturn'],
@@ -67,6 +81,7 @@ export function advice(
     case 'meds':
     case 'blister':
       return useRoute(
+        'Take-back',
         'Return leftover medicine for take-back.',
         form === 'blister'
           ? 'Even empty, the foil and pockets need a specialist to split them.'
@@ -75,12 +90,14 @@ export function advice(
       )
     case 'shards':
       return useRoute(
+        'Special handling',
         'Keep shards out of mixed recycling.',
         'Broken glass can injure sorters and damage equipment.',
         ['common'],
       )
     case 'brick':
       return useRoute(
+        'Specialist',
         'Try a building salvage or rubble yard.',
         'Construction waste needs its own crushing and sorting line.',
         ['construction'],
@@ -88,6 +105,7 @@ export function advice(
   }
   if (has('battery') || form === 'pack')
     return useRoute(
+      'Take-back',
       has('electronics')
         ? 'Use battery or device take-back. Leave built-in cells inside.'
         : 'Take it to a battery collection point.',
@@ -100,6 +118,7 @@ export function advice(
     )
   if (has('electronics'))
     return useRoute(
+      'Take-back',
       eu
         ? 'Return it through electrical take-back.'
         : 'Use an electronics recycler.',
@@ -109,30 +128,35 @@ export function advice(
   switch (form) {
     case 'clock':
       return useRoute(
+        'Check battery',
         'Check for a battery first.',
         'Return battery-powered items intact to an electronics collector. Mechanical parts can go to a repairer.',
         ['batteries', eu ? 'eReturn' : 'electronicUS'],
       )
     case 'tire':
       return useRoute(
+        'Take-back',
         'Take it to a tire retailer.',
         'Tires need their own collection and processing.',
         ['common'],
       )
     case 'hose':
       return useRoute(
+        mixedReject,
         'Keep hoses off the sorting belt.',
         'Long tubing wraps around rotating equipment and stops the line.',
         ['tangles'],
       )
     case 'mattress':
       return useRoute(
+        'Take-back',
         'Look for mattress take-back.',
         'Fabric, foam and springs need to come apart before a buyer can use them.',
         ['faqUS'],
       )
     case 'sponge':
       return useRoute(
+        mixedReject,
         'Keep used sponges out of mixed recycling.',
         'A dirty pad is a poor source of clean material.',
         ['faqUS'],
@@ -140,6 +164,7 @@ export function advice(
   }
   if (aerosolRisk)
     return useRoute(
+      'Special handling',
       'Check for a valve or nozzle.',
       'An aerosol can needs to be empty. Never puncture it. A sheet of foil needs its own buyer.',
       ['aerosols', 'foilTrays'],
@@ -150,12 +175,14 @@ export function advice(
     alternatives.includes('plastic')
   )
     return useRoute(
+      'Check material',
       'Check the base for a resin code.',
       'Keep it out of bottle glass until you know. Clear plastic can look identical.',
       ['glassware', 'apr'],
     )
   if (!ids.length)
     return useRoute(
+      'Check material',
       'Try a close-up of the base or label.',
       'You can also choose the materials below.',
       ['claims'],
@@ -172,18 +199,21 @@ export function advice(
     form === 'refill'
   )
     return useRoute(
+      'Specialist',
       'Don’t count on ordinary recycling.',
       'A coating or fused layer can follow the valuable material all the way to the reject pile.',
       ['multi', 'apr', 'padded'],
     )
   if (form === 'plant' && has('food'))
     return useRoute(
+      'Compost',
       'Use a yard waste or compost route.',
       'Keep the pot and plant tags out.',
       ['compostHome'],
     )
   if (has('ceramic'))
     return useRoute(
+      { scope: 'In bottle glass' },
       'Keep ceramics out of bottle glass.',
       'Different melting behavior can spoil a batch. Reuse an intact piece.',
       ['ceramics', 'glassware'],
@@ -192,6 +222,7 @@ export function advice(
     if (metal && plastic) {
       const scissor = form === 'scissors'
       return useRoute(
+        apart ? 'Separate' : 'Specialist',
         apart
           ? 'Sort the loose metal and plastic separately.'
           : scissor
@@ -206,6 +237,7 @@ export function advice(
     }
     if (paper && (plastic || metal)) {
       return useRoute(
+        'Separate',
         apart
           ? 'Send the clean, dry paper with paper.'
           : 'Peel off what comes away by hand.',
@@ -218,11 +250,13 @@ export function advice(
     }
     if (has('textile', 'cotton', 'polyester'))
       return useRoute(
+        'Reuse',
         'Reuse first. Try a textile collector next.',
         'Blends, coatings and fittings complicate fiber recovery.',
         ['eeaTextile', 'textiles'],
       )
     return useRoute(
+      apart ? 'Separate' : 'Specialist',
       apart
         ? 'Check each loose piece separately.'
         : 'Keep the assembly out of mixed recycling.',
@@ -235,30 +269,35 @@ export function advice(
   }
   if (metal)
     return useRoute(
+      'Specialist',
       'Try a scrap-metal collector.',
       'Metal goods need a buyer. Counting this as a recycled soda can would be generous.',
       ['toolMetal', 'common'],
     )
   if (has('foil'))
     return useRoute(
+      mixedReject,
       'Loose foil? Trash it.',
       'Even if it gets sorted, the furnace can burn it away.',
       ['orFurnace', 'depotFoil'],
     )
   if (has('glass'))
     return useRoute(
+      'Check type',
       'Only use the bottle stream for bottles and jars.',
       'Drinking glasses and cookware can spoil a container glass melt.',
       ['glassware', 'ceramics'],
     )
   if (has('film'))
     return useRoute(
+      mixedReject,
       'Keep loose film off the sorting belt.',
       'Only send clean, accepted films through a dedicated return route.',
       ['faqUS', 'apr'],
     )
   if (plastic)
     return useRoute(
+      has('plastic') ? 'Check resin' : 'Check format',
       has('plastic')
         ? 'Look underneath for a resin mark.'
         : 'Check the shape as well as the resin.',
@@ -267,23 +306,27 @@ export function advice(
     )
   if (paper)
     return useRoute(
+      'Recycle',
       'Recycle plain, clean paper or board.',
       'Keep loose food and plastic out. A waxy coating changes the call.',
       ['paperBags', 'common', 'eggPack'],
     )
   if (has('textile', 'cotton', 'polyester'))
     return useRoute(
+      'Reuse',
       'Reuse first. Try a textile collector next.',
       'Fiber recovery depends on the blend and condition.',
       ['eeaTextile', 'textiles'],
     )
   if (has('food'))
     return useRoute(
+      'Compost',
       'Send food scraps to compost or digestion.',
       'Packaging belongs outside the food stream.',
       ['compostHome', 'bio'],
     )
   return useRoute(
+    'Specialist',
     'Try reuse or a specialist collector.',
     'A packaging line has no obvious route for this material.',
     ['faqUS'],
@@ -398,4 +441,40 @@ export const details: Record<Component, Detail> = {
     report: 'food',
     note: 'Applies only to food waste separated from the packaging.',
   },
+}
+
+// Keep the actual object's advice for an assembly. Once the user separates
+// the pieces, each loose piece has its own route. Safety always comes first.
+export function scanPart(
+  id: Component,
+  call: Advice,
+  eu: boolean,
+  apart: boolean,
+  form?: Estimate['form'],
+) {
+  const individual =
+    apart && call.separate
+      ? advice({ pieces: [{ id, source: 'You' }] }, '', eu)
+      : call
+  const report = details[id].report
+  const protectedItem = [
+    'Special handling',
+    'Take-back',
+    'Check battery',
+  ].includes(individual.label)
+  const useItem =
+    protectedItem ||
+    individual.label === 'Not recyclable' ||
+    form === 'plant' ||
+    (report === 'rigid' && individual.label !== 'Check resin') ||
+    (report === 'fiber' && individual.label !== 'Recycle')
+  if (report && !useItem) return { report }
+  const route: PartRoute = {
+    label: individual.label,
+    reason: individual.action,
+    scope: individual.scope,
+    detail: individual.reason,
+    refs: individual.references,
+  }
+  return { route }
 }

@@ -1,3 +1,22 @@
+.symbol-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 7px 14px 7px 10px;
+  border: 1px solid #d5dce9;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 640;
+  letter-spacing: -0.035em;
+}
+.symbol-link .arrows {
+  width: 36px;
+}
+.symbol-link:is(:hover, :focus-visible) {
+  color: var(--blue);
+  border-color: currentColor;
+}
 .symbol-page.sub {
   padding-top: 32px;
 }

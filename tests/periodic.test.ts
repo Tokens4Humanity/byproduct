@@ -1,10 +1,31 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { cells, compactOrder, delta } from '../public/src/periodic'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { cells, colors, compactOrder, delta } from '../public/src/periodic'
+import { TableLink } from '../public/src/PeriodicTable'
 import { materialIds, material, percent, axes } from '../public/src/impact'
 import { records, csv } from '../scripts/recycling-data'
 import { routes, SITE } from '../public/src/routes'
+
+test('Both table previews use the chart order and verdict colors in one link', () => {
+  for (const compact of [false, true]) {
+    const html = renderToStaticMarkup(createElement(TableLink, { compact }))
+    assert.equal(html.match(/<a\b/g)?.length, 1)
+    assert.match(html, /href="\/materials\/periodic"/)
+    assert.match(html, /class="periodic-preview" aria-hidden="true"/)
+    assert.match(html, /Periodic table/i)
+    const tiles = Array.from(
+      html.matchAll(/<span class="(lower|higher|mixed|open)">([^<]*)<\/span>/g),
+      ([, color, label]) => [color, label],
+    )
+    assert.deepEqual(
+      tiles,
+      cells.map(({ r, symbol }) => [colors[r.ruling], compact ? '' : symbol]),
+    )
+  }
+})
 
 test('Table covers the full guide with each study and mobile pair in its correct place', () => {
   assert.equal(cells.length, 36)

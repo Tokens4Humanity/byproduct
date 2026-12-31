@@ -140,7 +140,7 @@
 }
 .further h3 {
   margin-bottom: 10px;
-  font-size: 23px;
+  font-size: clamp(17px, 2.05vw, 23px);
 }
 .further span {
   font-weight: 550;
@@ -310,9 +310,6 @@
   .item-card svg {
     width: 15px;
     min-width: 15px;
-  }
-  .further h3 {
-    font-size: 19px;
   }
 }
 @media (max-width: 370px) {
@@ -676,93 +673,77 @@ details[open] > summary svg:last-child {
   border-radius: 3px;
 }
 .carton-ledger {
-  padding: 35px 0;
-  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding: clamp(12px, 1.4vw, 18px);
+  border-radius: 14px;
+  background: #f5f7fb;
 }
 .carton-ledger .split {
-  gap: 14px;
+  gap: 8px;
   flex-wrap: wrap;
 }
-.carton-ledger h2 {
-  font-size: 26px;
+.carton-ledger h4 {
+  font-size: 16px;
+  margin: 0;
+  letter-spacing: -0.025em;
 }
-.ledger-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.ledger-controls .toggle button {
-  padding: 7px 10px;
+.carton-ledger .select-trigger {
+  font-size: 14px;
+  padding: 8px 10px;
 }
 .carton-ledger p {
-  font-size: 15px;
-  line-height: 1.45;
-  max-width: 800px;
+  font-size: 14px;
+  margin: 12px 0 0;
+  letter-spacing: -0.01em;
 }
-.carton-ledger .ledger-note {
-  margin-top: 12px;
+.carton-ledger .ledger-total {
+  color: var(--ink);
+  font-size: 16px;
 }
-.carton-ledger .stat-line {
-  margin: 18px 0 24px;
-}
-.carton-ledger .stat-line strong {
-  letter-spacing: -0.05em;
+.ledger-total strong {
+  color: var(--blue);
+  font-size: 20px;
+  font-weight: 680;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
 }
 .ledger-rows {
   display: grid;
-  gap: 16px;
-}
-.ledger-label {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 6px;
-  font-size: 15px;
-  letter-spacing: -0.02em;
+  gap: 11px;
+  margin: 18px 0 0;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
-.ledger-label b {
-  font-weight: 620;
+.ledger-rows > div,
+.ledger-rows dd {
+  display: grid;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.ledger-rows > div {
+  grid-template-columns: 78px 1fr;
+}
+.ledger-rows dt {
+  font-weight: 560;
+}
+.ledger-rows dd {
+  grid-template-columns: minmax(0, 1fr) 91px;
+  text-align: right;
 }
 .ledger-bar {
-  display: flex;
-  height: 26px;
+  position: relative;
+  height: 7px;
   border-radius: 5px;
+  background: #dfe5ef;
   overflow: hidden;
 }
-.ledger-bar i,
-.ledger-key i {
-  background: #dfe3ea;
-}
-.carton-ledger i.back {
-  background: #2559f2;
-}
-.carton-ledger i.unknown {
-  background: repeating-linear-gradient(135deg, #2559f2 0 2px, #d5dfff 2px 7px);
-}
-.carton-ledger i.mill {
-  background: #747d90;
-}
-.carton-ledger i.after {
-  background: #fa5a40;
-}
-.ledger-key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  margin: 16px 0 20px;
-  font-size: 14px;
-  letter-spacing: -0.02em;
-}
-.ledger-key span {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-.ledger-key i {
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
+.ledger-bar i {
+  position: absolute;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 5px;
+  background: var(--blue);
 }
 .proof-details,
 .photo-notes {
@@ -1250,18 +1231,8 @@ details[open] > summary svg:last-child {
     border-top: 1px solid var(--line);
     padding-top: 23px;
   }
-  .readout h2,
-  .carton-ledger h2 {
+  .readout h2 {
     font-size: 24px;
-  }
-  .carton-ledger {
-    padding: 24px 0;
-  }
-  .carton-ledger .stat-line {
-    display: block;
-  }
-  .carton-ledger .stat-line h3 {
-    margin-top: 10px;
   }
   .readout p {
     font-size: 15px;

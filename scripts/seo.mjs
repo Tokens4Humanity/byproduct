@@ -50,6 +50,7 @@ for (const url of paths) {
     url,
   )
   assert.equal(tags(page, /<h1\b([^>]*)>/g).length, 1, url)
+  assert.doesNotMatch(page, /<select\b/i, 'Use the shared Select on ' + url)
   assert(!page.includes('noindex') && !page.includes('<!--app-->'), url)
   for (const [pattern, set] of [
     [/<title>(.*?)<\/title>/g, titles],
