@@ -5,6 +5,7 @@ import data from '../data/cartons.json'
 import type { Source } from './catalog'
 import type { Place } from './rules'
 import { Receipts } from './common'
+import { REPO } from './routes'
 import { mass, number, useUS } from './units'
 
 type Layer = Record<'back' | 'unknown' | 'mill' | 'after' | 'never', number> & {
@@ -143,6 +144,11 @@ export function CartonLedger({
               countries. Burning earns no credit.{' '}
               {!fresh && 'Aluminum can stay in a plastic product. '}
               {c.note}
+            </p>
+            <p>
+              <a href={REPO + '/pull/8'} target="_blank" rel="noreferrer">
+                Carton model by luciahrmees
+              </a>
             </p>
             <Receipts
               ids={[

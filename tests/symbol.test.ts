@@ -147,6 +147,14 @@ test('The math shows the EPA rate a reader may know, with its own scope', () => 
   assert.match(text, /shops, offices and schools/)
 })
 
+test('Small household shares agree on the item and its symbol', () => {
+  for (const [id, key] of [['carton', 'carton'], ['yogurt', 'tub']] as const) {
+    const stat = renderToString(createElement(Stats, { id, place: country('us') }))
+    const sold = amounts(usShares(key))[1]!.kept
+    assert(stat.includes('>' + sold + '%</strong>'), id)
+  }
+})
+
 test('An item links to its symbol only when the study has its group', () => {
   const link = (id: Parameters<typeof Stats>[0]['id'], place = 'us') =>
     /materials\/symbol\?material=(\w+)/.exec(

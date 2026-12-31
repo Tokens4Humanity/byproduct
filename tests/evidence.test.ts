@@ -246,7 +246,7 @@ test('Reported US streams balance in their original units and years', () => {
   for (const [, g, r] of Object.values(households)) assert(g >= r && r > 0)
   assert.equal(usa.lid![2], null)
   assert.equal(pct((households.pouch![2] / households.pouch![1]) * 100), '<1%')
-  assert.equal(pct((households.carton![2] / households.carton![1]) * 100), '8%')
+  assert.equal(pct((households.carton![2] / households.carton![1]) * 100), '8.5%')
   assert.equal(pct(0), '0%')
 })
 

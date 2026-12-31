@@ -4,6 +4,7 @@ import households from '../data/households.json'
 import { Receipts } from './common'
 import type { Id } from './catalog'
 import { places, type Place } from './rules'
+import { REPO } from './routes'
 import { statusText, usa } from './Stats'
 import {
   amounts,
@@ -147,6 +148,11 @@ export function SymbolMath(props: {
         the three arrows as collecting and sorting, manufacturing, and buying
         recycled goods. This page splits the first of those in two, because the
         counts stop there.
+      </p>
+      <p>
+        <a href={REPO + '/pull/9'} target="_blank" rel="noreferrer">
+          Visualization by tupizz
+        </a>
       </p>
     </details>
   )

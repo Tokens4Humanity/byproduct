@@ -88,8 +88,12 @@ export const households: Partial<Record<Id, Stream>> = {
   pouch: householdFilm,
   bag: householdFilm,
 }
-export const pct = (n: number) =>
-  n > 0 && n < 1 ? '<1%' : n < 100 && n > 99 ? '>99%' : Math.round(n) + '%'
+export function pct(n: number) {
+  if (n > 0 && n < 1) return '<1%'
+  if (n < 100 && n > 99) return '>99%'
+  // Match the symbol's tenths for small shares, including cartons and tubs.
+  return number(n, n < 10 ? 1 : 0) + '%'
+}
 const observed = (cell: (string | number | null)[]) =>
   typeof cell[0] === 'number' ? cell[0] : null
 const amount = (n: number | null) =>
@@ -202,7 +206,11 @@ export function Stats({
   fresh?: boolean
 }) {
   const group = materialFor(id)
-  const symbol = group && '/materials/symbol?material=' + group.key
+  const symbol =
+    group &&
+    '/materials/symbol?material=' +
+      group.key +
+      (place.region === 'EU' ? '&place=' + place.key : '')
   const cartonMath =
     id === 'carton' ? (
       <CartonLedger key={place.key} place={place} fresh={fresh} />
