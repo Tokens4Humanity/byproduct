@@ -10,6 +10,8 @@ The package evidence comes from Open Food Facts. The unlisted item is an unchang
 
 The [periodic table](https://byproduct.io/materials/periodic) is rendered directly from the material reports and the same illustrations as the item checker. [Export the PNG, social preview and linked PDF](../research/materials/README.md#the-periodic-table-of-recycling). Read comparison sources in the linked reports.
 
+The [recycling symbol](https://byproduct.io/materials/symbol) reuses the arrow of the logo. [Arrows.tsx](../public/src/Arrows.tsx) runs a blue line down the middle of each arrow, and its width is the share that got through. A line too thin to see is widened and the page says by how much. An empty arrow has no weight in the sources used.
+
 ## Generation record
 
 The destination names below are in [public/static/images](../public/static/images/) unless a path is given. The contact sheets are divided into individual tiles. The original prompts follow.

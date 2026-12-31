@@ -54,6 +54,11 @@
 .guide-call .lead {
   margin: 0;
 }
+.guide-call > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
 .guide-call {
   margin: 12px 0 25px;
 }

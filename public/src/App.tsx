@@ -32,6 +32,7 @@ import {
 } from './Materials'
 import { Landfills } from './Landfills'
 import { Periodic } from './PeriodicTable'
+import { SymbolPage } from './SymbolPage'
 import { Methods } from './Methods'
 import { normalize, REPO } from './routes'
 import type { Scan } from './recognition'
@@ -549,6 +550,8 @@ export default function App({ path }: { path: string }) {
       />
     ) : path === '/materials/periodic' ? (
       <Periodic />
+    ) : path === '/materials/symbol' ? (
+      <SymbolPage place={place} setPlace={setPlace} />
     ) : isMaterial(material) ? (
       <MaterialPage id={material} />
     ) : isId(key) ? (

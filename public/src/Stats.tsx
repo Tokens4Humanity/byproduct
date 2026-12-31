@@ -1,9 +1,11 @@
-import { ChevronDown, ArrowUpRight } from 'lucide-react'
+import { ChevronDown, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { items, type Id, type Source } from './catalog'
 import { type Place } from './rules'
 import { plantMass, number, useUS } from './units'
 import { Receipts } from './common'
 import eu from '../data/europe.json'
+import homes from '../data/households.json'
+import { materialFor } from './symbol'
 
 type National = [string, number, number | null, number, number, number?]
 const packaging: National = [
@@ -63,19 +65,24 @@ export const usa: Partial<Record<Id, National>> = {
   peel: allFood,
 }
 type Stream = [string, number, number]
-const householdFilm: Stream = ['Film and flexible packaging', 4787126, 4569]
+const stream = (label: string, key: keyof typeof homes): Stream => [
+  label,
+  homes[key].generated,
+  homes[key].sold,
+]
+const householdFilm = stream('Film and flexible packaging', 'film')
 export const households: Partial<Record<Id, Stream>> = {
-  jar: ['Glass containers', 8000677, 2152303],
-  box: ['Cardboard', 7509483, 2371572],
-  pizza: ['Cardboard', 7509483, 2371572],
-  paper: ['Mixed paper', 14814158, 3401524],
-  carton: ['Liquid cartons', 422553, 35762],
-  glass: ['Glass containers', 8000677, 2152303],
-  steel: ['Steel cans', 1198282, 231156],
-  can: ['Aluminum cans', 1308956, 393488],
-  bottle: ['PET bottles', 3412310, 971215],
-  jug: ['Natural HDPE bottles', 739178, 188704],
-  yogurt: ['PP containers', 1225325, 94881],
+  jar: stream('Glass containers', 'glass'),
+  box: stream('Cardboard', 'cardboard'),
+  pizza: stream('Cardboard', 'cardboard'),
+  paper: stream('Mixed paper', 'paper'),
+  carton: stream('Liquid cartons', 'carton'),
+  glass: stream('Glass containers', 'glass'),
+  steel: stream('Steel cans', 'steel'),
+  can: stream('Aluminum cans', 'can'),
+  bottle: stream('PET bottles', 'pet'),
+  jug: stream('Natural HDPE bottles', 'jug'),
+  yogurt: stream('PP containers', 'tub'),
   cling: householdFilm,
   pouch: householdFilm,
   bag: householdFilm,
@@ -94,6 +101,7 @@ function Outcome({
   refs,
   context,
   quantity,
+  symbol,
   unfavorable = false,
   thousand = false,
 }: {
@@ -104,6 +112,7 @@ function Outcome({
   refs: Source[]
   context?: string
   quantity?: string
+  symbol?: string
   unfavorable?: boolean
   thousand?: boolean
 }) {
@@ -139,6 +148,11 @@ function Outcome({
         </div>
       )}
       {context && <p className="stat-context">{context}</p>}
+      {symbol && (
+        <a className="link see-symbol" href={symbol}>
+          See all three arrows <ArrowRight size={16} />
+        </a>
+      )}
       <details>
         <summary>
           {value == null ? 'What’s counted?' : 'Show the math'}{' '}
@@ -159,6 +173,12 @@ const meaning: Record<string, string> = {
   u: 'low reliability',
   C: 'confidential',
 }
+export const statusText = (flags: unknown) =>
+  String(flags || '')
+    .replaceAll('|', '')
+    .split('')
+    .map((code) => meaning[code] || 'see metadata')
+    .join(', ')
 const euNames: Record<string, string> = {
   W150102: 'Plastic',
   W150101: 'Paper and cardboard',
@@ -175,6 +195,8 @@ export function Stats({
   place: Place
   plasticPod?: boolean
 }) {
+  const group = materialFor(id)
+  const symbol = group && '/materials/symbol?material=' + group.key
   if (id === 'pod' && plasticPod && place.region === 'US')
     return (
       <Outcome
@@ -209,6 +231,7 @@ export function Stats({
       if (h === householdFilm)
         return (
           <Outcome
+            symbol={symbol}
             quantity={'≈' + Math.round((1000 * r) / g) + ' lb'}
             title="sold per 1,000 lb of film and flexible packaging discarded"
             scope="US households · 2024 estimate"
@@ -234,6 +257,7 @@ export function Stats({
             : ''
       return (
         <Outcome
+          symbol={symbol}
           title={
             id === 'pizza'
               ? 'of household cardboard reached a recycling buyer'
@@ -310,6 +334,7 @@ export function Stats({
     if (us)
       return (
         <Outcome
+          symbol={symbol}
           title={us[0] + ' landfilled'}
           scope="US · EPA, 2018"
           value={(100 * us[4]) / us[1]}
@@ -410,13 +435,10 @@ export function Stats({
   }
   if (row && key) {
     const n = observed(row.rate)
-    const status = String(row.rate[1] || '')
-      .replaceAll('|', '')
-      .split('')
-      .map((code) => meaning[code] || 'see metadata')
-      .join(', ')
+    const status = statusText(row.rate[1])
     return (
       <Outcome
+        symbol={symbol}
         title={euNames[key] + ' packaging recycled'}
         scope={
           country + ' · All formats, 2024' + (status ? ' · ' + status : '')

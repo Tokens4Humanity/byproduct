@@ -3,9 +3,11 @@
 import json
 import os
 import sys
+from io import BytesIO
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from PIL import Image
 from playwright.sync_api import expect, sync_playwright
 
 base = sys.argv[1].rstrip("/")
@@ -627,6 +629,142 @@ def check_periodic():
     )
 
 
+def drawn_share():
+    """Blue part of the second Practice arrow, read from pixels across its shaft."""
+    box = page.locator(".practice .arrows").bounding_box()
+    unit = box["width"] / 64
+    column = {
+        "x": box["x"] + 45 * unit,
+        "y": box["y"] + 44 * unit,
+        "width": 1,
+        "height": 16 * unit,
+    }
+    pixels = Image.open(BytesIO(page.screenshot(clip=column))).convert("RGB")
+    blue = red = 0
+    for r, g, b in pixels.get_flattened_data():
+        # Edges are blends, so count how much of each pixel is not white.
+        if b > r:
+            blue += (255 - r) / 231
+        elif r > b:
+            red += (255 - b) / 212
+    return blue / (blue + red)
+
+
+def settle():
+    """Wait for every running animation. The site's policy forbids polling a string."""
+    page.evaluate(
+        "Promise.allSettled(document.getAnimations().map(a=>a.finished)).then(()=>{})"
+    )
+
+
+def check_symbol():
+    steps = page.locator(".practice .steps li")
+    link("/materials")
+    page.get_by_role("link", name="Symbol, to scale").click()
+    expect(page.locator("h1")).to_have_text("The recycling symbol, to scale.")
+    expect(page.locator(".subject")).to_contain_text("Modeled estimates")
+    # The report's own words for the first loss are "lost to trash in homes".
+    expect(steps.nth(0)).to_contain_text("68 lb in the trash")
+    expect(steps.nth(1)).to_contain_text("72 lb never sold")
+
+    # A number only appears once its arrow has drained to it. The clock of every
+    # animation is moved by hand, so a slow machine sees the same frames.
+    settle()
+    replay = page.get_by_role("button", name="Replay from theory to practice")
+    replay.press("Enter")
+    expect(replay).to_be_focused()
+    page.mouse.move(0, 0)
+    frames = []
+    for moment in range(0, 4000, 100):
+        page.evaluate(
+            "t=>document.getAnimations().forEach(a=>{a.pause();a.currentTime=t})",
+            moment,
+        )
+        frames.append(
+            page.evaluate("""()=>[...document.querySelectorAll('.practice li')].map((li,i)=>{
+              const arrow=document.querySelectorAll('.practice .arrows > g')[i]
+              const style=q=>getComputedStyle(q?arrow.querySelector(q):li)
+              return {number:+style().opacity, line:parseFloat(style('.line').strokeWidth),
+                kept:+style('.kept').opacity}
+            })""")
+        )
+    assert all(step["number"] == 0 and step["line"] > 9.4 for step in frames[0])
+    for i, share in enumerate([1076215 / 3412310, 971215 / 3412310]):
+        for frame in frames:
+            if frame[i]["number"] > 0.5:
+                assert abs(frame[i]["line"] / 9.41 - share) < 0.03, (i, frame)
+        assert frames[-1][i]["number"] == 1
+    # The third arrow empties without ever passing through a thin blue line.
+    assert all(f[2]["line"] > 9.4 or f[2]["kept"] < 0.01 for f in frames), frames
+    page.evaluate("document.getAnimations().forEach(a=>a.finish())")
+    assert abs(drawn_share() - 971215 / 3412310) < 0.02, drawn_share()
+
+    # Pointer and keyboard drive the same choice and leave an address to share.
+    page.locator(".tile", has_text="Bags and wrappers").click()
+    # The widened line and the words that admit it must show together.
+    assert (
+        page.evaluate(
+            "getComputedStyle(document.querySelector('.stage .widened')).opacity"
+        )
+        == "1"
+    )
+    expect(page.locator(".subject")).to_contain_text("100 lb of bags and wrappers")
+    expect(steps.nth(1)).to_contain_text("99.9 lb never sold")
+    note = page.locator(".stage .widened")
+    expect(note).to_contain_text("too thick")
+    settle()
+    assert 0.01 < drawn_share() < 0.08, drawn_share()
+    assert page.url.endswith("/materials/symbol?material=film")
+    page.locator(".homes input:checked").focus()
+    page.keyboard.press("ArrowLeft")
+    expect(page.locator(".subject")).to_contain_text("buckets and baskets")
+    page.locator(".tile", has_text="Glass bottles").click()
+    expect(note).to_be_empty()
+    page.get_by_role("link", name="Check a glass bottle").click()
+    page.get_by_role("link", name="See all three arrows").click()
+    expect(page.locator(".subject")).to_contain_text("glass bottles and jars")
+    page.locator("summary", has_text="Show the math").click()
+    expect(page.locator(".symbol-math").first).to_contain_text("31.3%")
+    page.locator("summary", has_text="All the numbers").click()
+    expect(page.locator(".symbol-math tbody tr")).to_have_count(14)
+    page.get_by_role("button", name="EU packaging").click()
+    expect(page.locator("header .location")).to_contain_text("European Union")
+    expect(page.locator(".subject")).to_contain_text("100 kg of glass packaging")
+    expect(steps.nth(0)).to_contain_text("Not counted")
+
+    # A blank and an impossible total both refuse to look like a result.
+    page.locator(".nations .tile", has_text="Romania").click()
+    expect(steps.nth(1)).to_contain_text("No 2024 figure")
+    expect(page.locator(".practice .unknown")).to_have_count(3)
+    # Croatia's 4.8% is thinner than its tile can show. The larger EU tile could show it.
+    link("/materials/symbol?place=HR&material=steel")
+    expect(page.locator(".nations .widened")).to_contain_text("under 10%")
+    link("/materials/symbol?place=CY&material=steel")
+    expect(steps.nth(1)).to_contain_text("230 kg")
+    expect(steps.nth(1)).to_contain_text("More than was thrown out")
+    expect(page.locator(".practice .over")).to_have_count(1)
+    market("United States")
+
+    # Less motion means the finished picture at once.
+    page.emulate_media(reduced_motion="reduce")
+    link("/materials/symbol?material=can")
+    assert page.evaluate("document.getAnimations().length") == 0
+    expect(steps.nth(1)).to_contain_text("70 lb never sold")
+    expect(page.locator(".replay")).to_be_hidden()
+    page.emulate_media(reduced_motion="no-preference")
+
+    # A tap at the end of the list brings the symbol it changed back into view.
+    page.set_viewport_size({"width": 390, "height": 844})
+    link("/materials/symbol")
+    page.locator(".tile", has_text="Bags and wrappers").click()
+    expect(page.locator(".practice .arrows")).to_be_in_viewport(ratio=1)
+    page.set_viewport_size({"width": 1440, "height": 1000})
+    print(
+        "Symbol to scale, drain order, missing steps and both markets passed.",
+        flush=True,
+    )
+
+
 def check_flow():
     link("/")
     click("Find an item")
@@ -718,6 +856,7 @@ with sync_playwright() as pw:
     check_food()
     check_comparisons()
     check_periodic()
+    check_symbol()
     check_world()
     check_watch()
     check_gemini()
@@ -737,6 +876,7 @@ with sync_playwright() as pw:
             "/materials",
             "/materials/paper",
             "/materials/periodic",
+            "/materials/symbol",
             "/landfills",
             "/check/carton",
         ]:

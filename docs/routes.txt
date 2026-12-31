@@ -76,6 +76,7 @@ https://byproduct.io/materials/pp
 https://byproduct.io/materials/ps
 https://byproduct.io/materials/rigid
 https://byproduct.io/materials/steel
+https://byproduct.io/materials/symbol
 https://byproduct.io/materials/thermal
 https://byproduct.io/materials/tray
 https://byproduct.io/materials/wire
