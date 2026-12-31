@@ -10,6 +10,7 @@ Each folder can contain an independent investigation. Only the Vite output in `d
 | [Waste](waste/) | Global generation, national estimates and the 3D globe |
 | [Landfills](landfills/) | Scene pairs, exposed ground, agreement between sensors and controls |
 | [Collection](collection/) | Instructions for selected places, kept separate from national outcomes |
+| [Export ban](export-ban/) | EU plastic waste exports by month, four earlier restrictions and a frozen 2027 forecast |
 | [Design](design/) | The illustrated, curved packaging mockup |
 
 ## Start a topic

@@ -1,0 +1,248 @@
+{
+ "china_2018": {
+  "TR": {
+   "cheap_before_t": 37160,
+   "cheap_after_t": 19595,
+   "all_before_t": 1983173,
+   "all_after_t": 1733971
+  },
+  "MY": {
+   "cheap_before_t": 6439,
+   "cheap_after_t": 37941,
+   "all_before_t": 49442,
+   "all_after_t": 78568
+  },
+  "ID": {
+   "cheap_before_t": 310,
+   "cheap_after_t": 1657,
+   "all_before_t": 33768,
+   "all_after_t": 32273
+  },
+  "VN": {
+   "cheap_before_t": 1709,
+   "cheap_after_t": 8723,
+   "all_before_t": 31321,
+   "all_after_t": 37487
+  },
+  "CN": {
+   "cheap_before_t": 27188,
+   "cheap_after_t": 68905,
+   "all_before_t": 844390,
+   "all_after_t": 1034689
+  },
+  "HK": {
+   "cheap_before_t": 22473,
+   "cheap_after_t": 26717,
+   "all_before_t": 89937,
+   "all_after_t": 86902
+  },
+  "GB": {
+   "cheap_before_t": 36743,
+   "cheap_after_t": 40628,
+   "all_before_t": 2527725,
+   "all_after_t": 2538117
+  },
+  "CH": {
+   "cheap_before_t": 4447,
+   "cheap_after_t": 2144,
+   "all_before_t": 501123,
+   "all_after_t": 526395
+  },
+  "EG": {
+   "cheap_before_t": 11018,
+   "cheap_after_t": 5560,
+   "all_before_t": 178414,
+   "all_after_t": 198399
+  },
+  "XS": {
+   "cheap_before_t": 9637,
+   "cheap_after_t": 9416,
+   "all_before_t": 218763,
+   "all_after_t": 237757
+  },
+  "SN": {
+   "cheap_before_t": 974,
+   "cheap_after_t": 1895,
+   "all_before_t": 18453,
+   "all_after_t": 16508
+  },
+  "ALL_WATCHED": {
+   "cheap_before_t": 158098,
+   "cheap_after_t": 223181,
+   "all_before_t": 6476509,
+   "all_after_t": 6521066
+  }
+ },
+ "basel_2021": {
+  "TR": {
+   "cheap_before_t": 36217,
+   "cheap_after_t": 19202,
+   "all_before_t": 2019279,
+   "all_after_t": 1675733
+  },
+  "MY": {
+   "cheap_before_t": 129340,
+   "cheap_after_t": 164219,
+   "all_before_t": 162284,
+   "all_after_t": 199348
+  },
+  "ID": {
+   "cheap_before_t": 1409,
+   "cheap_after_t": 2168,
+   "all_before_t": 30899,
+   "all_after_t": 32555
+  },
+  "VN": {
+   "cheap_before_t": 2269,
+   "cheap_after_t": 3067,
+   "all_before_t": 29943,
+   "all_after_t": 32134
+  },
+  "CN": {
+   "cheap_before_t": 91396,
+   "cheap_after_t": 108031,
+   "all_before_t": 1266792,
+   "all_after_t": 1163829
+  },
+  "HK": {
+   "cheap_before_t": 28244,
+   "cheap_after_t": 35585,
+   "all_before_t": 95002,
+   "all_after_t": 73069
+  },
+  "GB": {
+   "cheap_before_t": 34529,
+   "cheap_after_t": 56780,
+   "all_before_t": 2111938,
+   "all_after_t": 2002029
+  },
+  "CH": {
+   "cheap_before_t": 2819,
+   "cheap_after_t": 8400,
+   "all_before_t": 496926,
+   "all_after_t": 559450
+  },
+  "EG": {
+   "cheap_before_t": 14062,
+   "cheap_after_t": 12231,
+   "all_before_t": 229698,
+   "all_after_t": 182222
+  },
+  "XS": {
+   "cheap_before_t": 15179,
+   "cheap_after_t": 19669,
+   "all_before_t": 262778,
+   "all_after_t": 280506
+  },
+  "SN": {
+   "cheap_before_t": 3086,
+   "cheap_after_t": 1468,
+   "all_before_t": 19069,
+   "all_after_t": 15619
+  },
+  "ALL_WATCHED": {
+   "cheap_before_t": 358550,
+   "cheap_after_t": 430820,
+   "all_before_t": 6724608,
+   "all_after_t": 6216494
+  }
+ },
+ "consent_2026": {
+  "TR": {
+   "cheap_before_t": 26298,
+   "cheap_after_t": 17758,
+   "all_before_t": 584078,
+   "all_after_t": 563546
+  },
+  "MY": {
+   "cheap_before_t": 53261,
+   "cheap_after_t": 53002,
+   "all_before_t": 63510,
+   "all_after_t": 65197
+  },
+  "ID": {
+   "cheap_before_t": 634,
+   "cheap_after_t": 406,
+   "all_before_t": 10663,
+   "all_after_t": 12501
+  },
+  "VN": {
+   "cheap_before_t": 1477,
+   "cheap_after_t": 408,
+   "all_before_t": 14933,
+   "all_after_t": 23418
+  },
+  "CN": {
+   "cheap_before_t": 42419,
+   "cheap_after_t": 30565,
+   "all_before_t": 351744,
+   "all_after_t": 324409
+  },
+  "HK": {
+   "cheap_before_t": 9904,
+   "cheap_after_t": 8421,
+   "all_before_t": 19578,
+   "all_after_t": 17781
+  },
+  "GB": {
+   "cheap_before_t": 26916,
+   "cheap_after_t": 20156,
+   "all_before_t": 731246,
+   "all_after_t": 712709
+  },
+  "CH": {
+   "cheap_before_t": 5619,
+   "cheap_after_t": 4464,
+   "all_before_t": 202499,
+   "all_after_t": 199820
+  },
+  "EG": {
+   "cheap_before_t": 2160,
+   "cheap_after_t": 5430,
+   "all_before_t": 57040,
+   "all_after_t": 62781
+  },
+  "XS": {
+   "cheap_before_t": 8265,
+   "cheap_after_t": 8078,
+   "all_before_t": 120904,
+   "all_after_t": 99824
+  },
+  "SN": {
+   "cheap_before_t": 1734,
+   "cheap_after_t": 2124,
+   "all_before_t": 4945,
+   "all_after_t": 6454
+  },
+  "ALL_WATCHED": {
+   "cheap_before_t": 178687,
+   "cheap_after_t": 150812,
+   "all_before_t": 2161140,
+   "all_after_t": 2088440
+  }
+ },
+ "cheap_monthly_all_watched_t": {
+  "2025-01": 28706,
+  "2025-02": 38175,
+  "2025-03": 35484,
+  "2025-04": 34213,
+  "2025-05": 40642,
+  "2025-06": 35586,
+  "2025-07": 35212,
+  "2025-08": 27338,
+  "2025-09": 47673,
+  "2025-10": 32878,
+  "2025-11": 29139,
+  "2025-12": 29020,
+  "2026-01": 29722,
+  "2026-02": 32515,
+  "2026-03": 37292,
+  "2026-04": 31213,
+  "2026-05": 31724,
+  "2026-06": 32339,
+  "2026-07": 28549,
+  "2026-08": 24397,
+  "2026-09": 36796,
+  "2026-10": 28729
+ }
+}
