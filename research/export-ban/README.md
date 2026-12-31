@@ -130,7 +130,7 @@ To score later, run `python3 fetch.py --fresh && python3 score.py`. It skips any
 - Eurostat, [Comext DS-045409](https://ec.europa.eu/eurostat/web/international-trade-in-goods/database), release of 16 December 2026, and its [metadata](https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm) for the publication delay.
 - [UN Comtrade](https://comtradeplus.un.org/), free preview, read on 30 December 2026.
 - European Commission, [news of the ban](https://environment.ec.europa.eu/news/eu-bans-plastic-waste-exports-non-oecd-countries-2026-11-20_en) and [rules on plastic waste shipments](https://environment.ec.europa.eu/topics/waste-and-recycling/waste-shipments/plastic-waste-shipments_en). Its 2025 totals are within 1,000 tonnes of ours for Malaysia, Indonesia, Viet Nam and the United Kingdom. For Türkiye it says 510,000 and we count 503,000.
-- European Commission, [assessment of exports to Türkiye](https://data.consilium.europa.eu/doc/document/ST-12685-2026-INIT/en/pdf), September 2026.
+- For plastic waste exports to Türkiye, see the European Commission’s [September 2026 assessment](https://data.consilium.europa.eu/doc/document/ST-12685-2026-INIT/en/pdf).
 - Ošlovnik and others, [EU exports before and after China's ban](https://cetjournal.it/cet/24/114/087.pdf), 2024, for yearly flows to 2022.
 - Atalar, Demir and Dhingra, [Plastic dumping grounds](https://cep.lse.ac.uk/pubs/download/dp2191.pdf), 2026, on what the diverted waste did in Türkiye.
 - EUobserver, [who took the exports in 2025](https://euobserver.com/250119/infographic-plastics-export-ban-begins-how-much-more-of-eus-22-million-tonne-per-year-trash-mountain-will-go-into-landfills/), November 2026.
