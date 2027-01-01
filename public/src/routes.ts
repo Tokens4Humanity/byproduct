@@ -24,6 +24,10 @@ export const routes: Record<string, [string, string]> = {
     'The recycling symbol, to scale · byproduct',
     'Of 100 lb of plastic drink bottles thrown out by US homes, about 28 lb is sold for recycling. See 14 household items and packaging in 27 EU countries.',
   ],
+  '/materials/refill': [
+    'Glass or plastic: how many fills? · byproduct',
+    'For still water from one Italian company, a glass bottle needs 8 fills to beat plastic on CO₂; the company gets 7, where the two are about even.',
+  ],
   '/landfills': [
     'Landfill watch · byproduct',
     'Watch global trash pile up, explore waste generation in 217 economies and compare satellite images of US and Polish landfills.',

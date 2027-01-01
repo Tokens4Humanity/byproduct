@@ -10,6 +10,7 @@ A recycling symbol can survive a lot longer than the material. We follow everyda
 - **What survives the furnace?** See the difference between [loose foil](https://byproduct.io/check/foil), [formed trays](https://byproduct.io/check/foilpan) and drink cans. Compare [used cling wrap](https://byproduct.io/check/cling) with clean film.
 - **Which bit gets recycled?** Separate the [pizza box](https://byproduct.io/check/pizza) from its scraps and liner. Pick a [carton layer](https://byproduct.io/check/carton) or [tray marking](https://byproduct.io/check/tray) for its own [illustrated comparison](docs/comparison.png).
 - **Do the arrows close?** See [the recycling symbol, to scale](https://byproduct.io/materials/symbol). Of 100 pounds of plastic drink bottles that US homes throw out, an estimated 28 are sold for recycling.
+- **Glass or plastic?** See [how many fills a glass bottle needs](https://byproduct.io/materials/refill). For still water from one Italian company it takes 8 to beat plastic on CO₂. The company gets 7, where the two are about even.
 - **Is it worth it?** [Office paper](https://byproduct.io/materials/paper) shows the fiber lost for every 100 pounds collected. [Enzymatic PET](https://byproduct.io/materials/pet?route=enzymatic) shows how a process can save energy and produce more CO₂.
 
 Select the US, the EU or one of its 27 members. A national table can group several formats. Each measurement identifies its scope, and unreported values stay unknown. [Read the evidence](docs/SOURCES.md).

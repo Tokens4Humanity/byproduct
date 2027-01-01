@@ -24,6 +24,7 @@ import {
   LocationButton,
   type Here,
 } from './common'
+import { RefillLink } from './RefillPage'
 import {
   Stats,
   CartonParts,
@@ -365,6 +366,7 @@ export function Verdict({
           {review?.warnings.length ? (
             <p className="warning">{review.warnings.join(' ')}</p>
           ) : null}
+          {id === 'glass' && <RefillLink />}
           <div className={hasPrep(id) ? 'story-help' : undefined}>
             <Residue key={id} id={id} place={place} />
             <details className="receipts-fold">
