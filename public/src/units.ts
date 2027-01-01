@@ -62,3 +62,20 @@ export function plantMass(shortTons: number, us: boolean) {
 export const area = (cells: number, us: boolean) =>
   number((cells * 100) / (us ? 4046.8564224 : 10000), 2) +
   (us ? ' acres' : ' ha')
+const litresPerGallon = 3.785411784
+const kmPerMile = 1.609344
+// A study figure in grams per liter is also kilograms per 1,000 liters.
+export function perBatch(us: boolean) {
+  return {
+    unit: mass(us),
+    batch: us ? '1,000 gallons' : '1,000 liters',
+    of: (gramsPerLiter: number) =>
+      us ? (gramsPerLiter * litresPerGallon) / kgPerLb : gramsPerLiter,
+  }
+}
+export const distance = (km: number, us: boolean) =>
+  number(us ? km / kmPerMile : km, 0) + (us ? ' miles' : ' km')
+export const weight = (grams: number, us: boolean) =>
+  us
+    ? number(grams / ((kgPerLb * 1000) / 16), 1) + ' oz'
+    : number(grams, 1) + ' g'

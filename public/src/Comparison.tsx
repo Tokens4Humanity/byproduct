@@ -24,6 +24,7 @@ import {
 } from 'lucide-react'
 import { ids, items, type Id } from './catalog'
 import { TableLink } from './PeriodicTable'
+import { RefillLink } from './RefillPage'
 import { verdict, landfillBasis, isReject } from './verdict'
 import type { PartRoute } from './partRoutes'
 import { Receipts, Pic } from './common'
@@ -463,6 +464,7 @@ export function MaterialPage({ id }: { id: MaterialId }) {
         <TableLink compact />
       </div>
       <h1>{m.name}</h1>
+      {id === 'glass' && <RefillLink />}
       <Comparison id={id} />
       <div className="mini-list">
         {ids

@@ -33,6 +33,7 @@ import {
 import { Landfills } from './Landfills'
 import { Periodic, TableLink } from './PeriodicTable'
 import { SymbolPage } from './SymbolPage'
+import { RefillPage } from './RefillPage'
 import { Methods } from './Methods'
 import { normalize, REPO } from './routes'
 import type { Scan } from './recognition'
@@ -455,7 +456,11 @@ export default function App({ path }: { path: string }) {
     try {
       localStorage.setItem('byproduct.place', p.key)
       const u = new URL(location.href)
-      if (u.searchParams.has('place') || path === '/materials/symbol') {
+      if (
+        u.searchParams.has('place') ||
+        path === '/materials/symbol' ||
+        path === '/materials/refill'
+      ) {
         u.searchParams.set('place', p.key)
         history.replaceState(null, '', u)
       }
@@ -555,6 +560,8 @@ export default function App({ path }: { path: string }) {
       <Periodic />
     ) : path === '/materials/symbol' ? (
       <SymbolPage place={place} setPlace={setPlace} />
+    ) : path === '/materials/refill' ? (
+      <RefillPage place={place} setPlace={setPlace} />
     ) : isMaterial(material) ? (
       <MaterialPage id={material} />
     ) : isId(key) ? (

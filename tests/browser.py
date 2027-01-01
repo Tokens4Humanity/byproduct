@@ -843,6 +843,77 @@ def check_symbol():
     )
 
 
+def check_refill():
+    link("/materials")
+    page.get_by_role("link", name="Glass or plastic: how many fills?").click()
+    expect(page.locator("h1")).to_have_text(
+        "How many times must you fill a glass bottle to beat plastic?"
+    )
+    answer = page.locator(".refill-answer")
+    verdict = page.locator(".refill-verdict")
+    glass = page.get_by_test_id("glass-co2")
+    expect(answer.locator("b").first).to_have_text("8")
+    expect(verdict).to_contain_text("Filled 7 times, glass and plastic are about even")
+    expect(glass).to_have_text("1,591 lb")
+    expect(page.locator(".refill-distance")).to_contain_text("132 miles")
+
+    sparkling = page.get_by_role("button", name="Sparkling water")
+    press(sparkling)
+    expect(sparkling).to_have_attribute("aria-pressed", "true")
+    expect(answer).to_contain_text("At most")
+    expect(verdict).to_contain_text("13% less")
+    assert page.url.endswith("?water=sparkling&fills=7")
+
+    slider = page.get_by_role("slider")
+    slider.press("ArrowLeft")
+    slider.press("ArrowLeft")
+    expect(slider).to_have_value("5")
+    expect(verdict).to_contain_text("Filled 5 times, glass puts out anywhere from about the same to 8% less")
+    slider.press("Home")
+    expect(page.get_by_role("button", name="One fill fewer")).to_be_disabled()
+    press(page.get_by_role("button", name="One fill more"))
+    expect(slider).to_have_value("2")
+    assert page.url.endswith("?water=sparkling&fills=2")
+
+    distance = page.locator(".refill-distance")
+    expect(distance).to_contain_text("at least 16")
+    fossil = page.get_by_role("button", name="Fossil fuel")
+    press(fossil)
+    expect(fossil).to_have_attribute("aria-pressed", "true")
+    expect(distance).to_contain_text("at least 15")
+    expect(distance.locator("svg")).to_have_attribute(
+        "aria-label",
+        "Fills a glass bottle needs to beat plastic on fossil fuel, by distance: "
+        "at most 5 at 62 miles, at most 7 at 132 miles, "
+        "at least 9 at 186 miles, at least 15 at 249 miles.",
+    )
+
+    press(page.get_by_role("button", name="EU units"))
+    expect(page.locator(".refill-distance")).to_contain_text("213 km")
+    expect(page.locator(".refill-bars")).to_contain_text("1,000 liters")
+    assert "place=EU27_2020" in page.url
+
+    link("/materials/refill?water=sparkling&fills=12&place=US")
+    expect(slider).to_have_value("12")
+    expect(sparkling).to_have_attribute("aria-pressed", "true")
+    press(page.locator(".refill-math summary"))
+    expect(page.locator(".refill-math")).to_contain_text("CONAI")
+    for width in (320, 390, 1440):
+        page.set_viewport_size({"width": width, "height": 875})
+        assert page.evaluate(
+            "document.documentElement.scrollWidth <= window.innerWidth"
+        ), width
+        shot(f"{width}-refill")
+    page.set_viewport_size({"width": 1440, "height": 1000})
+    for path in ("/materials/glass", "/check/glass"):
+        link(path)
+        expect(
+            page.get_by_role("link", name="Glass or plastic: how many fills?")
+        ).to_have_attribute("href", "/materials/refill")
+    link("/materials/refill?place=US")
+    print("Glass bottle fills, sharing, units and widths passed.", flush=True)
+
+
 def check_flow():
     link("/")
     click("Find an item")
@@ -980,6 +1051,7 @@ with sync_playwright() as pw:
     check_comparisons()
     check_periodic()
     check_symbol()
+    check_refill()
     check_world()
     check_watch()
     check_gemini()
@@ -1000,6 +1072,7 @@ with sync_playwright() as pw:
             "/materials/paper",
             "/materials/periodic",
             "/materials/symbol",
+            "/materials/refill",
             "/methods",
             "/landfills",
             "/check/carton",
